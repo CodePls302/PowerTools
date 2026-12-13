@@ -1,0 +1,17 @@
+# PowerTools repo: ALLOWLIST. Everything is ignored except the paths re-included below.
+# (HW folders, handwritten solution PDFs, _archive, review_src and README.md stay local.)
+/*
+!/.gitignore
+!/CourseTools/
+!/Slides/
+!/Final_Exam_Review.html
+!/master.m
+!/lookup.txt
+
+# Never commit these, even inside allowed folders
+*Handwritten*
+*.asv
+*~
+*.tmp
+.DS_Store
+octave-workspace
