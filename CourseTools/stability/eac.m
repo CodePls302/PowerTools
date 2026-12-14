@@ -8,6 +8,7 @@ function varargout = eac(Pm, PmaxPre, PmaxFault, PmaxPost, H, f, dc_deg)
 %            PmaxFault - peak during the fault (0 for a bolted fault at the generator bus)
 %            PmaxPost  - peak after the fault is cleared (= PmaxPre if the network is restored)
 %            H - inertia constant (s, on the machine base)   f - system frequency (Hz)
+%                Pass [] for H and f if you only need angles and areas: the times come back NaN.
 %            dc_deg    - (optional) actual clearing angle to test
 %   Output:  struct r:
 %            d0_deg   = asin(Pm/PmaxPre)                         initial angle
@@ -21,8 +22,10 @@ function varargout = eac(Pm, PmaxPre, PmaxFault, PmaxPost, H, f, dc_deg)
 %   Notes:   Angles in degrees out; areas in pu*rad. w0 = 2 pi f.
 %   Slides:  L11 sl.60-73
 %   Example: r = eac(0.8, 2.0, 0, 2.0, 5, 60)
+%            r = eac(0.8, 2.0, 0, 2.0, [], [])          % angles only (tcr = NaN)
 %            r = eac(1.0, 2.0, 0.5, 1.5, 4, 60, 70)
 %   See also: swingSim, synchCoef, sgPower
+  if nargin < 6 || isempty(H) || isempty(f), H = NaN; f = NaN; end
   w0 = 2*pi*f;
   d0 = asin(Pm/PmaxPre);
   dmax = pi - asin(Pm/PmaxPost);
@@ -52,6 +55,7 @@ function varargout = eac(Pm, PmaxPre, PmaxFault, PmaxPost, H, f, dc_deg)
   if nargout, varargout{1} = r; else, pr(r, 'EAC'); end
 end
 function t = timeToAngle(Pm, Pf, H, w0, d0, dt)
+  if isnan(H) || isnan(w0), t = NaN; return; end
   if Pf == 0
     t = sqrt(4*H*(dt - d0)/(w0*Pm));
     return

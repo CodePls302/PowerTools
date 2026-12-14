@@ -226,9 +226,12 @@ fprintf('CourseTools ready. Quick reference below; full details in lookup.txt or
 %   eac           Equal-area criterion for one generator on an infinite bus.
 %       r = eac(Pm, PmaxPre, PmaxFault, PmaxPost, H, f)            % critical clearing
 %       r = eac(Pm, PmaxPre, PmaxFault, PmaxPost, H, f, dc_deg)    % also check a clearing angle
+%       r = eac(Pm, PmaxPre, PmaxFault, PmaxPost, [], [])          % angles and areas only (times NaN)
 %   eacPlot       Draw the equal-area picture: power curves with the shaded areas A1 and A2.
 %       eacPlot(Pm, PmaxPre, PmaxFault, PmaxPost)            % clear at the critical angle
 %       eacPlot(Pm, PmaxPre, PmaxFault, PmaxPost, dc_deg)    % clear at your angle
+%       eacPlot(Pm, PmaxPre, PmaxFault, PmaxPost, dc_deg, H, f)    % also clearing times
+%       eacPlot(Pm, PmaxPre, PmaxFault, PmaxPost, [], H, f)        % critical angle + times
 %   noseCurve     Load voltage vs load power through a line (P-V "nose" curve), fixed source voltage.
 %       r = noseCurve(M, Vs, pf, 'lag')            % P from 0 up to the maximum (nose)
 %       r = noseCurve(M, Vs, pf, 'lag', Pvec)      % chosen load powers

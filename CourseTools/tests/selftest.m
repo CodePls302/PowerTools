@@ -80,6 +80,12 @@ function nfail = selftest()
   r = eac(1.0, 2.0, 0.6, 2.0, 5, 60);
   a = swingSim(5, 60, 1, 2, 0.6, 2, 0.999*r.tcr, 3); b = swingSim(5, 60, 1, 2, 0.6, 2, 1.01*r.tcr, 3);
   c(end+1,:) = {'eac tcr with fault power (stable/unstable)', [a.stable b.stable], [1 0], 0};
+  set(0, 'DefaultFigureVisible', 'off'); h0 = get(0, 'Children');
+  q1 = eac(1.0, 1.729, 0.711, 1.729, 5, 60, 85); q2 = eacPlot(1.0, 1.729, 0.711, 1.729, 85, 5, 60);
+  q3 = eacPlot(1.0, 1.729, 0.711, 1.729, 85);
+  close(setdiff(get(0, 'Children'), h0)); set(0, 'DefaultFigureVisible', 'on');
+  c(end+1,:) = {'eacPlot = eac (angles, areas, times)', [q2.dx_deg q2.A1 q2.tc q2.tcr], [q1.dx_deg q1.A1 q1.tc q1.tcr], 1e-12};
+  c(end+1,:) = {'eacPlot without H, f: times NaN, angles same', [isnan(q3.tc) isnan(q3.tcr) q3.dx_deg], [1 1 q1.dx_deg], 1e-12};
   nc = noseCurve(M, 1e5, 0.95, 'lag', 2e7); S1 = nc.P*(1 + 1j*tan(acos(0.95)));
   c(end+1,:) = {'noseCurve point re-solved', nc.Vhigh, abs(loadVoltage(M, 1e5, nc.Vhigh^2/conj(S1))), 1e-8};
   % faults: compare with a phase-domain nodal solve
