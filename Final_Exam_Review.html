@@ -1771,7 +1771,7 @@ VL  = 132e3;        % load voltage, held constant [V rms per phase]
 P   = 30e6;         % load power per phase [W]
 pf  = 0.95;         % load power factor, lagging
 
-% ---- Solution ----
+% ---- Solution (L8 sl.7, 9-10; L11 sl.27-29) ----
 w   = 2*pi*f;
 z   = R + 1j*w*L;                              % series impedance per metre
 y   = G + 1j*w*C;                              % shunt admittance per metre
@@ -2413,7 +2413,7 @@ len  = 40e3;            % line length [m]
 Zser = 2 + 10j;         % series impedance after the line [ohm]
 Zld  = 3000 + 500j;     % shunt load at the end [ohm]
 
-% ---- Solution ----
+% ---- Solution (L8 sl.10-12, 19-23) ----
 w   = 2*pi*f;
 Zg  = Rg + 1j*w*Lg;                            % [ohm]
 z   = R + 1j*w*L;
@@ -3561,7 +3561,7 @@ Z      = 15;        % load per phase [ohm]
 ZN     = 4;         % load neutral-to-ground impedance [ohm]
 Zf     = 1;         % fault impedance [ohm]
 
-% ---- Solution ----
+% ---- Solution (L10 sl.17-18, 20-22, 28-30, 40-44) ----
 pol   = @(z) sprintf('%9.4f at %8.3f deg', abs(z), angle(z)*180/pi);
 alpha = exp(-1j*2*pi/3);
 A     = [1 1 1; 1 alpha alpha^2; 1 alpha^2 alpha];
@@ -3675,7 +3675,7 @@ Ztrans = 5;         % line impedance [ohm]
 Z      = 15;        % load per phase [ohm]
 Zf     = 1;         % fault impedance for the non-bolted cases [ohm]
 
-% ---- Solution ----
+% ---- Solution (L10 sl.26, 36-39) ----
 pol   = @(z) sprintf('%9.4f at %8.3f deg', abs(z), angle(z)*180/pi);
 alpha = exp(-1j*2*pi/3);
 A     = [1 1 1; 1 alpha alpha^2; 1 alpha^2 alpha];
@@ -4161,7 +4161,7 @@ P   = 50e3;         % load real power [W]
 pf1 = 0.75;         % original power factor, lagging (inductive)
 pf2 = 0.95;         % target power factor, still lagging
 
-% ---- Solution ----
+% ---- Solution (L2 sl.65, 69, 71) ----
 w    = 2*pi*f;                     % [rad/s]
 phi1 = acos(pf1);                  % original PF angle [rad]
 S1   = P/pf1;                      % apparent power before [VA]
@@ -4254,7 +4254,7 @@ Vph = 170;                             % peak phase voltage [V]
 Ztr = 1 + 1j;                          % line impedance, each phase [ohm]
 ZL  = [20+10j; 15; 10-5j];             % Z_A (inductive), Z_B (resistive), Z_C (capacitive) [ohm]
 
-% ---- Solution ----
+% ---- Solution (L3 sl.24, 28, 41, 46) ----
 V   = Vph*exp(-1j*2*pi/3*[0; 1; 2]);  % V_A, V_B, V_C (peak)
 Y   = 1 ./ (Ztr + ZL);                 % line + load per phase [S]
 VOp = sum(V .* Y)/sum(Y);              % node O' voltage (Y_N = 0)
@@ -7216,14 +7216,14 @@ lcore = (10 + 5 + 2.5)*1e-3;       % yoke + write leg + straight part of return 
 N     = 100;                       % turns
 Hth   = 1e6;                       % media switching field [A/m]
 
-% ---- 4a: funnel reluctance, integrate dR = dy/(mu d w(y)) ----
+% ---- 4a: funnel reluctance, integrate dR = dy/(mu d w(y)) (L4 sl.16-18) ----
 mu0  = 4*pi*1e-7;
 mu   = mur*mu0;
 Rfun = h/(mu*d*(w2 - w1))*log(w2/w1);
 Rnum = integral(@(y) 1./(mu*d*(w1 + (w2 - w1)*y/h)), 0, h);   % numerical check
 fprintf('R_funnel = %.4e (numerical %.4e) A-t/Wb\n', Rfun, Rnum);
 
-% ---- 4b: current window ----
+% ---- 4b: current window (L4 sl.17, 23-24) ----
 Aw    = wl*d;                      % write pole face area [m^2]
 Ar    = w2*d;                      % return pole face area [m^2]
 Rcore = lcore/(mu*wl*d);

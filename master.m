@@ -43,73 +43,130 @@ fprintf('CourseTools ready. Example index and quick reference below; full detail
 %% ======================= EXAMPLE INDEX =======================
 % Ctrl+F the tag or number (e.g. "1C" or "[T5 Fault analysis]") to jump to the solution below.
 %   [T1 Transient stability]
-%       1A   Bolted fault (Pe = 0): find delta0, delta_max, delta_cr, t_cr
-%       1B   Clearing time given (Pe = 0): angle at clearing delta_c, max swing delta_x, back swing delta_y
-%       1C   Fault power NOT zero (r1, r2 curves): delta0, delta0_post, delta_max, delta_cr, t_cr
-%       1D   Clearing ANGLE given: is it stable? areas A1, A2 available, max swing
-%       1E   Network to Pmax: generator X'd + line + mid-line fault, then delta_cr
-%       1F   Small disturbance: synchronizing coefficient Sp and swing frequency
+%       1A   Bolted fault, clearing time given: delta_c, delta_x, delta_y, delta_max, delta_cr, t_cr, Sp [Review: T1 Worked example 1]
+%       1B   Time-domain swing curve with ode45: max/min swing for tc, t_cr by bisection, effect of damping D [Review: T1 Worked example 2]
+%       1C   Equal-area with different numbers: delta0, delta_max, delta_c, delta_x, delta_y, delta_cr, t_cr, swing frequency [Review: T1 Now you try 1]
+%       1D   Fault power NOT zero (r1, r2): delta0_post, delta_max, delta_cr, t_cr, delta_c and delta_x for tc [Review: T1 Now you try 2]
+%       1E   Clearing ANGLE given: is it stable? areas A1, A2 available, max swing
+%       1F   Network to Pmax: generator X'd + line + mid-line fault, then delta_cr
+%       1G   Small disturbance: synchronizing coefficient Sp and swing frequency
 %   [T2a Steady-state stability]
-%       2A   Power limit of a line: Pmax = |VS||VR|/|B| and the angle for a given P
-%       2B   Constant-PF load behind a source reactance: max power (nose) and the two load voltages
-%       2C   Shunt (parallel) compensation at the sending end: Xp, capacitor, currents
+%       2A   Constant-PF load behind a source reactance: max power per PF, two load voltages, voltage sag, nose sweep [Review: T2 Worked example 2]
+%       2B   Shunt compensation at the sending end of a 0.15-wavelength line: Zin, Xp, capacitor, currents [Review: T2 Now you try 2]
+%       2C   Power limit of a line: Pmax = |VS||VR|/|B| and the angle for a given P
 %       2D   Series compensation: a series capacitor raises Pmax and lowers delta
 %   [T2b Voltage regulation]
-%       2E   Lossless line at full load: VS needed, no-load voltage and % regulation
-%       2F   Lossy long line from R, L, C, G: Z0, A, B, VS, delta, regulation
+%       2E   Lossless 0.1-wavelength line: ABCD, power limit, full-load VS, no-load voltage, regulation, length table [Review: T2 Worked example 1]
+%       2F   Lossy 250 km line: Z0, A, B, IL, VS, delta, no-load voltage, regulation, power-limit estimate [Review: T2 Now you try 1]
 %       2G   Fixed source voltage and a load impedance: load voltage and current
 %       2H   Regulation versus load power factor (lagging, unity, leading)
 %   [T3 2-port]
-%       3A   Cascade ABCD (transformer, line, series Z, shunt load): total matrix, Zin, bus and load voltages
-%       3B   Two branches from one bus: branch Zin, bus voltage, step back to each load, powers, efficiency
+%       3A   Two-branch network from generator to loads (HW4 Q3): component ABCD, branch Zin, bus voltages, powers, efficiency [Review: T3 Worked example 1]
+%       3B   Four-component cascade: transformer, line, series impedance, shunt load: A, C, det, Zin, V1, VL, efficiency [Review: T3 Now you try]
 %       3C   Pi and T networks, Z-parameters <-> ABCD, reciprocity check (AD - BC = 1)
 %   [T4 Synchronous generator]
-%       4A   Grid-connected at given P and pf: current, E, delta, field current, Q
-%       4B   Field current raised at constant P: new delta, current and Q (V-curve point)
-%       4C   Isolated generator with a load impedance: speed, E needed, field current
-%       4D   Salient pole: slip test xq, static stability limit delta_max, Pmax, pull-out torque
+%       4A   Grid-connected generator at leading pf (HW4 Q1a): Xs, I, E, delta, field current, P and Q [Review: T4 Worked example 1]
+%       4B   Isolated generator (HW3 P5): speed, current, E, field current, then slip test and salient-pole limit [Review: T4 Worked example 2]
+%       4C   Raising the field current at fixed power: I, Xs, E, delta, If, Q, then new delta and current [Review: T4 Now you try 1]
+%       4D   Salient-pole stability limit: speed, xd, xq, r, delta_max, Pmax, round-rotor comparison, pull-out torque [Review: T4 Now you try 2]
 %   [T5 Fault analysis]
-%       5A   Single line-to-ground (SLG) fault: pre-fault, sequence impedances, fault current and voltages
-%       5B   Line-to-line (LL) fault between b and c, and the bolted three-phase fault
-%       5C   Double line-to-ground (DLG) fault with a grounded load neutral (ZN): currents and ground current
-%       5D   Sequence components of an unbalanced set (and back)
+%       5A   Sequence transform of an unbalanced set, then the SLG fault of HW4 Q6 [Review: T5 Worked example 1]
+%       5B   LL, DLG and three-phase faults on the HW4 Q6 network through Zf [Review: T5 Worked example 2]
+%       5C   Double line-to-ground fault with a grounded load neutral: E'', Z+, Z0, I+, I-, I0, phase currents, voltages [Review: T5 Now you try 1]
+%       5D   Three-phase versus line-to-line, bolted and through Zf, and the sqrt(3)/2 ratio [Review: T5 Now you try 2]
 %   [T6 AC power & phasors]
-%       6A   Complex power, power factor and current from V and I (or from P and pf)
-%       6B   Power-factor correction: capacitor kvar and capacitance (1-phase and 3-phase Y bank)
-%       6C   Unbalanced Y-Y with line impedance, no neutral: V_O', currents, powers, efficiency
-%       6D   Two-wattmeter readings and the Y <-> Delta equivalent load
+%       6A   Balanced and unbalanced Y-Y with line impedance (HW2 P1, peak phasors): V_O', currents, load voltages, powers [Review: T6 Worked example 1]
+%       6B   Nodal analysis with a Y load, then Y -> Delta conversion and Delta currents (HW2 P2) [Review: T6 Worked example 2]
+%       6C   Power factor correction (single phase): S1, Q1, Q2, Qc, capacitance, current before and after [Review: T6 Now you try 1]
+%       6D   Unbalanced Y-Y, no neutral, two-wattmeter check (peak phasors) [Review: T6 Now you try 2]
+%       6E   Complex power, power factor and current from V and I (or from P and pf)
+%       6F   Two-wattmeter readings and the Y <-> Delta equivalent load
 %   [T7 Transmission efficiency]
-%       7A   DC / single-phase line: loss and efficiency at different load voltages
-%       7B   Three-phase line: same power at two line voltages, loss ratio, effect of power factor
-%       7C   Minimum efficiency -> maximum line resistance -> maximum copper cable length
+%       7A   Load power, source power, line loss and efficiency of an unbalanced Y-Y line (HW2 P1b, peak phasors) [Review: T7 Worked example 1]
+%       7B   Loss and efficiency of a 2-port network (HW4 Q3c-iv), with and without the generator resistance [Review: T7 Worked example 2]
+%       7C   Same power at two line voltages (138 kV vs 345 kV), loss ratio, power-factor correction [Review: T7 Now you try]
+%       7D   DC / single-phase line: loss and efficiency at different load voltages
+%       7E   Minimum efficiency -> maximum line resistance -> maximum copper cable length
 %   [T8 Thermodynamic efficiency]
-%       8A   Carnot limit (kelvin and Celsius inputs)
-%       8B   Otto engine: efficiency, work per cycle, power, torque
-%       8C   Rankine steam plant: cycle and plant efficiency, fuel heat, heat rate
-%       8D   Brayton (gas turbine) efficiency from the pressure ratio
+%       8A   500 MW steam plant, Rankine cycle A (BTU units): cycle and plant efficiency, fuel, heat rate, steam flow, Carnot [Review: T8 Worked example 1]
+%       8B   Power of a 4-stroke Otto engine, plus Carnot checks in kelvin and Celsius [Review: T8 Worked example 2]
+%       8C   Rankine cycle C plant (300 MW): cycle and plant efficiency, fuel and waste heat, heat rate, steam flow, Carnot [Review: T8 Now you try]
+%       8D   Rankine steam plant: cycle and plant efficiency, fuel heat, heat rate
+%       8E   Brayton (gas turbine) efficiency from the pressure ratio
 %   [T9 Single-line diagrams]
-%       9A   Y-bus from the drawn branches (line charging and a shunt capacitor)
-%       9B   Bus types, scheduled net power, power-flow solution (Gauss-Seidel by hand, Newton-Raphson check)
-%       9C   Exact long-line pi into the Y-bus (lines given by R, L, C and length)
+%       9A   Draw the SLD of HW4 Q4a as data: buses, what sits on each, bus types, scheduled powers, Y-bus pattern [Review: T9 Worked example 1]
+%       9B   From the drawn branches to the Y-bus (HW4 Q4b system): exact long-line pi for each line [Review: T9 Worked example 2]
+%       9C   Read a four-bus system, then build its Y-bus (line charging and a capacitor bank) [Review: T9 Now you try]
+%       9D   Bus types, scheduled net power, power-flow solution (Gauss-Seidel by hand, Newton-Raphson check)
 %   [T10 Slot filling]
-%       10A  Winding layout numbers: slots per group, coils per pole, slot/pole/coil pitch, phase spacing, table
-%       10B  Winding factors: pitch factor kp, distribution factor kd, kw (fundamental)
-%       10C  Harmonic winding factors: which coil pitch suppresses the 5th harmonic
+%       10A  Winding layout for 24 slots, 4 poles, 3 phases, 2 layers: numbers, slot table, winding factors [Review: T10 Worked example 1]
+%       10B  48 slots, 4 poles, 3 phases, 2 layers: same method with new givens [Review: T10 Now you try]
+%       10C  Winding factors: pitch factor kp, distribution factor kd, kw (fundamental)
+%       10D  Harmonic winding factors: which coil pitch suppresses the 5th harmonic
 %   [T11 Field superposition]
-%       11A  MMF amplitude: one phase Fm, three phases 3/2 Fm, two phases Fm; synchronous speed
-%       11B  Net MMF at a point and instant, and where the peak is at that instant
-%       11C  Direction of rotation: swap phases B and C, and a two-phase machine
+%       11A  Air-gap MMF of a 2-phase machine (HW3 P4f): amplitude and peak position over time [Review: T11 Worked example 1]
+%       11B  Three phases add up to (3/2) Fm cos(wt - p theta/2): direct sum, peak travel, phase swap [Review: T11 Worked example 2]
+%       11C  A 6-pole, 50 Hz machine: Fm, 3-phase amplitude, speed, MMF at a point and instant, peak position [Review: T11 Now you try]
+%       11D  Direction of rotation: swap phases B and C, and a two-phase machine
 %   [T12 3-phase & phase-shifting transformers]
-%       12A  Connection ratios: turns ratio, secondary line voltage, currents, 30 deg shift
-%       12B  Y-Delta bank feeding a Y load: per-phase model, current, output, efficiency
-%       12C  Phase shifter (tapped Delta ring): tap fraction, output ratio, Delta-Delta ratio
-%       12D  Zig-zag connection: beta, magnitude ratio, turns ratio for a target voltage
-%       12E  Open-Delta (V-V) bank: capacity and efficiency versus Delta-Delta
+%       12A  Delta-Y turns ratio and secondary line voltage phasor (HW2 P7) [Review: T12 Worked example 1]
+%       12B  Delta-Delta bank efficiency, then open-Delta (V-V), capacity and efficiency sweep (HW3 P1) [Review: T12 Worked example 2]
+%       12C  Matching two networks: phase shifter + Delta-Delta (45 deg), and zig-zag (30 deg) (HW3 P3) [Review: T12 Worked example 3]
+%       12D  Y-Delta bank efficiency: secondary voltage, winding current, output power, efficiency [Review: T12 Now you try 1]
+%       12E  Phase shifter or zig-zag for a 20 deg lag at 115 V [Review: T12 Now you try 2]
 %   [T13 Magnetic circuits]
-%       13A  Gapped core: reluctances, flux, B, H in the gap, gap MMF share, inductance
-%       13B  Three-leg core with parallel paths: total reluctance, centre flux, flux split
-%       13C  Two windings on one core: open-circuit flux and current, then a resistive load (N1 I1 - N2 I2 = R phi)
-%       13D  Inverse problem: current needed for a target flux density in the gap
+%       13A  Non-contact charging port (HW2 P3): reluctances, open-circuit flux and current, loaded primary current [Review: T13 Worked example 1]
+%       13B  Perpendicular recording write head (HW2 P4): funnel reluctance and the write-current window [Review: T13 Worked example 2]
+%       13C  Gapped C-core: core and gap reluctance, flux, B, H, gap MMF share, inductance [Review: T13 Now you try 1]
+%       13D  Three-leg core with parallel paths: reluctances, centre flux, flux split, inductance [Review: T13 Now you try 2]
+%       13E  Inverse problem: current needed for a target flux density in the gap
+%
+% REVIEW PAGE MAP: every worked example / try-it on Final_Exam_Review.html and its example here
+%   T1   Worked example 1             -> 1A
+%   T1   Worked example 2             -> 1B
+%   T1   Now you try 1                -> 1C
+%   T1   Now you try 2                -> 1D
+%   T2   Worked example 2             -> 2A
+%   T2   Now you try 2                -> 2B
+%   T2   Worked example 1             -> 2E
+%   T2   Now you try 1                -> 2F
+%   T3   Worked example 1             -> 3A
+%   T3   Now you try                  -> 3B
+%   T4   Worked example 1             -> 4A
+%   T4   Worked example 2             -> 4B
+%   T4   Now you try 1                -> 4C
+%   T4   Now you try 2                -> 4D
+%   T5   Worked example 1             -> 5A
+%   T5   Worked example 2             -> 5B
+%   T5   Now you try 1                -> 5C
+%   T5   Now you try 2                -> 5D
+%   T6   Worked example 1             -> 6A
+%   T6   Worked example 2             -> 6B
+%   T6   Now you try 1                -> 6C
+%   T6   Now you try 2                -> 6D
+%   T7   Worked example 1             -> 7A
+%   T7   Worked example 2             -> 7B
+%   T7   Now you try                  -> 7C
+%   T8   Worked example 1             -> 8A
+%   T8   Worked example 2             -> 8B
+%   T8   Now you try                  -> 8C
+%   T9   Worked example 1             -> 9A
+%   T9   Worked example 2             -> 9B
+%   T9   Now you try                  -> 9C
+%   T10  Worked example 1             -> 10A
+%   T10  Now you try                  -> 10B
+%   T11  Worked example 1             -> 11A
+%   T11  Worked example 2             -> 11B
+%   T11  Now you try                  -> 11C
+%   T12  Worked example 1             -> 12A
+%   T12  Worked example 2             -> 12B
+%   T12  Worked example 3             -> 12C
+%   T12  Now you try 1                -> 12D
+%   T12  Now you try 2                -> 12E
+%   T13  Worked example 1             -> 13A
+%   T13  Worked example 2             -> 13B
+%   T13  Now you try 1                -> 13C
+%   T13  Now you try 2                -> 13D
 
 %% ======================= QUICK REFERENCE =======================
 % Call syntax of every tool, grouped by topic. Copy a line and fill in your numbers.
@@ -368,100 +425,254 @@ fprintf('CourseTools ready. Example index and quick reference below; full detail
 %% ======================= EXAMPLE LIBRARY =======================
 % Each example: Question, Givens (edit only these), Solution (with slide refs), PowerTools check.
 
-%% [T1 Transient stability] 1A  Bolted fault (Pe = 0): find delta0, delta_max, delta_cr, t_cr
-% Question: a generator sends Pm to an infinite bus. The power-angle curve is Pmax*sin(delta)
-% before and after the fault. A bolted three-phase fault makes Pe = 0 while it lasts.
-% Find the starting angle, the point of no return, the critical clearing angle and time.
+%% [T1 Transient stability] 1A Bolted fault, clearing time given: delta_c, delta_x, delta_y, delta_max, delta_cr, t_cr, Sp [Review: T1 Worked example 1]
+% Question: Pm = 1 pu, Pmax = 3 pu (before and after), H = 4 s, bolted fault (Pe = 0) cleared at
+% 60 ms. Find the clearing angle, the forward and reverse swings, the critical clearing angle and
+% time, and the small-signal swing frequency.
 clear;
-% ---- Givens (edit only this block) ----
+% Worked example 1: equal-area criterion, fault power = 0 (L11 sl.69-72 numbers)
+% ---- Givens ----
 f    = 60;          % system frequency [Hz]
 H    = 4.0;         % inertia constant [s]
 Pm   = 1.0;         % mechanical power [pu]
-Pmax = 3.0;         % power-angle curve peak, pre = post fault [pu]
+Pmax = 3.0;         % peak of the power-angle curve, pre-fault = post-fault [pu]
+tc   = 60e-3;       % clearing time [s]
+
 % ---- Solution ----
-w0   = 2*pi*f;                                 % synchronous electrical speed [rad/s]
-d0   = asin(Pm/Pmax);                          % Pm = Pmax sin(d0)            (L11 sl.69)
-dmax = pi - d0;                                % second crossing of Pm         (L11 sl.71)
-dcr  = acos(sin(d0)*(pi - 2*d0) - cos(d0));    % EAC.9, A1 = A2 at dmax        (L11 sl.71)
-tcr  = sqrt(4*H*(dcr - d0)/(w0*Pm));           % EAC.10, Pe = 0 during fault   (L11 sl.72)
-fprintf('delta0 = %.4f deg, delta_max = %.4f deg\n', d0*180/pi, dmax*180/pi);
-fprintf('delta_cr = %.4f deg, t_cr = %.2f ms\n', dcr*180/pi, tcr*1e3);
+w0 = 2*pi*f;                                   % synchronous electrical speed [rad/s]
+
+d0 = asin(Pm/Pmax);                            % pre-fault angle [rad] (L11 sl.69)
+fprintf('delta0    = %.4f deg\n', d0*180/pi);
+
+dmax = pi - d0;                                % unstable limit [rad] (L11 sl.71)
+fprintf('delta_max = %.4f deg\n', dmax*180/pi);
+
+dc = (w0/(4*H))*Pm*tc^2 + d0;                  % EAC.5: angle at clearing [rad] (L11 sl.64)
+fprintf('delta_c   = %.4f deg\n', dc*180/pi);
+
+% EAC.7: A1 = A2  ->  cos(dc) = cos(dx) + (Pm/Pmax)(dx - d0); solve for the forward swing dx
+areaForward = @(dx) cos(dx) + (Pm/Pmax)*(dx - d0) - cos(dc);
+dx = fzero(areaForward, [dc, dmax]);           % [rad]
+fprintf('delta_x   = %.4f deg\n', dx*180/pi);
+
+% EAC.8: A3 = A4  ->  Pm dy + Pmax cos(dy) = Pm dx + Pmax cos(dx); solve for the reverse swing dy
+areaReverse = @(dy) Pm*dy + Pmax*cos(dy) - (Pm*dx + Pmax*cos(dx));
+dy = fzero(areaReverse, [-pi/2, d0]);          % reverse swing lies below d0 [rad]
+fprintf('delta_y   = %.4f deg\n', dy*180/pi);
+
+dcr = acos(sin(d0)*(pi - 2*d0) - cos(d0));     % EAC.9: critical clearing angle [rad] (L11 sl.71)
+tcr = sqrt(4*H*(dcr - d0)/(w0*Pm));            % EAC.10: critical clearing time [s] (L11 sl.72)
+fprintf('delta_cr  = %.4f deg = %.4f rad\n', dcr*180/pi, dcr);
+fprintf('t_cr      = %.2f ms\n', tcr*1e3);
+fprintf('delta_x < delta_max ? %d\n', dx < dmax);
+
+Sp    = Pmax*cos(d0);                          % synchronizing coefficient [pu] (L11 sl.56)
+gamma = sqrt(w0*Sp/(2*H));                     % small-signal swing frequency [rad/s]
+fSwing = gamma/(2*pi);                         % [Hz]
+fprintf('Sp = %.4f pu, gamma = %.3f rad/s = %.3f Hz\n', Sp, gamma, fSwing);
 % ---- PowerTools check ----
-% eac(Pm, PmaxPre, PmaxFault, PmaxPost, H, f): PmaxFault = 0 for a bolted fault
 PmaxFault = 0;
-r = eac(Pm, Pmax, PmaxFault, Pmax, H, f);
-fprintf('check delta0: %.4f | %.4f deg\n', d0*180/pi, r.d0_deg);
+r  = eac(Pm, Pmax, PmaxFault, Pmax, H, f, dc*180/pi);
+sc = synchCoef(Pmax, d0*180/pi, H, f);
+fprintf('check delta_x: %.4f | %.4f deg\n', dx*180/pi, r.dx_deg);
 fprintf('check delta_cr: %.4f | %.4f deg\n', dcr*180/pi, r.dcr_deg);
 fprintf('check t_cr: %.4f | %.4f ms\n', tcr*1e3, r.tcr*1e3);
+fprintf('check swing frequency: %.5f | %.5f Hz\n', fSwing, sc.fn);
 
-%% [T1 Transient stability] 1B  Clearing time given (Pe = 0): angle at clearing delta_c, max swing delta_x, back swing delta_y
-% Question: same setup as 1A, but the fault is cleared at tc. Where is the rotor when the fault
-% clears, how far does it swing forward and back, and is the system stable?
+%% [T1 Transient stability] 1B Time-domain swing curve with ode45: max/min swing for tc, t_cr by bisection, effect of damping D [Review: T1 Worked example 2]
+% Question: same machine as Worked example 1. Integrate the swing equation (exact speed form) to
+% get the swing for tc = 60 ms, find t_cr by bisection on the clearing time, and compare damping.
 clear;
+% Worked example 2: time-domain swing equation with ode45
 % ---- Givens ----
-f    = 60;          % [Hz]
-H    = 5.0;         % [s]
-Pm   = 1.0;         % [pu]
-Pmax = 2.5;         % pre = post fault peak [pu]
+f       = 60;          % system frequency [Hz]
+H       = 4.0;         % inertia constant [s]
+Pm      = 1.0;         % mechanical power [pu]
+Pmax    = 3.0;         % peak of the power-angle curve, pre = post fault [pu]
+PmaxF   = 0;           % peak during the fault (bolted fault) [pu]
+tc      = 60e-3;       % clearing time for parts A and C [s]
+tEnd    = 1.5;         % simulation length for parts A and B [s]
+tcLow   = 0.05;        % part B: clearing time known to be stable [s]
+tcHigh  = 0.50;        % part B: clearing time known to be unstable [s]
+nBisect = 40;          % part B: number of bisection steps
+tEndC   = 5;           % part C: simulation length [s]
+DList   = [0 2 200];   % part C: damping coefficients to compare [pu]
+tLate   = 4;           % part C: measure the swing after this time [s]
+
+% ---- Setup ----
+w0   = 2*pi*f;                                 % synchronous electrical speed [rad/s]
+d0   = asin(Pm/Pmax);                          % pre-fault angle [rad]
+dmax = pi - d0;                                % unstable limit [rad]
+% State x = [delta; dw], dw = omega - w0 [rad/s]   (TS.12, TS.14; L11 sl.43-45)
+%   d(delta)/dt = dw
+%   d(dw)/dt    = w0^2/(2H (w0 + dw)) * (Pm - Pe - D/w0^2 * dw)
+swing = @(x, Pe, D) [x(2); w0^2/(2*H*(w0 + x(2)))*(Pm - Pe - D/w0^2*x(2))];
+PeFault = @(delta) PmaxF*sin(delta);           % electrical power during the fault
+PePost  = @(delta) Pmax*sin(delta);            % electrical power after clearing
+odeOptions = odeset('RelTol', 1e-9, 'AbsTol', 1e-10);
+x0 = [d0; 0];                                  % start at d0 with no extra speed
+
+% ---- Part A: clear at tc, no damping ----
+D = 0;
+[tF, xF] = ode45(@(t, x) swing(x, PeFault(x(1)), D), [0 tc], x0, odeOptions);
+[tP, xP] = ode45(@(t, x) swing(x, PePost(x(1)), D), [tc tEnd], xF(end,:)', odeOptions);
+deltaPost = xP(:,1);                           % rotor angle after clearing [rad]
+fprintf('Part A: tc = %.0f ms\n', tc*1e3);
+fprintf('  delta(tc)   = %.4f deg\n', xF(end,1)*180/pi);
+fprintf('  max delta   = %.4f deg  (EAC, worked example 1: 34.5934)\n', max(deltaPost)*180/pi);
+fprintf('  min delta   = %.4f deg  (EAC, worked example 1: 4.8091)\n', min(deltaPost)*180/pi);
+
+% ---- Part B: critical clearing time by bisection ----
+lo = tcLow;
+hi = tcHigh;
+for k = 1:nBisect
+  tcTry = (lo + hi)/2;
+  [tF, xF] = ode45(@(t, x) swing(x, PeFault(x(1)), D), [0 tcTry], x0, odeOptions);
+  [tP, xP] = ode45(@(t, x) swing(x, PePost(x(1)), D), [tcTry tEnd], xF(end,:)', odeOptions);
+  if max(xP(:,1)) > dmax      % passed the unstable point -> unstable
+    hi = tcTry;
+  else
+    lo = tcTry;
+  end
+end
+tcrOde    = (lo + hi)/2;                       % [s]
+tcrClosed = sqrt(4*H*(acos(sin(d0)*(pi - 2*d0) - cos(d0)) - d0)/(w0*Pm));   % EAC.9-10 [s]
+fprintf('Part B: critical clearing time (ode45, exact omega) = %.2f ms\n', tcrOde*1e3);
+fprintf('        closed form EAC.10 (omega ~ w0)             = %.2f ms\n', tcrClosed*1e3);
+
+% ---- Part C: damping, clear at tc, watch the last second ----
+for i = 1:numel(DList)
+  D = DList(i);
+  [tF, xF] = ode45(@(t, x) swing(x, PeFault(x(1)), D), [0 tc], x0, odeOptions);
+  [tP, xP] = ode45(@(t, x) swing(x, PePost(x(1)), D), [tc tEndC], xF(end,:)', odeOptions);
+  deltaLate = xP(tP > tLate, 1);               % angles in the last second [rad]
+  amplitude = 0.5*(max(deltaLate) - min(deltaLate));
+  fprintf('Part C: D = %3d, swing amplitude in last second = %.4f deg\n', D, amplitude*180/pi);
+end
+% Plot the part A swing curve:
+% figure; plot([tF; tP], [xF(:,1); xP(:,1)]*180/pi); xlabel('t [s]'); ylabel('\delta [deg]'); grid on
+% ---- PowerTools check (swingSim and eac use the course form with omega ~ w0, so expect ~0.1 % difference) ----
+sw = swingSim(H, f, Pm, Pmax, PmaxF, Pmax, tc, tEnd);
+r  = eac(Pm, Pmax, PmaxF, Pmax, H, f);
+fprintf('check max swing: %.4f | %.4f deg\n', max(deltaPost)*180/pi, sw.dpeak_deg);
+fprintf('check t_cr closed form: %.4f | %.4f ms\n', tcrClosed*1e3, r.tcr*1e3);
+fprintf('PowerTools t_cr (course form) = %.2f ms vs ode45 exact speed form = %.2f ms\n', r.tcr*1e3, tcrOde*1e3);
+
+%% [T1 Transient stability] 1C Equal-area with different numbers: delta0, delta_max, delta_c, delta_x, delta_y, delta_cr, t_cr, swing frequency [Review: T1 Now you try 1]
+% Question: Pm = 1 pu, Pmax = 2.5 pu, H = 5 s, bolted fault cleared at 80 ms.
+clear;
+% Now-you-try 1: equal-area criterion, fault power = 0
+% ---- Givens ----
+f    = 60;          % system frequency [Hz]
+H    = 5.0;         % inertia constant [s]
+Pm   = 1.0;         % mechanical power [pu]
+Pmax = 2.5;         % peak of the power-angle curve, pre = post fault [pu]
 tc   = 80e-3;       % clearing time [s]
-tEnd = 2;           % simulation window for the check [s]
+
 % ---- Solution ----
-w0   = 2*pi*f;
-d0   = asin(Pm/Pmax);                          % (L11 sl.69)
-dmax = pi - d0;                                % (L11 sl.71)
-dc   = (w0/(4*H))*Pm*tc^2 + d0;                % EAC.5: Pe = 0 -> delta grows as t^2 (L11 sl.64)
-areaForward = @(dx) cos(dx) + (Pm/Pmax)*(dx - d0) - cos(dc);          % EAC.7, A1 = A2 (L11 sl.65)
-dx   = fzero(areaForward, [dc, dmax]);         % forward swing [rad]
-areaReverse = @(dy) Pm*dy + Pmax*cos(dy) - (Pm*dx + Pmax*cos(dx));    % EAC.8, A3 = A4 (L11 sl.67)
-dy   = fzero(areaReverse, [-pi/2, d0]);        % back swing [rad]
-stable = dx < dmax;
-fprintf('delta_c = %.4f, delta_x = %.4f, delta_y = %.4f deg, stable = %d\n', dc*180/pi, dx*180/pi, dy*180/pi, stable);
+w0 = 2*pi*f;                                   % synchronous electrical speed [rad/s]
+d0 = asin(Pm/Pmax);                            % pre-fault angle [rad]
+fprintf('delta0    = %.4f deg\n', d0*180/pi);
+dmax = pi - d0;                                % unstable limit [rad]
+fprintf('delta_max = %.4f deg\n', dmax*180/pi);
+dc = (w0/(4*H))*Pm*tc^2 + d0;                  % EAC.5: angle at clearing [rad]
+fprintf('delta_c   = %.4f deg\n', dc*180/pi);
+areaForward = @(dx) cos(dx) + (Pm/Pmax)*(dx - d0) - cos(dc);          % EAC.7
+dx = fzero(areaForward, [dc, dmax]);
+fprintf('delta_x   = %.4f deg\n', dx*180/pi);
+areaReverse = @(dy) Pm*dy + Pmax*cos(dy) - (Pm*dx + Pmax*cos(dx));    % EAC.8
+dy = fzero(areaReverse, [-pi/2, d0]);
+fprintf('delta_y   = %.4f deg\n', dy*180/pi);
+dcr = acos(sin(d0)*(pi - 2*d0) - cos(d0));     % EAC.9 [rad]
+tcr = sqrt(4*H*(dcr - d0)/(w0*Pm));            % EAC.10 [s]
+fprintf('delta_cr  = %.4f deg\n', dcr*180/pi);
+fprintf('t_cr      = %.2f ms\n', tcr*1e3);
+Sp     = Pmax*cos(d0);                         % synchronizing coefficient [pu] (L11 sl.56)
+gamma  = sqrt(w0*Sp/(2*H));                    % swing frequency [rad/s]
+fSwing = gamma/(2*pi);                         % [Hz]
+fprintf('Sp = %.4f pu, gamma = %.4f rad/s, f_swing = %.4f Hz\n', Sp, gamma, fSwing);
 % ---- PowerTools check ----
 PmaxFault = 0;
-s = swingSim(H, f, Pm, Pmax, PmaxFault, Pmax, tc, tEnd);          % simulated swing curve
-r = eac(Pm, Pmax, PmaxFault, Pmax, H, f, dc*180/pi);              % areas at this clearing angle
+r  = eac(Pm, Pmax, PmaxFault, Pmax, H, f, dc*180/pi);
+sc = synchCoef(Pmax, d0*180/pi, H, f);
 fprintf('check delta_x: %.4f | %.4f deg\n', dx*180/pi, r.dx_deg);
-fprintf('check delta_x vs swingSim peak: %.4f | %.4f deg\n', dx*180/pi, s.dpeak_deg);
-fprintf('check delta_y vs swingSim min: %.4f | %.4f deg\n', dy*180/pi, min(s.delta_deg));
+fprintf('check delta_cr: %.4f | %.4f deg\n', dcr*180/pi, r.dcr_deg);
+fprintf('check t_cr: %.4f | %.4f ms\n', tcr*1e3, r.tcr*1e3);
+fprintf('check swing frequency: %.5f | %.5f Hz\n', fSwing, sc.fn);
 
-%% [T1 Transient stability] 1C  Fault power NOT zero (r1, r2 curves): delta0, delta0_post, delta_max, delta_cr, t_cr
-% Question: during the fault the curve drops to r1*Pmax; after clearing (a line removed) it is
-% r2*Pmax. Find the critical clearing angle and time.
+%% [T1 Transient stability] 1D Fault power NOT zero (r1, r2): delta0_post, delta_max, delta_cr, t_cr, delta_c and delta_x for tc [Review: T1 Now you try 2]
+% Question: Pmax = 2 pu before, r1*Pmax during the fault, r2*Pmax after; Pm = 1 pu, H = 5 s.
+% Find the critical clearing angle and time, then the angle at clearing and the max swing for tc = 150 ms.
 clear;
+% Now-you-try 2: fault power not zero (L11 sl.73, 77): r1 during fault, r2 after
 % ---- Givens ----
-f    = 60;          % [Hz]
-H    = 5.0;         % [s]
-Pm   = 1.0;         % [pu]
-Pmax = 2.0;         % pre-fault peak [pu]
-r1   = 0.3;         % fault curve = r1*Pmax
-r2   = 0.8;         % post-fault curve = r2*Pmax
-tSearch = 1.0;      % window to search for t_cr [s]
+f       = 60;          % system frequency [Hz]
+H       = 5.0;         % inertia constant [s]
+Pm      = 1.0;         % mechanical power [pu]
+Pmax    = 2.0;         % pre-fault curve peak [pu]
+r1      = 0.3;         % fault curve = r1*Pmax
+r2      = 0.8;         % post-fault curve = r2*Pmax
+tcClear = 150e-3;      % clearing time to analyse [s]
+tSearch = 1.0;         % window to search for t_cr [s]
+tEnd    = 3.0;         % simulation length after clearing [s]
+tcStep  = 5e-3;        % check clearing this much before/after t_cr [s]
+
 % ---- Solution ----
-w0        = 2*pi*f;
-PmaxFault = r1*Pmax;
-PmaxPost  = r2*Pmax;
-d0     = asin(Pm/Pmax);                        % start on the pre-fault curve (L11 sl.69)
-d0post = asin(Pm/PmaxPost);                    % post-fault resting angle     (L11 sl.73)
-dmax   = pi - d0post;                          % post-fault point of no return
-numerator   = (Pm/Pmax)*(d0 - dmax) + r1*cos(d0) - r2*cos(dmax);   % EAC.11 with dx = dmax (L11 sl.73, 77)
+w0 = 2*pi*f;                                   % synchronous electrical speed [rad/s]
+PmaxFault = r1*Pmax;                           % [pu]
+PmaxPost  = r2*Pmax;                           % [pu]
+d0     = asin(Pm/Pmax);                        % pre-fault angle [rad]
+d0post = asin(Pm/PmaxPost);                    % post-fault stable equilibrium [rad]
+dmax   = pi - d0post;                          % post-fault unstable limit [rad]
+fprintf('delta0         = %.4f deg\n', d0*180/pi);
+fprintf('delta0_post    = %.4f deg\n', d0post*180/pi);
+fprintf('delta_max_post = %.4f deg\n', dmax*180/pi);
+
+numerator   = (Pm/Pmax)*(d0 - dmax) + r1*cos(d0) - r2*cos(dmax);   % EAC.11 with dx = dmax
 denominator = r1 - r2;
-dcr = acos(numerator/denominator);
-% No closed form for t_cr when Pe ~= 0: integrate the fault-on swing equation (L11 sl.43-44)
-swingFault = @(t, x) [x(2); w0/(2*H)*(Pm - PmaxFault*sin(x(1)))];
-odeOptions = odeset('RelTol', 1e-10, 'AbsTol', 1e-12);
-[tF, xF]   = ode45(swingFault, [0 tSearch], [d0; 0], odeOptions);
-kCross = find(xF(:,1) >= dcr, 1);
-tcr    = interp1(xF(kCross-1:kCross, 1), tF(kCross-1:kCross), dcr);
-fprintf('delta0 = %.4f, delta0_post = %.4f, delta_max = %.4f deg\n', d0*180/pi, d0post*180/pi, dmax*180/pi);
-fprintf('delta_cr = %.4f deg, t_cr = %.2f ms\n', dcr*180/pi, tcr*1e3);
-% ---- PowerTools check ----
-r = eac(Pm, Pmax, PmaxFault, PmaxPost, H, f);
+dcr = acos(numerator/denominator);             % [rad]
+fprintf('delta_cr       = %.4f deg\n', dcr*180/pi);
+
+% Critical clearing time: integrate the fault-on swing equation until delta = delta_cr
+PeFault    = @(delta) PmaxFault*sin(delta);
+PePost     = @(delta) PmaxPost*sin(delta);
+swingFault = @(t, x) [x(2); w0^2/(2*H*(w0 + x(2)))*(Pm - PeFault(x(1)))];
+swingPost  = @(t, x) [x(2); w0^2/(2*H*(w0 + x(2)))*(Pm - PePost(x(1)))];
+odeOptions = odeset('RelTol', 1e-10, 'AbsTol', 1e-10);
+x0 = [d0; 0];
+[tFault, xFault] = ode45(swingFault, [0 tSearch], x0, odeOptions);
+deltaFault = xFault(:,1);
+kCross = find(deltaFault >= dcr, 1);
+tcr = interp1(deltaFault(kCross-1:kCross), tFault(kCross-1:kCross), dcr);   % [s]
+fprintf('t_cr (ode45)   = %.2f ms\n', tcr*1e3);
+
+% Check: clear just before and just after t_cr
+tcCheck = [tcr - tcStep, tcr + tcStep];
+for i = 1:numel(tcCheck)
+  [tF, xF] = ode45(swingFault, [0 tcCheck(i)], x0, odeOptions);
+  [tP, xP] = ode45(swingPost, [tcCheck(i) tEnd], xF(end,:)', odeOptions);
+  fprintf('tc = %.1f ms: max delta = %.2f deg\n', tcCheck(i)*1e3, max(xP(:,1))*180/pi);
+end
+
+% Clearing at tcClear: angle at clearing, then the maximum swing
+[tF, xF] = ode45(swingFault, [0 tcClear], x0, odeOptions);
+dc = xF(end,1);                                % [rad]
+[tP, xP] = ode45(swingPost, [tcClear tEnd], xF(end,:)', odeOptions);
+fprintf('tc = %.0f ms: delta_c = %.4f deg, max delta (simulated) = %.4f deg\n', tcClear*1e3, dc*180/pi, max(xP(:,1))*180/pi);
+A1 = Pm*(dc - d0) + PmaxFault*(cos(dc) - cos(d0));        % speed gained during the fault
+A2 = @(dx) PmaxPost*(cos(dc) - cos(dx)) - Pm*(dx - dc);   % speed removed from dc to dx
+dx = fzero(@(dx) A2(dx) - A1, [dc, dmax]);     % [rad]
+fprintf('EAC.11 delta_x for tc = %.0f ms: %.4f deg\n', tcClear*1e3, dx*180/pi);
+% ---- PowerTools check (eac integrates the course form; the page uses the exact speed form) ----
+r  = eac(Pm, Pmax, PmaxFault, PmaxPost, H, f);
+rc = eac(Pm, Pmax, PmaxFault, PmaxPost, H, f, dc*180/pi);
 fprintf('check delta_max: %.4f | %.4f deg\n', dmax*180/pi, r.dmax_deg);
 fprintf('check delta_cr: %.4f | %.4f deg\n', dcr*180/pi, r.dcr_deg);
-fprintf('check t_cr: %.3f | %.3f ms\n', tcr*1e3, r.tcr*1e3);
-eacPlot(Pm, Pmax, PmaxFault, PmaxPost, [], H, f);   % shaded A1 = A2 picture
+fprintf('check delta_x for tc: %.4f | %.4f deg\n', dx*180/pi, rc.dx_deg);
+fprintf('PowerTools t_cr (course form) = %.2f ms vs page exact form = %.2f ms\n', r.tcr*1e3, tcr*1e3);
+eacPlot(Pm, Pmax, PmaxFault, PmaxPost, [], H, f);
 
-%% [T1 Transient stability] 1D  Clearing ANGLE given: is it stable? areas A1, A2 available, max swing
+%% [T1 Transient stability] 1E  Clearing ANGLE given: is it stable? areas A1, A2 available, max swing
 % Question: for the curves of 1C, the fault is cleared at delta_c. Compare the accelerating area
 % with the decelerating area available before delta_max, and find the max swing if stable.
 clear;
@@ -494,7 +705,7 @@ fprintf('check A2 available: %.6f | %.6f\n', A2av, r.A2avail);
 fprintf('check delta_x: %.4f | %.4f deg\n', dx*180/pi, r.dx_deg);
 eacPlot(Pm, Pmax, PmaxFault, PmaxPost, dcDeg);
 
-%% [T1 Transient stability] 1E  Network to Pmax: generator X'd + line + mid-line fault, then delta_cr
+%% [T1 Transient stability] 1F  Network to Pmax: generator X'd + line + mid-line fault, then delta_cr
 % Question: E' behind X'd feeds an infinite bus V through a line (pi model). A fault to ground
 % through Zfault occurs at the middle of the line, then clears (line back in service).
 % Find Pmax before/during/after from the ABCD matrices, then delta_cr and t_cr.
@@ -531,7 +742,7 @@ r = eac(Pm, Ep*V/abs(MpreT(1,2)), Ep*V/abs(MfltT(1,2)), Ep*V/abs(MpreT(1,2)), H,
 fprintf('check Pmax fault: %.5f | %.5f pu\n', PmaxFault, Ep*V/abs(MfltT(1,2)));
 fprintf('check delta_cr: %.4f | %.4f deg\n', dcr*180/pi, r.dcr_deg);
 
-%% [T1 Transient stability] 1F  Small disturbance: synchronizing coefficient Sp and swing frequency
+%% [T1 Transient stability] 1G  Small disturbance: synchronizing coefficient Sp and swing frequency
 % Question: after a small disturbance the rotor oscillates about delta0. Find Sp and the
 % natural frequency of the oscillation.
 clear;
@@ -552,7 +763,124 @@ r = synchCoef(Pmax, d0*180/pi, H, f);
 fprintf('check Sp: %.5f | %.5f pu\n', Sp, r.Sp);
 fprintf('check swing frequency: %.5f | %.5f Hz\n', fSwing, r.fn);
 
-%% [T2a Steady-state stability] 2A  Power limit of a line: Pmax = |VS||VR|/|B| and the angle for a given P
+%% [T2a Steady-state stability] 2A Constant-PF load behind a source reactance: max power per PF, two load voltages, voltage sag, nose sweep [Review: T2 Worked example 2]
+% Question: Vs = 7200 V behind Xs = 5 ohm. Find Pmax for three power factors, the two load
+% voltages at 3 MW (0.9 lag), and how the voltage sags with load.
+clear;
+% Worked example 2: constant-PF load behind a source reactance (nose curves, L11 sl.24-26)
+% ---- Givens ----
+Vs      = 7200;                     % source voltage [V rms per phase]
+Xs      = 5;                        % source reactance [ohm]
+pfList  = [0.9  1.0  0.95];         % load power factors to compare
+sgnList = [ 1    1   -1  ];         % +1 lagging (inductive), -1 leading
+names   = {'0.9 lagging', '1.0', '0.95 leading'};
+Pload   = 3e6;                      % load power for the two-voltage question [W]
+pfLoad  = 0.9;                      % its power factor (lagging)
+Psag    = [2.5e6 2.75e6];           % powers for the voltage-sag comparison [W]
+Zsweep  = logspace(-1, 3, 2000);    % |ZL| values for the nose-curve sweep [ohm]
+
+% ---- Maximum power for each power factor (L11 sl.26) ----
+for k = 1:numel(pfList)
+  phi   = sgnList(k)*acos(pfList(k));          % impedance angle [rad], + = lagging
+  PmaxK = Vs^2/(2*Xs)*(1 - sin(phi))/cos(phi); % [W]
+  fprintf('PF %-13s phi = %+7.3f deg  Pmax = %.3f MW\n', names{k}, phi*180/pi, PmaxK/1e6);
+end
+
+% ---- Two load voltages at Pload, pfLoad lagging ----
+% P = Vs^2 Z cos(phi)/(Z^2 + 2 Xs Z sin(phi) + Xs^2)  ->  quadratic in Z = |ZL|
+phiLoad = acos(pfLoad);                        % [rad]
+quadZ   = [Pload, 2*Pload*Xs*sin(phiLoad) - Vs^2*cos(phiLoad), Pload*Xs^2];
+Zroots  = sort(roots(quadZ), 'descend');       % [high |Z|; low |Z|]
+VLroots = sqrt(Pload*Zroots/cos(phiLoad));     % |VL|^2 = P|ZL|/cos(phi) (L11 sl.26)
+for k = 1:2
+  fprintf('|ZL| = %7.3f ohm -> |VL| = %7.1f V (%.3f of Vs)\n', Zroots(k), VLroots(k), VLroots(k)/Vs);
+end
+ZLhigh = Zroots(1)*exp(1j*phiLoad);            % upper-branch load impedance
+VLchk  = abs(Vs*ZLhigh/(ZLhigh + 1j*Xs));      % voltage divider (L11 sl.24)
+fprintf('divider check |VL| = %.1f V\n', VLchk);
+
+% ---- Voltage sag for higher load power on the upper branch ----
+for k = [1 3]
+  phi = sgnList(k)*acos(pfList(k));
+  for Pk = Psag
+    quadK = [Pk, 2*Pk*Xs*sin(phi) - Vs^2*cos(phi), Pk*Xs^2];
+    Zhigh = max(real(roots(quadK)));
+    fprintf('PF %-13s P = %.2f MW |VL| = %.1f V\n', names{k}, Pk/1e6, sqrt(Pk*Zhigh/cos(phi)));
+  end
+end
+
+% ---- Nose-curve sweep over |ZL| ----
+for k = 1:numel(pfList)
+  phi = sgnList(k)*acos(pfList(k));
+  RL  = Zsweep*cos(phi);
+  XL  = Zsweep*sin(phi);
+  Pl  = Vs^2*RL./(RL.^2 + (Xs + XL).^2);       % load power [W]
+  Vl  = Vs*Zsweep./sqrt(RL.^2 + (Xs + XL).^2); % load voltage [V]
+  [Pnose, iNose] = max(Pl);
+  fprintf('%s: sweep Pmax = %.3f MW at |VL| = %.3f pu\n', names{k}, Pnose/1e6, Vl(iNose)/Vs);
+end
+% plot(Pl/1e6, Vl/Vs) draws the nose curve for the last PF
+% ---- PowerTools check ----
+M = abcdSeries(1j*Xs);                           % the source reactance as a 2-port
+nc = noseCurve(M, Vs, pfLoad, 'lag', Pload);
+fprintf('check upper |VL|: %.3f | %.3f V\n', VLroots(1), nc.Vhigh);
+fprintf('check lower |VL|: %.3f | %.3f V\n', VLroots(2), nc.Vlow);
+for k = 1:numel(pfList)
+  if sgnList(k) > 0
+    typ = 'lag';
+  else
+    typ = 'lead';
+  end
+  phi = sgnList(k)*acos(pfList(k));
+  PmaxK = Vs^2/(2*Xs)*(1 - sin(phi))/cos(phi);
+  nn = noseCurve(M, Vs, pfList(k), typ);
+  fprintf('check Pmax %s: %.5f | %.5f MW\n', names{k}, PmaxK/1e6, nn.Pnose/1e6);
+end
+
+%% [T2a Steady-state stability] 2B Shunt compensation at the sending end of a 0.15-wavelength line: Zin, Xp, capacitor, currents [Review: T2 Now you try 2]
+% Question: lossless 0.15-wavelength line feeding 100 + j60 ohm; VS = 220 kV.
+clear;
+% Try 2: shunt compensation at the sending end of a lossless line
+% ---- Givens ----
+f       = 60;            % frequency [Hz]
+L       = 0.923e-6;      % [H/m]
+C       = 14.30e-12;     % [F/m]
+lenFrac = 0.15;          % line length [wavelengths]
+ZL      = 100 + 60j;     % load per phase [ohm]
+VS      = 220e3;         % sending voltage [V rms per phase]
+
+% ---- Solution ----
+w  = 2*pi*f;
+Z0 = sqrt(L/C);                                % [ohm]
+bl = 2*pi*lenFrac;                             % beta*l [rad]
+fprintf('Z0 = %.3f ohm, beta*l = %.2f deg\n', Z0, bl*180/pi);
+Zin = Z0*(ZL + 1j*Z0*tan(bl))/(Z0 + 1j*ZL*tan(bl));     % SS.15
+fprintf('Zin = %.3f %+.3fj ohm\n', real(Zin), imag(Zin));
+Rin = real(Zin);
+Xin = imag(Zin);
+Xp  = -Rin^2/Xin - Xin;                        % parallel reactance (L11 sl.18)
+fprintf('Xp = %.3f ohm\n', Xp);
+Ccomp = -1/(w*Xp);                             % capacitor if Xp < 0 [F]
+fprintf('Ccomp = %.3f uF\n', Ccomp*1e6);
+Zcomp = 1/(1/Zin + 1/(1j*Xp));
+fprintf('Zin with shunt = %.3f %+.3fj ohm\n', real(Zcomp), imag(Zcomp));
+ISbefore = VS/Zin;                             % [A]
+ISafter  = VS/Zcomp;                           % [A]
+Pdelivered = real(VS*conj(ISafter));           % [W]
+Qshunt     = VS^2/abs(Xp);                     % [var]
+fprintf('|IS| before = %.2f A, after = %.2f A\n', abs(ISbefore), abs(ISafter));
+fprintf('P = %.2f MW both cases\n', Pdelivered/1e6);
+fprintf('Reactive power of shunt element = %.3f Mvar per phase\n', Qshunt/1e6);
+% ---- PowerTools check ----
+len  = lenFrac/(f*sqrt(L*C));                    % line length [m]
+M    = abcdLine(0, L, C, 0, len, f);
+ZinT = zin(M, ZL);
+XpT  = parallelCompX(ZinT);
+fprintf('check Zin real: %.4f | %.4f ohm\n', real(Zin), real(ZinT));
+fprintf('check Xp: %.4f | %.4f ohm\n', Xp, XpT);
+fprintf('check compensated R: %.4f | %.4f ohm\n', real(Zcomp), real(par(ZinT, 1j*XpT)));
+
+%% [T2a Steady-state stability] 2C  Power limit of a line: Pmax = |VS||VR|/|B| and the angle for a given P
 % Question: a lossless line connects two buses held at |VS| and |VR|. Find the line ABCD, the
 % steady-state power limit, and the angle delta between VS and VR when the line carries P.
 clear;
@@ -580,65 +908,6 @@ q = sgPower(VS, VR, delta*180/pi, abs(M(1,2)));   % same power-angle law, X = |B
 fprintf('check |B|: %.4f | %.4f ohm\n', abs(B), abs(M(1,2)));
 fprintf('check P at delta: %.4f | %.4f MW\n', P/1e6, q.P/1e6);
 
-%% [T2a Steady-state stability] 2B  Constant-PF load behind a source reactance: max power (nose) and the two load voltages
-% Question: a source Vs behind reactance Xs feeds a load at power factor pf. Find the maximum
-% power that can be delivered and the two possible load voltages at load power P.
-clear;
-% ---- Givens ----
-Vs     = 7200;      % source voltage [V rms per phase]
-Xs     = 5;         % source reactance [ohm]
-pf     = 0.9;       % load power factor
-pfType = 'lag';     % 'lag' or 'lead'
-P      = 3e6;       % load power for the two-voltage part [W]
-% ---- Solution ----
-sgn = 1;
-if strcmp(pfType, 'lead')
-  sgn = -1;
-end
-phi  = sgn*acos(pf);                                          % impedance angle [rad]
-Pmax = Vs^2/(2*Xs)*(1 - sin(phi))/cos(phi);                   % nose (L11 sl.26)
-quadZ = [P, 2*P*Xs*sin(phi) - Vs^2*cos(phi), P*Xs^2];         % P(|ZL|) = P -> quadratic (L11 sl.24-25)
-Zr   = sort(roots(quadZ), 'descend');
-VL   = sqrt(P*Zr/cos(phi));                                   % |VL|^2 = P|ZL|/cos(phi)
-fprintf('Pmax = %.4f MW; at P: |VL| = %.1f V (upper) and %.1f V (lower)\n', Pmax/1e6, VL(1), VL(2));
-% ---- PowerTools check ----
-M  = abcdSeries(1j*Xs);                        % source reactance as a 2-port
-nc = noseCurve(M, Vs, pf, pfType, P);
-nn = noseCurve(M, Vs, pf, pfType);
-fprintf('check Pmax: %.5f | %.5f MW\n', Pmax/1e6, nn.Pnose/1e6);
-fprintf('check upper |VL|: %.3f | %.3f V\n', VL(1), nc.Vhigh);
-fprintf('check lower |VL|: %.3f | %.3f V\n', VL(2), nc.Vlow);
-
-%% [T2a Steady-state stability] 2C  Shunt (parallel) compensation at the sending end: Xp, capacitor, currents
-% Question: a lossless line of length l feeds ZL. Find Zin, the parallel reactance that makes
-% the input purely resistive, the capacitor value, and the source current before/after.
-clear;
-% ---- Givens ----
-f       = 60;            % [Hz]
-L       = 0.923e-6;      % [H/m]
-C       = 14.30e-12;     % [F/m]
-lenFrac = 0.15;          % [wavelengths]
-ZL      = 100 + 60j;     % load [ohm]
-VS      = 220e3;         % sending voltage [V rms per phase]
-% ---- Solution ----
-w   = 2*pi*f;
-Z0  = sqrt(L/C);
-bl  = 2*pi*lenFrac;
-Zin = Z0*(ZL + 1j*Z0*tan(bl))/(Z0 + 1j*ZL*tan(bl));   % SS.15 (L11 sl.8, 17)
-Xp  = -real(Zin)^2/imag(Zin) - imag(Zin);              % parallel reactance (L11 sl.18-19)
-Ccomp = -1/(w*Xp);                                     % Xp < 0 -> capacitor [F]
-Zcomp = 1/(1/Zin + 1/(1j*Xp));                         % compensated input
-fprintf('Zin = %.3f %+.3fj, Xp = %.3f ohm, C = %.3f uF\n', real(Zin), imag(Zin), Xp, Ccomp*1e6);
-fprintf('|IS| before = %.2f A, after = %.2f A\n', abs(VS/Zin), abs(VS/Zcomp));
-% ---- PowerTools check ----
-len = lenFrac/(f*sqrt(L*C));                           % length in metres
-M   = abcdLine(0, L, C, 0, len, f);
-ZinT = zin(M, ZL);
-XpT  = parallelCompX(ZinT);
-fprintf('check Zin real: %.4f | %.4f ohm\n', real(Zin), real(ZinT));
-fprintf('check Xp: %.4f | %.4f ohm\n', Xp, XpT);
-fprintf('check compensated R: %.4f | %.4f ohm\n', real(Zcomp), real(par(ZinT, 1j*XpT)));
-
 %% [T2a Steady-state stability] 2D  Series compensation: a series capacitor raises Pmax and lowers delta
 % Question: a line of series reactance X connects |VS| and |VR|. A series capacitor cancels a
 % fraction k of X. Find Pmax and the angle at power P with and without compensation.
@@ -663,79 +932,138 @@ q1 = sgPower(VS, VR, delta1*180/pi, abs(M(1,2)));
 fprintf('check Pmax compensated: %.5f | %.5f pu\n', Pmax1, q1.Pmax);
 fprintf('check P at delta1: %.5f | %.5f pu\n', P, q1.P);
 
-%% [T2b Voltage regulation] 2E  Lossless line at full load: VS needed, no-load voltage and % regulation
-% Question: a lossless line must deliver Prat at power factor pf with |VL| held. Find VS, the
-% receiving voltage at no load (VS fixed) and the percent regulation.
+%% [T2b Voltage regulation] 2E Lossless 0.1-wavelength line: ABCD, power limit, full-load VS, no-load voltage, regulation, length table [Review: T2 Worked example 1]
+% Question: lossless 60 Hz line, 0.1 wavelength. Find the ABCD, the power limit at 200 kV both
+% ends, VS for 100 MW at 0.9 lag with VL = 200 kV, the no-load voltage and the regulation.
 clear;
-% ---- Givens (per phase) ----
-f       = 60;            % [Hz]
-L       = 0.923e-6;      % [H/m]
-C       = 14.30e-12;     % [F/m]
-lenFrac = 0.1;           % [wavelengths]
-VLfl    = 200e3;         % full-load receiving voltage [V rms]
-Prat    = 100e6;         % full-load power [W]
-pf      = 0.9;           % load power factor
-pfType  = 'lag';         % 'lag' or 'lead'
-% ---- Solution ----
-len = lenFrac/(f*sqrt(L*C));                   % [m]
-Z0  = sqrt(L/C);
-bl  = 2*pi*lenFrac;
-A   = cos(bl);                                 % lossless ABCD (L8 sl.12, L11 sl.11)
-B   = 1j*Z0*sin(bl);
-sgn = -1;
-if strcmp(pfType, 'lead')
-  sgn = 1;
+% Worked example 1: lossless 60 Hz line, 0.1 wavelength, full-load regulation
+% ---- Givens ----
+f        = 60;          % frequency [Hz]
+R        = 0;           % series resistance [ohm/m]
+L        = 0.923e-6;    % series inductance [H/m] (L11 sl.11)
+C        = 14.30e-12;   % shunt capacitance [F/m]
+G        = 0;           % shunt conductance [S/m]
+lenFrac  = 0.1;         % line length as a fraction of the wavelength
+Vend     = 200e3;       % (b) |VS| = |VL| for the power limit [V rms per phase]
+VLfl     = 200e3;       % (c) full-load receiving voltage [V rms per phase]
+PF       = 0.9;         % (c) load power factor, lagging
+Prat     = 100e6;       % (c) rated load power per phase [W]
+lenList  = [0.05 0.10 0.15 0.20 0.24];   % (f) lengths to compare [wavelengths]
+
+% ---- (a) ABCD of the line from R, L, C, G (L8 sl.10) ----
+w   = 2*pi*f;                                  % [rad/s]
+lam = 1/(f*sqrt(L*C));                         % wavelength [m]
+len = lenFrac*lam;                             % line length [m]
+z   = R + 1j*w*L;                              % series impedance per metre
+y   = G + 1j*w*C;                              % shunt admittance per metre
+Z0  = sqrt(z/y);                               % characteristic impedance [ohm]
+gam = sqrt(z*y);                               % propagation constant [1/m]
+A   = cosh(gam*len);
+B   = Z0*sinh(gam*len);
+Cc  = sinh(gam*len)/Z0;
+D   = cosh(gam*len);
+bl  = imag(gam)*len;                           % beta*l [rad]
+fprintf('wavelength = %.2f km, length = %.2f km\n', lam/1e3, len/1e3);
+fprintf('Z0 = %.3f ohm, beta*l = %.3f deg\n', real(Z0), bl*180/pi);
+fprintf('A = D = %.4f\n', real(A));
+fprintf('B = j%.4f ohm\n', imag(B));
+fprintf('C = j%.4e S\n', imag(Cc));
+fprintf('AD - BC = %.4f\n', real(A*D - B*Cc));
+
+% ---- (b) maximum power with |VS| = |VL| = Vend (SS.11, L11 sl.10-11) ----
+PmaxB = Vend^2/(real(Z0)*sin(bl));             % [W per phase]
+fprintf('Pmax = %.2f MW per phase\n', PmaxB/1e6);
+
+% ---- (c) full-load impedance and current (SS.17-18, L11 sl.28) ----
+ZLmag = VLfl^2*PF/Prat;                        % SS.18 [ohm]
+ZL    = ZLmag*exp(1j*acos(PF));                % lagging PF -> positive angle
+IL    = VLfl/ZL;                               % load current [A]
+fprintf('|ZL| = %.1f ohm, ZL = %.2f %+.2fj ohm\n', ZLmag, real(ZL), imag(ZL));
+fprintf('|IL| = %.2f A at %.2f deg\n', abs(IL), angle(IL)*180/pi);
+
+% ---- (d) source voltage: ABCD and SS.19 agree ----
+VS  = A*VLfl + B*IL;                           % [V]
+tbl = tan(bl);
+VS19 = VLfl*(ZL + 1j*Z0*tbl)/(cos(bl)*(ZL + 1j*Z0*tbl) - 1j*sin(bl)*(Z0 + 1j*ZL*tbl));
+fprintf('VS (ABCD)  = %.2f kV at %.3f deg\n', abs(VS)/1e3, angle(VS)*180/pi);
+fprintf('VS (SS.19) = %.2f kV at %.3f deg\n', abs(VS19)/1e3, angle(VS19)*180/pi);
+delta = angle(VS) - angle(VLfl);               % VS relative to VL [rad]
+PL    = VLfl*abs(VS)*sin(delta)/abs(B);        % SS.10 [W]
+PmaxD = VLfl*abs(VS)/abs(B);                   % power limit at this VS [W]
+fprintf('delta = %.3f deg, PL = %.2f MW (SS.10)\n', delta*180/pi, PL/1e6);
+fprintf('Pmax at this VS = %.2f MW\n', PmaxD/1e6);
+
+% ---- (e) no-load voltage and regulation (SS.19-20, L11 sl.29) ----
+VLnl = abs(VS)/abs(A);                         % = |VS| sec(beta l) [V]
+reg  = (VLnl - VLfl)/VLfl;                     % fraction
+fprintf('VL no-load = %.2f kV, regulation = %.2f %%\n', VLnl/1e3, 100*reg);
+
+% ---- (f) how Pmax and sec(beta l) change with length ----
+blList   = 2*pi*lenList;                       % beta*l for each length [rad]
+PmaxList = Vend^2./(real(Z0)*sin(blList));     % [W]
+secList  = 1./cos(blList);
+fprintf('l/lambda  Pmax [MW]  sec(bl)\n');
+for k = 1:numel(lenList)
+  fprintf('%.2f      %8.1f   %7.4f\n', lenList(k), PmaxList(k)/1e6, secList(k));
 end
-IL  = Prat/(VLfl*pf)*exp(1j*sgn*acos(pf));     % load current [A]
-VS  = A*VLfl + B*IL;                           % (L8 sl.10)
-VLnl = abs(VS)/abs(A);                         % no load: VR = VS/A (L11 sl.27-29)
-reg  = (VLnl - VLfl)/VLfl;
-fprintf('|VS| = %.2f kV at %.3f deg, VL no-load = %.2f kV, regulation = %.2f %%\n', abs(VS)/1e3, angle(VS)*180/pi, VLnl/1e3, 100*reg);
 % ---- PowerTools check ----
-M = abcdLine(0, L, C, 0, len, f);
-g = lineReg(M, VLfl, iFromS(sPF(Prat, pf, pfType), VLfl));
+M = abcdLine(R, L, C, G, len, f);
+g = lineReg(M, VLfl, IL);
+deltaLimitDeg = 90;                              % power limit occurs at 90 deg
+q = sgPower(Vend, Vend, deltaLimitDeg, abs(M(1,2)));
+fprintf('check |B|: %.4f | %.4f ohm\n', abs(B), abs(M(1,2)));
+fprintf('check Pmax: %.4f | %.4f MW\n', PmaxB/1e6, q.P/1e6);
 fprintf('check |VS|: %.4f | %.4f kV\n', abs(VS)/1e3, abs(g.V1)/1e3);
 fprintf('check regulation: %.4f | %.4f %%\n', 100*reg, 100*g.reg);
 
-%% [T2b Voltage regulation] 2F  Lossy long line from R, L, C, G: Z0, A, B, VS, delta, regulation
-% Question: a lossy line of given length delivers P at pf with |VL| held. Find Z0, A, B, IL, VS,
-% the angle between VS and VL, the no-load voltage and the regulation.
+%% [T2b Voltage regulation] 2F Lossy 250 km line: Z0, A, B, IL, VS, delta, no-load voltage, regulation, power-limit estimate [Review: T2 Now you try 1]
+% Question: R, L, C per metre, 250 km, VL = 132 kV held, 30 MW at 0.95 lag per phase.
 clear;
-% ---- Givens (per phase) ----
-f      = 60;            % [Hz]
-R      = 0.534e-3;      % [ohm/m]
-L      = 0.905e-6;      % [H/m]
-C      = 13.56e-12;     % [F/m]
-G      = 0;             % [S/m]
-len    = 250e3;         % [m]
-VL     = 132e3;         % load voltage [V rms]
-P      = 30e6;          % load power [W]
-pf     = 0.95;          % load power factor
-pfType = 'lag';         % 'lag' or 'lead'
-% ---- Solution ----
+% Try 1: lossy 250 km line, constant VL; find VS, delta, regulation
+% ---- Givens ----
+f   = 60;           % frequency [Hz]
+R   = 0.534e-3;     % [ohm/m]
+L   = 0.905e-6;     % [H/m]
+C   = 13.56e-12;    % [F/m]
+G   = 0;            % [S/m]
+len = 250e3;        % line length [m]
+VL  = 132e3;        % load voltage, held constant [V rms per phase]
+P   = 30e6;         % load power per phase [W]
+pf  = 0.95;         % load power factor, lagging
+
+% ---- Solution (L8 sl.7, 9-10; L11 sl.27-29) ----
 w   = 2*pi*f;
-z   = R + 1j*w*L;                              % (L8 sl.7)
-y   = G + 1j*w*C;
-Z0  = sqrt(z/y);
-gam = sqrt(z*y);
-A   = cosh(gam*len);                           % (L8 sl.9-10)
+z   = R + 1j*w*L;                              % series impedance per metre
+y   = G + 1j*w*C;                              % shunt admittance per metre
+Z0  = sqrt(z/y);                               % [ohm]
+gam = sqrt(z*y);                               % [1/m]
+A   = cosh(gam*len);
 B   = Z0*sinh(gam*len);
-sgn = -1;
-if strcmp(pfType, 'lead')
-  sgn = 1;
-end
-IL  = P/(VL*pf)*exp(1j*sgn*acos(pf));
-VS  = A*VL + B*IL;
-delta = angle(VS) - angle(VL);
-VLnl  = abs(VS)/abs(A);                        % (L11 sl.27-29)
-reg   = (VLnl - VL)/VL;
-fprintf('|Z0| = %.3f ohm, |A| = %.5f, |B| = %.4f ohm\n', abs(Z0), abs(A), abs(B));
-fprintf('|VS| = %.3f kV, delta = %.4f deg, VL no-load = %.3f kV, regulation = %.3f %%\n', abs(VS)/1e3, delta*180/pi, VLnl/1e3, 100*reg);
+Cc  = sinh(gam*len)/Z0;
+D   = cosh(gam*len);
+fprintf('|Z0| = %.3f ohm at %.3f deg\n', abs(Z0), angle(Z0)*180/pi);
+fprintf('gamma*l = %.5f %+.5fj\n', real(gam*len), imag(gam*len));
+fprintf('|A| = %.5f at %.4f deg\n', abs(A), angle(A)*180/pi);
+fprintf('|B| = %.4f ohm at %.4f deg\n', abs(B), angle(B)*180/pi);
+fprintf('|C| = %.5e S at %.4f deg\n', abs(Cc), angle(Cc)*180/pi);
+IL = P/(VL*pf)*exp(-1j*acos(pf));              % lagging load current [A]
+fprintf('|IL| = %.2f A at %.3f deg\n', abs(IL), angle(IL)*180/pi);
+VS = A*VL + B*IL;                              % [V]
+IS = Cc*VL + D*IL;                             % [A]
+fprintf('|VS| = %.3f kV at %.4f deg\n', abs(VS)/1e3, angle(VS)*180/pi);
+fprintf('|IS| = %.2f A at %.3f deg\n', abs(IS), angle(IS)*180/pi);
+VLnl = abs(VS)/abs(A);                         % no-load receiving voltage [V]
+reg  = (VLnl - VL)/VL;                         % regulation (fraction)
+fprintf('VL no-load = %.3f kV\n', VLnl/1e3);
+fprintf('Regulation = %.3f %%\n', 100*reg);
+Pmax = abs(VS)*VL/abs(B);                      % lossless-formula estimate [W]
+fprintf('Approx Pmax = |VS||VL|/|B| = %.2f MW per phase\n', Pmax/1e6);
 % ---- PowerTools check ----
 [M, Z0T] = abcdLine(R, L, C, G, len, f);
-g = lineReg(M, VL, iFromS(sPF(P, pf, pfType), VL));
+g = lineReg(M, VL, IL);
 fprintf('check |Z0|: %.4f | %.4f ohm\n', abs(Z0), abs(Z0T));
 fprintf('check |VS|: %.4f | %.4f kV\n', abs(VS)/1e3, abs(g.V1)/1e3);
+fprintf('check VL no-load: %.4f | %.4f kV\n', VLnl/1e3, abs(g.V2nl)/1e3);
 fprintf('check regulation: %.4f | %.4f %%\n', 100*reg, 100*g.reg);
 
 %% [T2b Voltage regulation] 2G  Fixed source voltage and a load impedance: load voltage and current
@@ -803,12 +1131,114 @@ for k = 1:numel(pfList)
   fprintf('check regulation pf %.2f %s: %.4f | %.4f %%\n', pfList(k), typeList{k}, 100*reg, 100*g.reg);
 end
 
-%% [T3 2-port] 3A  Cascade ABCD (transformer, line, series Z, shunt load): total matrix, Zin, bus and load voltages
-% Question: a generator (E behind Zg) feeds an ideal transformer, a line, a series impedance and
-% a shunt load. Find the total ABCD, the input impedance, V1, the load voltage and the efficiency.
+%% [T3 2-port] 3A Two-branch network from generator to loads (HW4 Q3): component ABCD, branch Zin, bus voltages, powers, efficiency [Review: T3 Worked example 1]
+% Question: generator E behind Zg feeds bus 1; branch 1 = transformer + 100 km line + Z3, branch 2 =
+% 5 km line + Z5. Find every ABCD, the input impedances, bus voltages, load powers and efficiency.
 clear;
+% HW4 Q3: cascade ABCD, input impedance, bus voltages, powers, efficiency
 % ---- Givens ----
-f    = 60;              % [Hz]
+f    = 60;              % frequency [Hz]
+E    = 225;             % generator EMF [V rms]
+Rg   = 0.3;             % generator resistance [ohm]
+Lg   = 50e-3;           % generator inductance [H]
+a    = 0.1;             % transformer ratio N1/N2
+R    = 0.534e-3;        % line resistance [ohm/m]
+L    = 0.905e-6;        % line inductance [H/m]
+C    = 13.56e-12;       % line capacitance [F/m]
+G    = 0;               % line conductance [S/m]
+len2 = 100e3;           % component 2: line length [m]
+len4 = 5e3;             % component 4: line length [m]
+Z3   = 4000 + 1000j;    % component 3: shunt load [ohm]
+Z5   = 10 + 3j;         % component 5: shunt load [ohm]
+
+% ---- Building blocks: each returns a 2x2 ABCD matrix (L8 sl.10, 12) ----
+w   = 2*pi*f;
+Zg  = Rg + 1j*w*Lg;                            % generator series impedance [ohm]
+z   = R + 1j*w*L;                              % series impedance per metre
+y   = G + 1j*w*C;                              % shunt admittance per metre
+Z0  = sqrt(z/y);                               % characteristic impedance [ohm]
+gam = sqrt(z*y);                               % propagation constant [1/m]
+series = @(Z) [1 Z; 0 1];                      % series impedance
+shunt  = @(Z) [1 0; 1/Z 1];                    % shunt impedance
+xfmr   = @(n) [n 0; 0 1/n];                    % ideal transformer
+line   = @(len) [cosh(gam*len), Z0*sinh(gam*len); sinh(gam*len)/Z0, cosh(gam*len)];
+pol    = @(x) [abs(x), angle(x)*180/pi];       % magnitude and angle [deg] for printing
+
+% ---- a) ABCD of each component ----
+Mg = series(Zg);
+M1 = xfmr(a);
+M2 = line(len2);
+M3 = shunt(Z3);
+M4 = line(len4);
+M5 = shunt(Z5);
+names = {'Gen', 'Comp1', 'Comp2', 'Comp3', 'Comp4', 'Comp5'};
+Ms    = {Mg, M1, M2, M3, M4, M5};
+for k = 1:numel(Ms)
+  M = Ms{k};
+  fprintf('%s: A=%.5g@%.3f  B=%.5g@%.3f  C=%.5g@%.3f  D=%.5g@%.3f  det=%.4f\n', names{k}, ...
+    pol(M(1,1)), pol(M(1,2)), pol(M(2,1)), pol(M(2,2)), real(det(M)));
+end
+
+% ---- b) branch matrices and input impedances (open far end: Zin = A/C, L8 sl.21) ----
+B1 = M1*M2*M3;                                 % branch 1: transformer, long line, load 3
+B2 = M4*M5;                                    % branch 2: short line, load 5
+Zin1  = B1(1,1)/B1(2,1);
+Zin2  = B2(1,1)/B2(2,1);
+Zload = Zin1*Zin2/(Zin1 + Zin2);               % both branches in parallel at bus 1
+fprintf('Zin1 = %.3f @ %.3f deg\n', pol(Zin1));
+fprintf('Zin2 = %.3f @ %.3f deg\n', pol(Zin2));
+fprintf('Zload = %.3f @ %.3f deg\n', pol(Zload));
+
+% ---- c-i) bus 1 ----
+Ig = E/(Zg + Zload);                           % generator current [A]
+V1 = Zload*Ig;                                 % bus 1 voltage [V]
+I1 = V1/Zin1;                                  % into branch 1 [A]
+I4 = V1/Zin2;                                  % into branch 2 [A]
+S1 = V1*conj(Ig);                              % power into the network [VA]
+fprintf('Igen = %.3f @ %.3f deg\n', pol(Ig));
+fprintf('V1 = %.3f @ %.3f deg\n', pol(V1));
+fprintf('I1 = %.4f @ %.3f deg, I4 = %.4f @ %.3f deg\n', pol(I1), pol(I4));
+fprintf('P1 = %.2f W, Q1 = %.2f var\n', real(S1), imag(S1));
+
+% ---- c-ii) bus 3: step backward through the inverse matrices (L8 sl.23) ----
+x2 = M1\[V1; I1];                              % [V; I] at bus 2
+x3 = M2\x2;                                    % [V; I] at bus 3
+V2 = x2(1);
+V3 = x3(1);
+I3 = V3/Z3;
+S3 = V3*conj(I3);
+fprintf('V2 = %.3f @ %.3f deg\n', pol(V2));
+fprintf('V3 = %.3f @ %.3f deg\n', pol(V3));
+fprintf('P3 = %.2f W\n', real(S3));
+
+% ---- c-iii) bus 4 ----
+x4 = M4\[V1; I4];
+V4 = x4(1);
+I5 = V4/Z5;
+S5 = V4*conj(I5);
+fprintf('V4 = %.3f @ %.3f deg\n', pol(V4));
+fprintf('P5 = %.2f W\n', real(S5));
+
+% ---- c-iv) losses and efficiency ----
+Pout = real(S3) + real(S5);                    % delivered to the loads [W]
+Pin  = real(S1);                               % into the network [W]
+eta  = Pout/Pin;
+fprintf('Ploss = %.2f W, efficiency = %.2f %%\n', Pin - Pout, 100*eta);
+% ---- PowerTools check ----
+Mb1 = abcdXfmr(a)*abcdLine(R, L, C, G, len2, f);   % branch 1 up to load 3
+Mb2 = abcdLine(R, L, C, G, len4, f);               % branch 2 up to load 5
+Zin1T = zin(Mb1*abcdShunt(Z3), Inf);
+[V3T, I3T] = abcdRecv(Mb1, V1, I1);
+fprintf('check |Zin1|: %.5f | %.5f ohm\n', abs(Zin1), abs(Zin1T));
+fprintf('check |Zload|: %.5f | %.5f ohm\n', abs(Zload), abs(par(Zin1T, zin(Mb2*abcdShunt(Z5), Inf))));
+fprintf('check |V3|: %.4f | %.4f V\n', abs(V3), abs(V3T));
+
+%% [T3 2-port] 3B Four-component cascade: transformer, line, series impedance, shunt load: A, C, det, Zin, V1, VL, efficiency [Review: T3 Now you try]
+% Question: Zg -> 1:20 transformer -> 40 km line -> series Z -> shunt load.
+clear;
+% Try: Zg -> 1:20 transformer -> 40 km line -> series Z -> shunt load
+% ---- Givens ----
+f    = 60;              % frequency [Hz]
 E    = 1000;            % generator EMF [V rms]
 Rg   = 0.8;             % generator resistance [ohm]
 Lg   = 10e-3;           % generator inductance [H]
@@ -817,83 +1247,51 @@ R    = 0.534e-3;        % [ohm/m]
 L    = 0.905e-6;        % [H/m]
 C    = 13.56e-12;       % [F/m]
 G    = 0;               % [S/m]
-len  = 40e3;            % [m]
+len  = 40e3;            % line length [m]
 Zser = 2 + 10j;         % series impedance after the line [ohm]
 Zld  = 3000 + 500j;     % shunt load at the end [ohm]
-% ---- Solution ----
+
+% ---- Solution (L8 sl.10-12, 19-23) ----
 w   = 2*pi*f;
-Zg  = Rg + 1j*w*Lg;
+Zg  = Rg + 1j*w*Lg;                            % [ohm]
 z   = R + 1j*w*L;
 y   = G + 1j*w*C;
 Z0  = sqrt(z/y);
 gam = sqrt(z*y);
-M1  = [a 0; 0 1/a];                                                        % transformer (L8 sl.12)
-M2  = [cosh(gam*len), Z0*sinh(gam*len); sinh(gam*len)/Z0, cosh(gam*len)];  % line (L8 sl.10)
-M3  = [1 Zser; 0 1];                                                       % series Z
-M4  = [1 0; 1/Zld 1];                                                      % shunt load
-M   = M1*M2*M3*M4;                             % cascade = product in order (L8 sl.11)
-Zin = M(1,1)/M(2,1);                           % open output: Zin = A/C (L8 sl.19, 21)
-I1  = E/(Zg + Zin);
-V1  = Zin*I1;
-x   = M\[V1; I1];                              % step to the far end (L8 sl.23)
-VL  = x(1);
-eta = (abs(VL)^2*real(1/Zld))/real(V1*conj(I1));
-fprintf('A = %.5f @ %.4f deg, |Zin| = %.4f ohm, |V1| = %.2f V, |VL| = %.1f V, eta = %.4f %%\n', ...
-        abs(M(1,1)), angle(M(1,1))*180/pi, abs(Zin), abs(V1), abs(VL), 100*eta);
+pol = @(x) [abs(x), angle(x)*180/pi];          % magnitude and angle [deg] for printing
+M1 = [a 0; 0 1/a];                                                         % transformer
+M2 = [cosh(gam*len), Z0*sinh(gam*len); sinh(gam*len)/Z0, cosh(gam*len)];   % line
+M3 = [1 Zser; 0 1];                                                        % series Z
+M4 = [1 0; 1/Zld 1];                                                       % shunt load
+fprintf('Zg = %.4f %+.4fj\n', real(Zg), imag(Zg));
+fprintf('line A = %.5f @ %.4f deg, B = %.4f @ %.3f deg\n', pol(M2(1,1)), pol(M2(1,2)));
+M = M1*M2*M3*M4;                               % cascade, bus 1 to load
+fprintf('A = %.5f @ %.4f deg\n', pol(M(1,1)));
+fprintf('B = %.4f @ %.3f deg\n', pol(M(1,2)));
+fprintf('C = %.6e @ %.3f deg\n', pol(M(2,1)));
+fprintf('D = %.5f @ %.4f deg\n', pol(M(2,2)));
+fprintf('det = %.4f %+.4fj\n', real(det(M)), imag(det(M)));
+Zin = M(1,1)/M(2,1);                           % open output port
+fprintf('Zin = %.4f @ %.4f deg\n', pol(Zin));
+I1 = E/(Zg + Zin);
+V1 = Zin*I1;
+fprintf('I1 = %.4f @ %.4f deg\n', pol(I1));
+fprintf('V1 = %.4f @ %.4f deg\n', pol(V1));
+x  = M\[V1; I1];                               % [VL; IL]; IL is 0 for a shunt end
+VL = x(1);
+fprintf('VL = %.4f @ %.4f deg, IL = %.3e\n', pol(VL), abs(x(2)));
+Pload = abs(VL)^2*real(1/Zld);                 % Re{VL conj(VL/Zld)} [W]
+P1    = real(V1*conj(I1));                     % [W]
+eta   = Pload/P1;
+fprintf('P1 = %.4f W, Pload = %.4f W\n', P1, Pload);
+fprintf('efficiency = %.4f %%\n', 100*eta);
+fprintf('line+series loss = %.4f W\n', P1 - Pload);
 % ---- PowerTools check ----
 MT = abcdXfmr(a)*abcdLine(R, L, C, G, len, f)*abcdSeries(Zser)*abcdShunt(Zld);
-ZinT = zin(MT, Inf);
-[VLT, ILT] = abcdRecv(MT, V1, E/(Zg + ZinT));
+[VLT, ILT] = abcdRecv(MT, V1, I1);
 fprintf('check |A|: %.6f | %.6f\n', abs(M(1,1)), abs(MT(1,1)));
-fprintf('check |Zin|: %.5f | %.5f ohm\n', abs(Zin), abs(ZinT));
+fprintf('check |Zin|: %.5f | %.5f ohm\n', abs(Zin), abs(zin(MT, Inf)));
 fprintf('check |VL|: %.3f | %.3f V\n', abs(VL), abs(VLT));
-
-%% [T3 2-port] 3B  Two branches from one bus: branch Zin, bus voltage, step back to each load, powers, efficiency
-% Question: bus 1 feeds branch 1 (transformer + long line + load Z3) and branch 2 (short line +
-% load Z5) through generator impedance Zg. Find all bus voltages and the load powers.
-clear;
-% ---- Givens ----
-f    = 60;              % [Hz]
-E    = 225;             % [V rms]
-Rg   = 0.3;             % [ohm]
-Lg   = 50e-3;           % [H]
-a    = 0.1;             % transformer N1/N2
-R    = 0.534e-3;        % [ohm/m]
-L    = 0.905e-6;        % [H/m]
-C    = 13.56e-12;       % [F/m]
-len1 = 100e3;           % branch 1 line [m]
-len2 = 5e3;             % branch 2 line [m]
-Z3   = 4000 + 1000j;    % load at the end of branch 1 [ohm]
-Z5   = 10 + 3j;         % load at the end of branch 2 [ohm]
-% ---- Solution ----
-w   = 2*pi*f;
-Zg  = Rg + 1j*w*Lg;
-z   = R + 1j*w*L;
-y   = 1j*w*C;
-Z0  = sqrt(z/y);
-gam = sqrt(z*y);
-line = @(d) [cosh(gam*d), Z0*sinh(gam*d); sinh(gam*d)/Z0, cosh(gam*d)];   % (L8 sl.10)
-B1 = [a 0; 0 1/a]*line(len1)*[1 0; 1/Z3 1];    % branch 1 cascade (L8 sl.11)
-B2 = line(len2)*[1 0; 1/Z5 1];                 % branch 2 cascade
-Zin1 = B1(1,1)/B1(2,1);                        % (L8 sl.21)
-Zin2 = B2(1,1)/B2(2,1);
-Zbus = Zin1*Zin2/(Zin1 + Zin2);                % branches in parallel
-Ig   = E/(Zg + Zbus);
-V1   = Zbus*Ig;
-x3 = ([a 0; 0 1/a]*line(len1)) \ [V1; V1/Zin1];   % step back (L8 sl.23)
-x4 = line(len2) \ [V1; V1/Zin2];
-P3 = abs(x3(1))^2*real(1/Z3);
-P5 = abs(x4(1))^2*real(1/Z5);
-eta = (P3 + P5)/real(V1*conj(Ig));
-fprintf('|V1| = %.3f V, |V3| = %.3f V, |V4| = %.3f V, P3 = %.2f W, P5 = %.2f W, eta = %.2f %%\n', ...
-        abs(V1), abs(x3(1)), abs(x4(1)), P3, P5, 100*eta);
-% ---- PowerTools check ----
-M1 = abcdXfmr(a)*abcdLine(R, L, C, 0, len1, f);
-M2 = abcdLine(R, L, C, 0, len2, f);
-ZbusT = par(zin(M1*abcdShunt(Z3), Inf), zin(M2*abcdShunt(Z5), Inf));
-[V3T, I3T] = abcdRecv(M1, V1, V1/zin(M1*abcdShunt(Z3), Inf));
-fprintf('check |Zbus|: %.5f | %.5f ohm\n', abs(Zbus), abs(ZbusT));
-fprintf('check |V3|: %.4f | %.4f V\n', abs(x3(1)), abs(V3T));
 
 %% [T3 2-port] 3C  Pi and T networks, Z-parameters <-> ABCD, reciprocity check (AD - BC = 1)
 % Question: write the ABCD of a pi network and of a T network from their elements, convert the
@@ -922,264 +1320,613 @@ fprintf('check T B: %.6f | %.6f ohm\n', abs(MT(1,2)), abs(MTT(1,2)));
 fprintf('check |z11|: %.4f | %.4f ohm\n', abs(Zp(1,1)), abs(ZpT(1,1)));
 fprintf('check det (reciprocal = 1): %.6f | %.6f\n', real(det(Mpi)), real(det(z2abcd(ZpT))));
 
-%% [T4 Synchronous generator] 4A  Grid-connected at given P and pf: current, E, delta, field current, Q
-% Question: a generator on a bus at phase voltage V delivers P3 (three-phase) at power factor pf.
-% Find the armature current, the internal EMF and load angle, the field current and Q.
+%% [T4 Synchronous generator] 4A Grid-connected generator at leading pf (HW4 Q1a): Xs, I, E, delta, field current, P and Q [Review: T4 Worked example 1]
+% Question: 30 MW (3-phase) at 0.8 leading on a 25 kV phase bus; LS = 40 mH, R = 0.4 ohm, LfM = 1.4 H.
 clear;
+% HW4 Q1a: grid-connected generator, 30 MW (3-phase), 25 kV phase, pf 0.8 leading
 % ---- Givens ----
-f      = 60;        % [Hz]
-LS     = 40e-3;     % synchronous inductance [H]
-R      = 0.4;       % stator resistance [ohm]
-LfM    = 1.4;       % rotor-stator mutual inductance [H]
-V      = 25e3;      % phase voltage [V rms], 0 deg
-P3     = 30e6;      % three-phase power [W]
-pf     = 0.8;       % power factor
-pfType = 'lead';    % 'lag' or 'lead'
+f   = 60;           % frequency [Hz]
+LS  = 40e-3;        % synchronous inductance [H]
+R   = 0.4;          % stator resistance [ohm]
+LfM = 1.4;          % rotor-stator mutual inductance [H]
+V   = 25e3;         % phase voltage [V rms], reference angle 0
+P3  = 30e6;         % three-phase real power [W]
+pf  = 0.8;          % power factor, LEADING
+
 % ---- Solution ----
-w   = 2*pi*f;
-Xs  = w*LS;                                    % (L7 sl.45)
-P   = P3/3;                                    % per phase
-sgn = -1;
-if strcmp(pfType, 'lead')
-  sgn = 1;
-end
-I   = P/(V*pf)*exp(1j*sgn*acos(pf));           % lagging: negative angle
-E   = V + (R + 1j*Xs)*I;                       % KVL, generator convention (L7 sl.30, 47)
-delta = angle(E);
-If  = sqrt(2)*abs(E)/(w*LfM);                  % |E| = w LfM If/sqrt(2) (L7 sl.38)
-Q3  = 3*imag(V*conj(I));                       % three-phase reactive power
-fprintf('|I| = %.2f A, |E| = %.2f V, delta = %.3f deg, If = %.3f A, Q3 = %.3f Mvar\n', abs(I), abs(E), delta*180/pi, If, Q3/1e6);
+w    = 2*pi*f;                                 % [rad/s]
+Xs   = w*LS;                                   % synchronous reactance [ohm]
+P    = P3/3;                                   % per-phase power [W]
+Imag = P/(V*pf);                               % |I| from P = V I pf [A]
+phi  = acos(pf);                               % leading: I leads V -> +phi
+I    = Imag*exp(1j*phi);                       % [A]
+E    = V + (R + 1j*Xs)*I;                      % generator KVL (L7 sl.47)
+delta = angle(E);                              % load angle [rad]
+k    = w*LfM/sqrt(2);                          % |E| = k*If [V/A] (L7 sl.38)
+If   = abs(E)/k;                               % field current [A]
+S    = V*conj(I);                              % per-phase complex power [VA]
+fprintf('Xs = %.4f ohm\n', Xs);
+fprintf('|I| = %.2f A, I = %.2f %+.2fj A\n', Imag, real(I), imag(I));
+fprintf('E = %.2f %+.2fj V, |E| = %.2f V\n', real(E), imag(E), abs(E));
+fprintf('delta = %.2f deg\n', delta*180/pi);
+fprintf('k = %.3f V/A, If = %.2f A\n', k, If);
+fprintf('P = %.3f MW, Q = %.3f Mvar per phase (%.2f Mvar 3-phase)\n', real(S)/1e6, imag(S)/1e6, 3*imag(S)/1e6);
+if abs(E) < V, disp('underexcited'); else, disp('overexcited'); end
+% Crosscheck with the R-neglected power equation (L7 sl.74)
+P3noR = 3*abs(E)*V*sin(delta)/Xs;              % [W]
+fprintf('3|E||V|sin(d)/Xs = %.2f MW (R neglected, so slightly off)\n', P3noR/1e6);
 % ---- PowerTools check ----
+pfType = 'lead';
 s = sgSolve(V, sPF(P, pf, pfType), R, Xs, LfM, f);
 fprintf('check |E|: %.4f | %.4f V\n', abs(E), s.Emag);
 fprintf('check delta: %.4f | %.4f deg\n', delta*180/pi, s.delta_deg);
 fprintf('check If: %.5f | %.5f A\n', If, s.If);
 
-%% [T4 Synchronous generator] 4B  Field current raised at constant P: new delta, current and Q (V-curve point)
-% Question: the generator of 4A keeps the same P while the field current is scaled by IfScale.
-% Find the new load angle, armature current and reactive power.
+%% [T4 Synchronous generator] 4B Isolated generator (HW3 P5): speed, current, E, field current, then slip test and salient-pole limit [Review: T4 Worked example 2]
+% Question: 6-pole 60 Hz generator at 120 V into |ZL| = 10 ohm, pf 0.75 lag; slip test 5 A / 10 A;
+% E0 = 1.5 V for the salient-pole stability limit.
 clear;
+% HW3 P5: 60 Hz, 6-pole generator, isolated, 120 V, pf 0.75 lagging
 % ---- Givens ----
-f       = 60;       % [Hz]
-LS      = 25e-3;    % [H]
-R       = 0.2;      % [ohm]
-V       = 8e3;      % [V rms]
-P3      = 36e6;     % [W]
-pf      = 0.9;      % initial power factor
-pfType  = 'lag';    % initial 'lag' or 'lead'
-IfScale = 1.2;      % new If / old If
-% ---- Solution ----
-w   = 2*pi*f;
-Xs  = w*LS;
-P   = P3/3;
-sgn = -1;
-if strcmp(pfType, 'lead')
-  sgn = 1;
-end
-I1  = P/(V*pf)*exp(1j*sgn*acos(pf));
-E1  = V + (R + 1j*Xs)*I1;                      % initial EMF (L7 sl.47)
-E2  = IfScale*abs(E1);                         % |E| scales with If (L7 sl.38)
-Z   = R + 1j*Xs;
-cosArg = (P*abs(Z)/V + V*cos(angle(Z)))/E2;    % P = (V/|Z|)(E cos(thz - d) - V cos thz) (L7 sl.73-74)
-d2  = angle(Z) - acos(cosArg);
-I2  = (E2*exp(1j*d2) - V)/Z;
-Q2  = imag(V*conj(I2));
-fprintf('new delta = %.3f deg, |I| = %.2f A, Q = %.4f Mvar per phase\n', d2*180/pi, abs(I2), Q2/1e6);
-% ---- PowerTools check ----
-d2T = sgDelta(P, E2, V, Xs, R);
-q   = sgPower(E2, V, d2T, Xs, R);
-fprintf('check new delta: %.4f | %.4f deg\n', d2*180/pi, d2T);
-fprintf('check Q: %.5f | %.5f Mvar\n', Q2/1e6, q.Q/1e6);
+f     = 60;         % frequency [Hz]
+p     = 6;          % number of poles
+LS    = 60e-3;      % saturated synchronous inductance [H]
+LSu   = 65e-3;      % unsaturated inductance (for x_d) [H]
+R     = 0.5;        % stator resistance [ohm]
+LfM   = 1.6;        % mutual inductance [H]
+V     = 120;        % terminal phase voltage [V rms]
+ZL    = 10;         % load impedance magnitude [ohm]
+pf    = 0.75;       % load power factor, lagging
+Imax  = 10;         % slip test: largest stator current [A]
+Imin  = 5;          % slip test: smallest stator current [A]
+EoverV = 1.5;       % salient part: |E0| = EoverV*|V|
 
-%% [T4 Synchronous generator] 4C  Isolated generator with a load impedance: speed, E needed, field current
-% Question: a p-pole generator supplies a load |ZL| at pf (lagging) with terminal voltage V.
-% Find the synchronous speed, the current, E, the load angle and the field current.
-clear;
-% ---- Givens ----
-f    = 60;          % [Hz]
-p    = 6;           % poles
-LS   = 60e-3;       % [H]
-R    = 0.5;         % [ohm]
-LfM  = 1.6;         % [H]
-V    = 120;         % terminal phase voltage [V rms]
-ZLmag = 10;         % load impedance magnitude [ohm]
-pf   = 0.75;        % load power factor (lagging)
 % ---- Solution ----
-w   = 2*pi*f;
-ns  = 120*f/p;                                 % (L7 sl.17)
-Xs  = w*LS;
-ZL  = ZLmag*exp(1j*acos(pf));                  % lagging load: positive angle
-I   = V/ZL;
-E   = V + (R + 1j*Xs)*I;                       % (L7 sl.47)
-If  = sqrt(2)*abs(E)/(w*LfM);                  % (L7 sl.38)
-fprintf('ns = %g rpm, |I| = %.3f A, |E| = %.2f V, delta = %.2f deg, If = %.4f A\n', ns, abs(I), abs(E), angle(E)*180/pi, If);
+w  = 2*pi*f;
+ns = 120*f/p;                                  % synchronous speed [rpm] (L7 sl.17)
+fprintf('ns = %g rpm\n', ns);
+Xs = w*LS;                                     % [ohm]
+I  = V/(ZL*exp(1j*acos(pf)));                  % lagging load current [A]
+E  = V + (R + 1j*Xs)*I;                        % KVL (L7 sl.47)
+k  = w*LfM/sqrt(2);                            % |E| = k If (L7 sl.38)
+If = abs(E)/k;                                 % [A]
+fprintf('Xs = %.3f ohm\n', Xs);
+fprintf('I = %.3f at %.2f deg = %.3f %+.3fj A\n', abs(I), angle(I)*180/pi, real(I), imag(I));
+fprintf('E = %.2f %+.2fj V, |E| = %.2f V, delta = %.2f deg\n', real(E), imag(E), abs(E), angle(E)*180/pi);
+fprintf('k = %.3f, If = %.4f A\n', k, If);
+% Slip test and salient-pole stability limit (L7 sl.61, 82-83)
+xd = w*LSu;                                    % [ohm]
+xq = xd*Imin/Imax;                             % slip test [ohm]
+E0 = EoverV*V;                                 % [V]
+r  = (E0/(2*V))*(xq/(xd - xq));
+dmax = acos((-r + sqrt(r^2 + 2))/2);           % angle of maximum power [rad]
+P3salient = @(d) 3*(V*E0/xd)*sin(d) + (3*V^2/2)*(1/xq - 1/xd)*sin(2*d);
+Pround    = 3*V*E0/xd;                         % round-rotor maximum [W]
+fprintf('xd = %.3f, xq = %.3f, r = %.4f, dmax = %.2f deg, Pmax = %.1f W, round rotor %.1f W\n', ...
+        xd, xq, r, dmax*180/pi, P3salient(dmax), Pround);
 % ---- PowerTools check ----
 [nsT, wmT] = syncSpeed(f, p);
-s = sgSolve(V, V*conj(V/ZL), R, Xs, LfM, f);
-fprintf('check ns: %.3f | %.3f rpm\n', ns, nsT);
-fprintf('check |E|: %.4f | %.4f V\n', abs(E), s.Emag);
-fprintf('check If: %.5f | %.5f A\n', If, s.If);
-
-%% [T4 Synchronous generator] 4D  Salient pole: slip test xq, static stability limit delta_max, Pmax, pull-out torque
-% Question: from the slip-test currents find xq, then the angle of maximum power, Pmax and the
-% pull-out torque. Compare with a round rotor of the same xd.
-clear;
-% ---- Givens ----
-f      = 50;        % [Hz]
-p      = 8;         % poles
-LSu    = 30e-3;     % unsaturated synchronous inductance [H]
-V      = 6e3;       % phase voltage [V rms]
-Imax   = 12;        % slip test: largest current [A]
-Imin   = 7.5;       % slip test: smallest current [A]
-EoverV = 1.4;       % |E0| = EoverV*|V|
-% ---- Solution ----
-w    = 2*pi*f;
-xd   = w*LSu;
-xq   = xd*Imin/Imax;                           % slip test (L7 sl.61)
-E0   = EoverV*V;
-r    = (E0/(2*V))*(xq/(xd - xq));              % (L7 sl.82-83)
-dmax = acos((-r + sqrt(r^2 + 2))/2);
-P3   = @(d) 3*(V*E0/xd)*sin(d) + (3*V^2/2)*(1/xq - 1/xd)*sin(2*d);
-Pmax3  = P3(dmax);
-Wsync  = 4*pi*f/p;                             % mechanical speed [rad/s] (L7 sl.17)
-Tmax   = Pmax3/Wsync;
-Pround = 3*V*E0/xd;
-fprintf('xq = %.4f ohm, delta_max = %.3f deg, Pmax = %.4f MW (round rotor %.4f MW), Tmax = %.2f kN m\n', xq, dmax*180/pi, Pmax3/1e6, Pround/1e6, Tmax/1e3);
-% ---- PowerTools check ----
+s   = sgSolve(V, V*conj(I), R, Xs, LfM, f);
 xqT = slipTest(Imax, Imin, xd);
 sl  = salientLimit(E0, V, xd, xqT);
+fprintf('check ns: %.3f | %.3f rpm\n', ns, nsT);
+fprintf('check |E|: %.4f | %.4f V\n', abs(E), s.Emag);
+fprintf('check xq: %.5f | %.5f ohm\n', xq, xqT);
+fprintf('check delta_max: %.4f | %.4f deg\n', dmax*180/pi, sl.dmax_deg);
+fprintf('check Pmax 3-phase: %.4f | %.4f W\n', P3salient(dmax), sl.Pmax3);
+
+%% [T4 Synchronous generator] 4C Raising the field current at fixed power: I, Xs, E, delta, If, Q, then new delta and current [Review: T4 Now you try 1]
+% Question: 36 MW (3-phase) at 0.9 lag on an 8 kV phase bus; then If is raised 20 % at the same P.
+clear;
+% Try 1: grid-connected generator, 36 MW, pf 0.9 lagging
+% ---- Givens ----
+f       = 60;       % frequency [Hz]
+LS      = 25e-3;    % synchronous inductance [H]
+R       = 0.2;      % stator resistance [ohm]
+LfM     = 0.9;      % mutual inductance [H]
+V       = 8e3;      % phase voltage [V rms]
+P3      = 36e6;     % three-phase power [W]
+pf      = 0.9;      % power factor, lagging
+IfScale = 1.2;      % field current raised by 20 % at the same P
+Srat3   = 60e6;     % three-phase rating [VA]
+
+% ---- Solution ----
+w    = 2*pi*f;
+Xs   = w*LS;                                   % [ohm]
+P    = P3/3;                                   % [W]
+Imag = P/(V*pf);                               % [A]
+I    = Imag*exp(-1j*acos(pf));                 % lagging [A]
+E    = V + (R + 1j*Xs)*I;                      % KVL [V]
+k    = w*LfM/sqrt(2);                          % [V/A]
+If   = abs(E)/k;                               % [A]
+S    = V*conj(I);                              % [VA]
+fprintf('Xs = %.4f, |I| = %.2f A, I = %.2f %+.2fj\n', Xs, Imag, real(I), imag(I));
+fprintf('E = %.2f %+.2fj, |E| = %.2f V, delta = %.2f deg\n', real(E), imag(E), abs(E), angle(E)*180/pi);
+fprintf('k = %.3f, If = %.2f A\n', k, If);
+fprintf('Q = %.3f Mvar/phase, %.3f Mvar 3ph\n', imag(S)/1e6, 3*imag(S)/1e6);
+% Raise If at fixed P: solve P = (V/|Z|)(E cos(thz - d) - V cos thz) for the new d (L7 sl.73-74)
+Z    = R + 1j*Xs;
+Zmag = abs(Z);
+thz  = angle(Z);
+E2   = IfScale*abs(E);                         % new |E| [V]
+cosArg = (P*Zmag/V + V*cos(thz))/E2;
+d2   = thz - acos(cosArg);                     % new load angle [rad]
+I2   = (E2*exp(1j*d2) - V)/Z;                  % new current [A]
+S2   = V*conj(I2);                             % [VA]
+fprintf('If x%.1f: delta = %.2f deg, |I| = %.1f A, Q = %.3f Mvar/phase, pf angle = %.2f deg\n', ...
+        IfScale, d2*180/pi, abs(I2), imag(S2)/1e6, -angle(I2)*180/pi);
+ImaxArm = Srat3/(3*V);                         % armature current limit [A]
+fprintf('Imax = %.1f A\n', ImaxArm);
+% ---- PowerTools check ----
+pfType = 'lag';
+s   = sgSolve(V, sPF(P, pf, pfType), R, Xs, LfM, f);
+d2T = sgDelta(P, E2, V, Xs, R);
+q   = sgPower(E2, V, d2T, Xs, R);
+fprintf('check If: %.4f | %.4f A\n', If, s.If);
+fprintf('check new delta: %.4f | %.4f deg\n', d2*180/pi, d2T);
+fprintf('check new |I|: %.3f | %.3f A\n', abs(I2), abs(q.I));
+
+%% [T4 Synchronous generator] 4D Salient-pole stability limit: speed, xd, xq, r, delta_max, Pmax, round-rotor comparison, pull-out torque [Review: T4 Now you try 2]
+% Question: 8-pole 50 Hz machine, LSu = 30 mH, slip test 7.5 A / 12 A, E0 = 1.4 V.
+clear;
+% Try 2: 8-pole salient-pole generator
+% ---- Givens ----
+f      = 50;        % frequency [Hz]
+p      = 8;         % number of poles
+LSu    = 30e-3;     % unsaturated synchronous inductance [H]
+V      = 6e3;       % phase voltage [V rms]
+Imax   = 12;        % slip test: largest stator current [A]
+Imin   = 7.5;       % slip test: smallest stator current [A]
+EoverV = 1.4;       % |E0| = EoverV*|V|
+dCheck = 30;        % angle at which to evaluate P [deg]
+
+% ---- Solution ----
+w  = 2*pi*f;
+ns = 120*f/p;                                  % synchronous speed [rpm] (L7 sl.17)
+Ws = 2*pi*ns/60;                               % mechanical speed [rad/s]
+xd = w*LSu;                                    % [ohm]
+xq = xd*Imin/Imax;                             % slip test (L7 sl.61) [ohm]
+E0 = EoverV*V;                                 % [V]
+r  = (E0/(2*V))*(xq/(xd - xq));                % (L7 sl.82-83)
+cosDmax = (-r + sqrt(r^2 + 2))/2;
+dmax = acos(cosDmax);                          % [rad]
+P3salient = @(d) 3*(V*E0/xd)*sin(d) + (3*V^2/2)*(1/xq - 1/xd)*sin(2*d);
+Pmax3  = P3salient(dmax);                      % [W]
+Pround = 3*V*E0/xd;                            % round rotor with the same xd [W]
+Tmax   = Pmax3/Ws;                             % pull-out torque [N m]
+fprintf('ns = %g rpm, Ws = %.3f rad/s\n', ns, Ws);
+fprintf('xd = %.4f, xq = %.4f\n', xd, xq);
+fprintf('E0 = %g V, r = %.4f, cos(dmax) = %.4f, dmax = %.2f deg\n', E0, r, cosDmax, dmax*180/pi);
+fprintf('Pmax = %.3f MW, round rotor Pmax = %.3f MW\n', Pmax3/1e6, Pround/1e6);
+fprintf('Tmax = Pmax/Ws = %.1f kN m\n', Tmax/1e3);
+fprintf('P at delta = %g deg: %.3f MW\n', dCheck, P3salient(dCheck*pi/180)/1e6);
+% ---- PowerTools check ----
 [nsT, wmT] = syncSpeed(f, p);
+xqT = slipTest(Imax, Imin, xd);
+sl  = salientLimit(E0, V, xd, xqT);
 fprintf('check xq: %.5f | %.5f ohm\n', xq, xqT);
 fprintf('check delta_max: %.4f | %.4f deg\n', dmax*180/pi, sl.dmax_deg);
 fprintf('check Pmax3: %.5f | %.5f MW\n', Pmax3/1e6, sl.Pmax3/1e6);
 fprintf('check Tmax: %.4f | %.4f kN m\n', Tmax/1e3, sl.Pmax3/wmT/1e3);
 
-%% [T5 Fault analysis] 5A  Single line-to-ground (SLG) fault: pre-fault, sequence impedances, fault current and voltages
-% Question: generator EA (R + jXs pre-fault, X'' during the fault) feeds a balanced Y load Z
-% (neutral floating) through Ztrans. Phase a faults to ground through Zf at the load bus.
+%% [T5 Fault analysis] 5A Sequence transform of an unbalanced set, then the SLG fault of HW4 Q6 [Review: T5 Worked example 1]
+% Question: part 1, find V0, V+, V- of an unbalanced set and rebuild it. Part 2, generator 200 V
+% (Xs = 10, X'' = 1, R = 0.8 ohm), line 10 ohm, Y load 20 ohm with floating neutral; phase a
+% faults to ground through 2 + j3 ohm. Find the fault current and the fault-point voltages.
 clear;
+% ---- Part 1: the transform matrices (course convention, L10 sl.13-16) ----
+% ---- Givens ----
+Vabc = [100; 85*exp(-1j*2.2); 105*exp(-1j*4.0)];   % sequence example from the L10 slides (angles in radians)
+
+alpha = exp(-1j*2*pi/3);                       % alpha = 1 at -120 deg (L10 sl.12)
+A     = [1 1 1; 1 alpha alpha^2; 1 alpha^2 alpha];   % [Xa;Xb;Xc] = A*[X0;X+;X-]
+Ainv  = inv(A);                                % sequence = Ainv*phase
+pol   = @(z) sprintf('%9.4f at %8.3f deg', abs(z), angle(z)*180/pi);   % for printing
+fprintf('norm(Ainv - conj(A)/3) = %.1e\n', norm(Ainv - conj(A)/3));
+Vseq  = Ainv*Vabc;                             % [V0; V+; V-] of phase a
+fprintf('V0 = %s V\nV+ = %s V\nV- = %s V\n', pol(Vseq(1)), pol(Vseq(2)), pol(Vseq(3)));
+Vback = A*Vseq;                                % back to phase quantities
+fprintf('max|Vback - Vabc| = %.1e\n', max(abs(Vback - Vabc)));
+
+% ---- Part 2: HW4 Q6 single line-to-ground fault ----
+% ---- Givens ----
+EA     = 200;       % generator internal voltage [V rms], 0 deg
+R      = 0.8;       % generator resistance [ohm]
+Xs     = 10;        % synchronous reactance (pre-fault) [ohm]
+Xpp    = 1;         % subtransient reactance (fault) [ohm]
+Ztrans = 10;        % line impedance [ohm]
+Z      = 20;        % balanced Y load per phase, neutral floating [ohm]
+Zf     = 2 + 3j;    % fault impedance, phase a to ground [ohm]
+
+Ipf = EA/((R + 1j*Xs) + Ztrans + Z);           % pre-fault current [A]
+Vpf = Z*Ipf;                                   % pre-fault Va at the fault point = Thevenin voltage
+Ztp = Ztrans + R + 1j*Xpp;                     % Z'trans: line + subtransient generator (L10 sl.28-30)
+Zpos = Ztp*Z/(Ztp + Z);                        % positive sequence: Z'trans || load
+Zneg = Zpos;                                   % negative sequence: same network
+Z0   = Ztp;                                    % zero sequence: load neutral floating
+I0   = Vpf/(Zpos + Zneg + Z0 + 3*Zf);          % SLG: networks in series (L10 sl.33)
+Iseq = [I0; I0; I0];                           % I0 = I+ = I-
+Vseq = [-Z0*I0; Vpf - Zpos*I0; -Zneg*I0];      % V0, V+, V- at the fault point
+Iph  = A*Iseq;
+Iph(abs(Iph) < 1e-9) = 0;                      % clean numerical zeros
+Vph  = A*Vseq;
+fprintf('If,a = %s A\n', pol(Iph(1)));
+fprintf('If,b = %s A\n', pol(Iph(2)));
+fprintf('If,c = %s A\n', pol(Iph(3)));
+fprintf('Vf,a = %s V\n', pol(Vph(1)));
+fprintf('Vf,b = %s V\n', pol(Vph(2)));
+fprintf('Vf,c = %s V\n', pol(Vph(3)));
+fprintf('KVL check |Vf,a - Zf*If,a| = %.1e V\n', abs(Vph(1) - Zf*Iph(1)));
+% ---- PowerTools check ----
+VseqT = toSeq(Vabc);                             % part 1 (Vabc is still the part 1 set)
+faultType = 'SLG';
+r = fault(faultType, Vpf, Z0, Zpos, Zneg, Zf);
+fprintf('check |V+| part 1: %.5f | %.5f V\n', abs(Ainv(2,:)*Vabc), abs(VseqT(2)));
+fprintf('check |If,a|: %.5f | %.5f A\n', abs(Iph(1)), r.If);
+fprintf('check |Vf,b|: %.5f | %.5f V\n', abs(Vph(2)), abs(r.Vabc(2)));
+
+%% [T5 Fault analysis] 5B LL, DLG and three-phase faults on the HW4 Q6 network through Zf [Review: T5 Worked example 2]
+% Question: same network as Worked example 1. Find the LL (b-c), DLG (b-c-ground) and three-phase
+% fault currents and voltages, all through Zf.
+clear;
+% Same network as HW4 Q6, same fault impedance: LL (b-c), DLG (b-c-ground), three-phase
 % ---- Givens ----
 EA     = 200;       % generator internal voltage [V rms]
 R      = 0.8;       % generator resistance [ohm]
 Xs     = 10;        % synchronous reactance [ohm]
 Xpp    = 1;         % subtransient reactance [ohm]
 Ztrans = 10;        % line impedance [ohm]
-Z      = 20;        % load per phase [ohm]
+Z      = 20;        % load per phase, neutral floating [ohm]
 Zf     = 2 + 3j;    % fault impedance [ohm]
-% ---- Solution ----
-Vpf  = Z*EA/((R + 1j*Xs) + Ztrans + Z);        % pre-fault Thevenin voltage (L10 sl.28, 30)
-Ztp  = Ztrans + R + 1j*Xpp;                    % subtransient path (L10 sl.26)
-Zpos = Ztp*Z/(Ztp + Z);                        % positive sequence: Ztp || load (L10 sl.20, 22)
-Zneg = Zpos;                                   % negative sequence: same network
-Z0   = Ztp;                                    % zero sequence: load neutral floating
-I0   = Vpf/(Zpos + Zneg + Z0 + 3*Zf);          % SLG: networks in series (L10 sl.32-35)
-alpha = exp(-1j*2*pi/3);                       % course alpha (L10 sl.13)
-A    = [1 1 1; 1 alpha alpha^2; 1 alpha^2 alpha];
-Iabc = A*[I0; I0; I0];
-Vabc = A*[-Z0*I0; Vpf - Zpos*I0; -Zneg*I0];
-fprintf('|If,a| = %.4f A, |Vf,a| = %.4f V, |Vf,b| = %.4f V\n', abs(Iabc(1)), abs(Vabc(1)), abs(Vabc(2)));
-% ---- PowerTools check ----
-faultType = 'SLG';
-r = fault(faultType, Vpf, Z0, Zpos, Zneg, Zf);
-fprintf('check |If,a|: %.5f | %.5f A\n', abs(Iabc(1)), r.If);
-fprintf('check |Vf,b|: %.5f | %.5f V\n', abs(Vabc(2)), abs(r.Vabc(2)));
 
-%% [T5 Fault analysis] 5B  Line-to-line (LL) fault between b and c, and the bolted three-phase fault
-% Question: same network as 5A. Find the LL fault current through Zf, then the bolted
-% three-phase fault current and the ratio of the two bolted currents.
+alpha = exp(-1j*2*pi/3);
+A     = [1 1 1; 1 alpha alpha^2; 1 alpha^2 alpha];
+pol   = @(z) sprintf('%9.4f at %8.3f deg', abs(z), angle(z)*180/pi);
+ph    = 'abc';
+Vpf   = Z*EA/((R + 1j*Xs) + Ztrans + Z);       % pre-fault Va (HW4 6a)
+Ztp   = Ztrans + R + 1j*Xpp;                   % Z'trans
+Zpos  = Ztp*Z/(Ztp + Z);
+Zneg  = Zpos;
+Z0    = Ztp;
+
+% ----- Line-to-line: positive and negative networks in series with Zf (L10 sl.36-39) -----
+I1 = Vpf/(Zpos + Zneg + Zf);
+I2 = -I1;
+I0 = 0;
+V1 = Vpf - Zpos*I1;
+V2 = -Zneg*I2;
+V0 = 0;
+Ill = A*[I0; I1; I2];
+Ill(abs(Ill) < 1e-9) = 0;                     % clean numerical zeros
+Vll = A*[V0; V1; V2];
+disp('--- LL fault ---');
+fprintf('I+ = %s A\n', pol(I1));
+for k = 1:3, fprintf('If,%s = %s A\n', ph(k), pol(Ill(k))); end
+for k = 1:3, fprintf('Vf,%s = %s V\n', ph(k), pol(Vll(k))); end
+
+% ----- Double line-to-ground: Z- || (Z0 + 3Zf) in series with Z+ (L10 sl.40-44) -----
+Zground = Z0 + 3*Zf;
+Zpar    = Zneg*Zground/(Zneg + Zground);
+I1 = Vpf/(Zpos + Zpar);
+V1 = Vpf - Zpos*I1;                            % V+ = V-
+I2 = -V1/Zneg;                                 % current divider: I+ + I- + I0 = 0
+I0 = -V1/Zground;
+V0 = V1 + 3*I0*Zf;
+Idlg = A*[I0; I1; I2];
+Idlg(abs(Idlg) < 1e-9) = 0;                   % clean numerical zeros
+Vdlg = A*[V0; V1; V1];
+disp('--- DLG fault ---');
+fprintf('I+ = %s A\nI- = %s A\nI0 = %s A\n', pol(I1), pol(I2), pol(I0));
+for k = 1:3, fprintf('If,%s = %s A\n', ph(k), pol(Idlg(k))); end
+for k = 1:3, fprintf('Vf,%s = %s V\n', ph(k), pol(Vdlg(k))); end
+fprintf('ground current 3*I0 = %s A\n', pol(3*I0));
+
+% ----- Balanced three-phase fault through Zf: positive network only (L10 sl.26) -----
+I3ph = Vpf/(Zpos + Zf);
+fprintf('--- 3-phase fault ---\nIf = %s A\n', pol(I3ph));
+% ---- PowerTools check ----
+rLL  = fault('LL', Vpf, Z0, Zpos, Zneg, Zf);
+rDLG = fault('DLG', Vpf, Z0, Zpos, Zneg, Zf);
+r3   = fault('3PH', Vpf, Z0, Zpos, Zneg, Zf);
+fprintf('check LL |If,b|: %.5f | %.5f A\n', abs(Ill(2)), rLL.If);
+fprintf('check DLG |If,c|: %.5f | %.5f A\n', abs(Idlg(3)), abs(rDLG.Iabc(3)));
+fprintf('check DLG ground current: %.5f | %.5f A\n', abs(3*I0), rDLG.If);
+fprintf('check 3-phase |If|: %.5f | %.5f A\n', abs(I3ph), r3.If);
+
+%% [T5 Fault analysis] 5C Double line-to-ground fault with a grounded load neutral: E'', Z+, Z0, I+, I-, I0, phase currents, voltages [Review: T5 Now you try 1]
+% Question: generator 150 V (Xs = 8, X'' = 1.2, R = 0.5), line 5 ohm, Y load 15 ohm grounded
+% through ZN = 4 ohm; phases b and c fault to ground through Zf = 1 ohm.
 clear;
+% Now-you-try 1: DLG fault (b, c to ground through Zf) with grounded load neutral
 % ---- Givens ----
-EA     = 200;       % [V rms]
-R      = 0.8;       % [ohm]
-Xs     = 10;        % [ohm]
-Xpp    = 1;         % [ohm]
-Ztrans = 10;        % [ohm]
-Z      = 20;        % [ohm]
-Zf     = 2 + 3j;    % [ohm]
-% ---- Solution ----
-Vpf  = Z*EA/((R + 1j*Xs) + Ztrans + Z);
-Ztp  = Ztrans + R + 1j*Xpp;
+EA     = 150;       % generator internal voltage [V rms]
+R      = 0.5;       % generator resistance [ohm]
+Xs     = 8;         % synchronous reactance [ohm]
+Xpp    = 1.2;       % subtransient reactance [ohm]
+Ztrans = 5;         % line impedance [ohm]
+Z      = 15;        % load per phase [ohm]
+ZN     = 4;         % load neutral-to-ground impedance [ohm]
+Zf     = 1;         % fault impedance [ohm]
+
+% ---- Solution (L10 sl.17-18, 20-22, 28-30, 40-44) ----
+pol   = @(z) sprintf('%9.4f at %8.3f deg', abs(z), angle(z)*180/pi);
+alpha = exp(-1j*2*pi/3);
+A     = [1 1 1; 1 alpha alpha^2; 1 alpha^2 alpha];
+Ztot  = (R + 1j*Xs) + Ztrans + Z;              % pre-fault loop impedance [ohm]
+Ipf   = EA/Ztot;                               % [A]
+Vpf   = Z*Ipf;                                 % [V]
+fprintf('Ztot = %s\n', pol(Ztot));
+fprintf('Ipf  = %s\nVpf  = %s\n', pol(Ipf), pol(Vpf));
+Ztp = Ztrans + R + 1j*Xpp;                     % [ohm]
+Epp = Vpf + Ztp*Ipf;                           % subtransient emf [V]
+fprintf('Ztp  = %s\nE"   = %s\n', pol(Ztp), pol(Epp));
 Zpos = Ztp*Z/(Ztp + Z);
 Zneg = Zpos;
-Z0   = Ztp;
-alpha = exp(-1j*2*pi/3);
-A    = [1 1 1; 1 alpha alpha^2; 1 alpha^2 alpha];
-I1ll = Vpf/(Zpos + Zneg + Zf);                 % LL: + and - networks in series with Zf (L10 sl.36-39)
-Ill  = A*[0; I1ll; -I1ll];
-I3   = Vpf/Zpos;                               % bolted 3-phase: positive network only (L10 sl.26)
-I1b  = Vpf/(Zpos + Zneg);                      % bolted LL
-Ib_bolted = abs(A(2,:)*[0; I1b; -I1b]);
-fprintf('LL |If,b| = %.4f A; bolted: 3-phase %.4f A, LL %.4f A, ratio %.5f (sqrt(3)/2 = %.5f)\n', abs(Ill(2)), abs(I3), Ib_bolted, Ib_bolted/abs(I3), sqrt(3)/2);
-% ---- PowerTools check ----
-Zbolted = 0;
-rLL = fault('LL', Vpf, Z0, Zpos, Zneg, Zf);
-r3  = fault('3PH', Vpf, Z0, Zpos, Zneg, Zbolted);
-rLb = fault('LL', Vpf, Z0, Zpos, Zneg, Zbolted);
-fprintf('check LL |If,b|: %.5f | %.5f A\n', abs(Ill(2)), rLL.If);
-fprintf('check 3-phase |If|: %.5f | %.5f A\n', abs(I3), r3.If);
-fprintf('check bolted ratio: %.6f | %.6f\n', Ib_bolted/abs(I3), rLb.If/r3.If);
-
-%% [T5 Fault analysis] 5C  Double line-to-ground (DLG) fault with a grounded load neutral (ZN): currents and ground current
-% Question: the load neutral is grounded through ZN, so the zero-sequence network includes the
-% load branch with 3ZN. Phases b and c fault to ground through Zf. Find I+, I-, I0, the phase
-% fault currents and the ground current.
-clear;
-% ---- Givens ----
-EA     = 150;       % [V rms]
-R      = 0.5;       % [ohm]
-Xs     = 8;         % [ohm]
-Xpp    = 1.2;       % [ohm]
-Ztrans = 5;         % [ohm]
-Z      = 15;        % load per phase [ohm]
-ZN     = 4;         % load neutral to ground [ohm]
-Zf     = 1;         % fault impedance [ohm]
-% ---- Solution ----
-Ipf  = EA/((R + 1j*Xs) + Ztrans + Z);          % pre-fault (L10 sl.28, 30)
-Vpf  = Z*Ipf;
-Ztp  = Ztrans + R + 1j*Xpp;
-Zpos = Ztp*Z/(Ztp + Z);                        % (L10 sl.20, 22)
-Zneg = Zpos;
-Z0   = Ztp*(Z + 3*ZN)/(Ztp + Z + 3*ZN);        % load branch carries 3ZN in zero sequence (L10 sl.17-18)
+Z0   = Ztp*(Z + 3*ZN)/(Ztp + Z + 3*ZN);
+fprintf('Z+=Z-= %s\nZ0   = %s\n', pol(Zpos), pol(Z0));
 Zground = Z0 + 3*Zf;
-I1   = Vpf/(Zpos + Zneg*Zground/(Zneg + Zground));   % DLG connection (L10 sl.40-44)
-V1   = Vpf - Zpos*I1;
-I2   = -V1/Zneg;
-I0   = -V1/Zground;
-alpha = exp(-1j*2*pi/3);
-A    = [1 1 1; 1 alpha alpha^2; 1 alpha^2 alpha];
-If   = A*[I0; I1; I2];
-Ig   = If(2) + If(3);                          % = 3 I0
-fprintf('|I+| = %.4f, |I-| = %.4f, |I0| = %.4f A; |If,b| = %.4f, |If,c| = %.4f, |Ig| = %.4f A\n', abs(I1), abs(I2), abs(I0), abs(If(2)), abs(If(3)), abs(Ig));
+Zpar    = Zneg*Zground/(Zneg + Zground);
+fprintf('Z0+3Zf = %s\nZ- || (Z0+3Zf) = %s\n', pol(Zground), pol(Zpar));
+I1 = Vpf/(Zpos + Zpar);
+V1 = Vpf - Zpos*I1;
+I2 = -V1/Zneg;
+I0 = -V1/Zground;
+fprintf('V+ = %s\nI+ = %s\nI- = %s\nI0 = %s\n', pol(V1), pol(I1), pol(I2), pol(I0));
+If = A*[I0; I1; I2];
+If(abs(If) < 1e-9) = 0;                       % clean numerical zeros
+fprintf('Ifa=%s\nIfb=%s\nIfc=%s\n', pol(If(1)), pol(If(2)), pol(If(3)));
+fprintf('Ig = Ib+Ic = 3I0 = %s ; %s\n', pol(If(2) + If(3)), pol(3*I0));
+V0 = V1 + 3*I0*Zf;
+Vf = A*[V0; V1; V1];
+fprintf('V0 = %s\nVfa=%s\nVfb=%s\nVfc=%s\n', pol(V0), pol(Vf(1)), pol(Vf(2)), pol(Vf(3)));
 % ---- PowerTools check ----
 r = fault('DLG', Vpf, Z0, Zpos, Zneg, Zf);
 fprintf('check |I+|: %.5f | %.5f A\n', abs(I1), abs(r.I012(2)));
 fprintf('check |If,b|: %.5f | %.5f A\n', abs(If(2)), abs(r.Iabc(2)));
-fprintf('check |Ig|: %.5f | %.5f A\n', abs(Ig), r.If);
+fprintf('check |Vf,a|: %.5f | %.5f V\n', abs(Vf(1)), abs(r.Vabc(1)));
 
-%% [T5 Fault analysis] 5D  Sequence components of an unbalanced set (and back)
-% Question: given three unbalanced phase voltages, find V0, V+ and V-, then rebuild the phases.
+%% [T5 Fault analysis] 5D Three-phase versus line-to-line, bolted and through Zf, and the sqrt(3)/2 ratio [Review: T5 Now you try 2]
+% Question: same 150 V network. Compare the three-phase and LL fault currents.
 clear;
+% Try 2: three-phase and line-to-line faults at the same bus
 % ---- Givens ----
-VaMag    = 100;    % phase a magnitude [V]
-VaAngRad = 0;      % phase a angle [rad]
-VbMag    = 85;     % phase b magnitude [V]
-VbAngRad = -2.2;   % phase b angle [rad]
-VcMag    = 105;    % phase c magnitude [V]
-VcAngRad = -4.0;   % phase c angle [rad]
-% ---- Solution (L10 sl.13, 16) ----
-Vabc  = [VaMag*exp(1j*VaAngRad); VbMag*exp(1j*VbAngRad); VcMag*exp(1j*VcAngRad)];
+EA     = 150;       % generator internal voltage [V rms]
+R      = 0.5;       % generator resistance [ohm]
+Xs     = 8;         % synchronous reactance [ohm]
+Xpp    = 1.2;       % subtransient reactance [ohm]
+Ztrans = 5;         % line impedance [ohm]
+Z      = 15;        % load per phase [ohm]
+Zf     = 1;         % fault impedance for the non-bolted cases [ohm]
+
+% ---- Solution (L10 sl.26, 36-39) ----
+pol   = @(z) sprintf('%9.4f at %8.3f deg', abs(z), angle(z)*180/pi);
 alpha = exp(-1j*2*pi/3);
 A     = [1 1 1; 1 alpha alpha^2; 1 alpha^2 alpha];
-V012  = (1/3)*[1 1 1; 1 alpha^2 alpha; 1 alpha alpha^2]*Vabc;   % A^-1 = (1/3) conj-pattern
-fprintf('V0 = %.4f @ %.3f, V+ = %.4f @ %.3f, V- = %.4f @ %.3f deg\n', abs(V012(1)), angle(V012(1))*180/pi, abs(V012(2)), angle(V012(2))*180/pi, abs(V012(3)), angle(V012(3))*180/pi);
+Vpf   = Z*EA/((R + 1j*Xs) + Ztrans + Z);       % pre-fault voltage at the bus [V]
+Ztp   = Ztrans + R + 1j*Xpp;
+Zpos  = Ztp*Z/(Ztp + Z);                       % Z+ = Z-
+Zneg  = Zpos;
+I3f = Vpf/(Zpos + Zf);
+fprintf('\n3-phase through Zf: I = %s\n', pol(I3f));
+I3b = Vpf/Zpos;
+fprintf('3-phase bolted: I = %s\n', pol(I3b));
+I1b = Vpf/(Zpos + Zneg);                       % bolted LL
+Illb = A*[0; I1b; -I1b];
+fprintf('LL bolted: I+ = %s ; Ib = %s ; Ic = %s\n', pol(I1b), pol(Illb(2)), pol(Illb(3)));
+fprintf('ratio |Ib,LL|/|I3| = %.5f ; sqrt(3)/2 = %.5f\n', abs(Illb(2))/abs(I3b), sqrt(3)/2);
+I1f = Vpf/(Zpos + Zneg + Zf);                  % LL through Zf
+Illf = A*[0; I1f; -I1f];
+fprintf('LL Zf=%g: Ib = %s\n', Zf, pol(Illf(2)));
 % ---- PowerTools check ----
-V012T = toSeq(Vabc);
-VabcT = fromSeq(V012T);
-fprintf('check |V+|: %.5f | %.5f V\n', abs(V012(2)), abs(V012T(2)));
-fprintf('check |V-|: %.5f | %.5f V\n', abs(V012(3)), abs(V012T(3)));
-fprintf('check rebuild |Vb|: %.5f | %.5f V\n', abs(Vabc(2)), abs(VabcT(2)));
+Zbolted = 0;
+Z0any   = Ztp;                                   % zero sequence plays no part in 3PH or LL
+r3f = fault('3PH', Vpf, Z0any, Zpos, Zneg, Zf);
+r3b = fault('3PH', Vpf, Z0any, Zpos, Zneg, Zbolted);
+rLb = fault('LL', Vpf, Z0any, Zpos, Zneg, Zbolted);
+rLf = fault('LL', Vpf, Z0any, Zpos, Zneg, Zf);
+fprintf('check 3-phase through Zf: %.5f | %.5f A\n', abs(I3f), r3f.If);
+fprintf('check 3-phase bolted: %.5f | %.5f A\n', abs(I3b), r3b.If);
+fprintf('check LL bolted |Ib|: %.5f | %.5f A\n', abs(Illb(2)), rLb.If);
+fprintf('check LL through Zf |Ib|: %.5f | %.5f A\n', abs(Illf(2)), rLf.If);
 
-%% [T6 AC power & phasors] 6A  Complex power, power factor and current from V and I (or from P and pf)
+%% [T6 AC power & phasors] 6A Balanced and unbalanced Y-Y with line impedance (HW2 P1, peak phasors): V_O', currents, load voltages, powers [Review: T6 Worked example 1]
+% Question: 170 V peak source, line 2 + j3 ohm; (a) balanced load 25 + j15, (b) unbalanced load.
+clear;
+% HW2 Problem 1: Y-Y circuit with line impedance, node O' voltage method
+% Phasors are PEAK values in this problem, so complex power uses a factor 1/2.
+% ---- Givens ----
+Vph     = 170;                          % peak phase voltage [V]
+Ztr     = 2 + 3j;                       % line impedance, same in every phase [ohm]
+ZLbal   = [25+15j; 25+15j; 25+15j];     % (a) balanced load per phase [ohm]
+ZLunbal = [25+15j; 10+25j; 50+5j];      % (b) unbalanced load per phase [ohm]
+
+% ---- Setup ----
+V    = Vph*exp(-1j*2*pi/3*[0; 1; 2]);  % V_A, V_B, V_C at 0, -120, -240 deg
+show = @(name, z) fprintf('%-8s = %8.3f /_ %8.2f deg\n', name, abs(z), angle(z)*180/pi);
+
+% ---------- (a) balanced load ----------
+Zt  = Ztr + ZLbal;                     % line + load in series, per phase
+Y   = 1 ./ Zt;                         % admittances [S]
+VOp = sum(V .* Y)/sum(Y);              % node O' voltage (L3 sl.24, Y_N = 0)
+Ia  = (V - VOp) .* Y;                  % phase currents [A peak]
+fprintf('--- (a) balanced ---\n');
+fprintf('|V_O''| = %.2e V (balanced: O'' sits at O)\n', abs(VOp));
+show('I_A', Ia(1)); show('I_B', Ia(2)); show('I_C', Ia(3));
+fprintf('load angle = %.2f deg (positive -> inductive)\n', angle(ZLbal(1))*180/pi);
+VLa = Ia .* ZLbal;                     % voltage across each load impedance
+show('V_aO''', VLa(1)); show('V_bO''', VLa(2)); show('V_cO''', VLa(3));
+
+% ---------- (b) unbalanced load ----------
+Zt  = Ztr + ZLunbal;
+Y   = 1 ./ Zt;
+VOp = sum(V .* Y)/sum(Y);
+I   = (V - VOp) .* Y;
+fprintf('--- (b) unbalanced ---\n');
+show('V_O''', VOp);
+show('I_A', I(1)); show('I_B', I(2)); show('I_C', I(3));
+fprintf('|I_A+I_B+I_C| = %.2e A (KCL, no neutral)\n', abs(sum(I)));
+VLb = I .* ZLunbal;
+show('V_a-O''', VLb(1)); show('V_b-O''', VLb(2)); show('V_c-O''', VLb(3));
+
+% ---------- (b-iii, iv) power with peak phasors -> factor 1/2 (L2 sl.30) ----------
+Pload = 0.5*abs(I).^2 .* real(ZLunbal);   % per-phase load power [W]
+Ploss = 0.5*abs(I).^2 * real(Ztr);        % per-phase line loss [W]
+Psrc  = real(0.5*V .* conj(I));           % per-phase source power [W]
+eta   = sum(Pload)/sum(Psrc);
+fprintf('P_load per phase = %s W, total = %.2f W\n', mat2str(Pload', 5), sum(Pload));
+fprintf('P_line total     = %.2f W\n', sum(Ploss));
+fprintf('P_source total   = %.2f W\n', sum(Psrc));
+fprintf('efficiency       = %.2f %%\n', 100*eta);
+% ---- PowerTools check (threePhaseYY treats phasors as RMS: halve its powers for peak phasors) ----
+y = threePhaseYY(V, Ztr, ZLunbal);
+fprintf('check |V_O''|: %.5f | %.5f V\n', abs(VOp), abs(y.VN));
+fprintf('check |I_A|: %.5f | %.5f A\n', abs(I(1)), abs(y.I(1)));
+fprintf('check P_load: %.4f | %.4f W\n', sum(Pload), 0.5*y.Ptot_load);
+fprintf('check efficiency: %.5f | %.5f %%\n', 100*eta, 100*y.eta);
+
+%% [T6 AC power & phasors] 6B Nodal analysis with a Y load, then Y -> Delta conversion and Delta currents (HW2 P2) [Review: T6 Worked example 2]
+% Question: unequal line impedances feed a Y load; solve the node voltages, convert the load to
+% Delta and confirm the same line currents.
+clear;
+% HW2 Problem 2: nodal analysis (Y load), then Y -> Delta conversion (peak phasors)
+% ---- Givens ----
+Vph = 170;                             % peak phase voltage [V]
+Ztr = [2+2j; 4+1j; 3+3j];              % line impedances [ohm]
+ZY  = [35+5j; 25+6j; 40+9j];           % Y-connected load Z_A, Z_B, Z_C [ohm]
+
+% ---- Setup ----
+V  = Vph*exp(-1j*2*pi/3*[0; 1; 2]);    % V_A, V_B, V_C
+Yt = 1 ./ Ztr;                         % line admittances [S]
+Yl = 1 ./ ZY;                          % load admittances [S]
+show = @(name, z) fprintf('%-8s = %8.3f /_ %8.2f deg\n', name, abs(z), angle(z)*180/pi);
+
+% ---- (a) Y load: unknowns x = [Va; Vb; Vc; VO'] w.r.t. O, KCL at a, b, c, O' (L3 sl.49-51) ----
+G = [Yt(1)+Yl(1), 0, 0, -Yl(1);
+     0, Yt(2)+Yl(2), 0, -Yl(2);
+     0, 0, Yt(3)+Yl(3), -Yl(3);
+    -Yl(1), -Yl(2), -Yl(3), sum(Yl)];
+Is = [V .* Yt; 0];                     % Norton source currents
+x  = G \ Is;                           % node voltages
+fprintf('--- (a) Y load, nodal analysis ---\n');
+show('V_a', x(1)); show('V_b', x(2)); show('V_c', x(3)); show('V_O''', x(4));
+VL = x(1:3) - x(4);                    % load voltages (node minus O')
+show('V_a-O''', VL(1)); show('V_b-O''', VL(2)); show('V_c-O''', VL(3));
+I = VL ./ ZY;                          % phase currents
+show('I_A', I(1)); show('I_B', I(2)); show('I_C', I(3));
+
+% ---- (b) Y -> Delta (L3 sl.20) ----
+fprintf('--- (b) equivalent Delta load ---\n');
+Nsum = ZY(1)*ZY(2) + ZY(2)*ZY(3) + ZY(3)*ZY(1);   % common numerator
+Zab = Nsum/ZY(3);
+Zbc = Nsum/ZY(1);
+Zca = Nsum/ZY(2);
+fprintf('Zab = %.3f %+.3fj, Zbc = %.3f %+.3fj, Zca = %.3f %+.3fj ohm\n', ...
+        real(Zab), imag(Zab), real(Zbc), imag(Zbc), real(Zca), imag(Zca));
+Yab = 1/Zab;
+Ybc = 1/Zbc;
+Yca = 1/Zca;
+GD = [Yt(1)+Yab+Yca, -Yab, -Yca;       % no O' node any more
+      -Yab, Yt(2)+Yab+Ybc, -Ybc;
+      -Yca, -Ybc, Yt(3)+Ybc+Yca];
+xd = GD \ (V .* Yt);
+show('V_a', xd(1)); show('V_b', xd(2)); show('V_c', xd(3));
+fprintf('max |V_node(Y) - V_node(Delta)| = %.1e V\n', max(abs(xd - x(1:3))));
+
+% ---- (c) Delta branch currents and phase currents ----
+fprintf('--- (c) Delta currents ---\n');
+Iab = (xd(1) - xd(2))/Zab;
+Ibc = (xd(2) - xd(3))/Zbc;
+Ica = (xd(3) - xd(1))/Zca;
+show('I_ab', Iab); show('I_bc', Ibc); show('I_ca', Ica);
+Iph = [Iab - Ica; Ibc - Iab; Ica - Ibc];   % KCL at corners a, b, c
+show('I_A', Iph(1)); show('I_B', Iph(2)); show('I_C', Iph(3));
+fprintf('max |I_phase(Delta) - I_phase(Y)| = %.1e A\n', max(abs(Iph - I)));
+% ---- PowerTools check ----
+srcNeutral = 0;                                  % source neutral O is the reference (ground)
+loadNode   = 4;                                  % load star point O'
+br = [1 srcNeutral Ztr(1); 2 srcNeutral Ztr(2); 3 srcNeutral Ztr(3); ...
+      1 loadNode ZY(1); 2 loadNode ZY(2); 3 loadNode ZY(3)];
+xT = nodal(br, [V./Ztr; 0]);                     % Norton sources V/Ztr injected at a, b, c
+[ZabT, ZbcT, ZcaT] = y2d(ZY(1), ZY(2), ZY(3));
+fprintf('check |V_O''|: %.5f | %.5f V\n', abs(x(4)), abs(xT(4)));
+fprintf('check |Zab|: %.5f | %.5f ohm\n', abs(Zab), abs(ZabT));
+fprintf('check |Zca|: %.5f | %.5f ohm\n', abs(Zca), abs(ZcaT));
+
+%% [T6 AC power & phasors] 6C Power factor correction (single phase): S1, Q1, Q2, Qc, capacitance, current before and after [Review: T6 Now you try 1]
+% Question: 50 kW at 0.75 lag on 480 V, corrected to 0.95 lag with a parallel capacitor.
+clear;
+% Power factor correction with a parallel capacitor (single phase, RMS values)
+% ---- Givens ----
+V   = 480;          % load voltage [V rms]
+f   = 60;           % frequency [Hz]
+P   = 50e3;         % load real power [W]
+pf1 = 0.75;         % original power factor, lagging (inductive)
+pf2 = 0.95;         % target power factor, still lagging
+
+% ---- Solution (L2 sl.65, 69, 71) ----
+w    = 2*pi*f;                     % [rad/s]
+phi1 = acos(pf1);                  % original PF angle [rad]
+S1   = P/pf1;                      % apparent power before [VA]
+Q1   = P*tan(phi1);                % reactive power before [var]
+phi2 = acos(pf2);                  % target PF angle [rad]
+Q2   = P*tan(phi2);                % reactive power wanted after [var]
+Qc   = Q1 - Q2;                    % capacitor must supply [var]
+C    = Qc/(w*V^2);                 % Qc = w C V^2 -> C [F]
+I1   = S1/V;                       % line current before [A rms]
+S2   = P/pf2;                      % apparent power after [VA]
+I2   = S2/V;                       % line current after [A rms]
+fprintf('phi1 = %.2f deg, S1 = %.2f kVA, Q1 = %.2f kvar\n', phi1*180/pi, S1/1e3, Q1/1e3);
+fprintf('Q2 = %.2f kvar (at pf %.2f)\n', Q2/1e3, pf2);
+fprintf('Qc = %.2f kvar\n', Qc/1e3);
+fprintf('C  = %.1f uF\n', C*1e6);
+fprintf('I before = %.2f A, I after = %.2f A, reduction = %.1f %%\n', I1, I2, 100*(1 - I2/I1));
+% Check: complex power after adding the capacitor
+Sc   = -1j*Qc;                     % capacitor delivers vars (negative Q absorbed)
+Snew = P + 1j*Q1 + Sc;
+fprintf('check: new pf = %.4f lagging\n', P/abs(Snew));
+% ---- PowerTools check ----
+r = pfCorrect(P, pf1, pf2, V, f);
+fprintf('check Qc: %.4f | %.4f kvar\n', Qc/1e3, r.Qc/1e3);
+fprintf('check C: %.4f | %.4f uF\n', C*1e6, r.C*1e6);
+fprintf('check I after: %.4f | %.4f A\n', I2, r.Inew);
+
+%% [T6 AC power & phasors] 6D Unbalanced Y-Y, no neutral, two-wattmeter check (peak phasors) [Review: T6 Now you try 2]
+% Question: 170 V peak, line 1 + j1 ohm, loads 20 + j10, 15, 10 - j5 ohm. Find V_O', the currents,
+% the load power, the two wattmeter readings and the efficiency.
+clear;
+% Unbalanced Y-Y, no neutral, with line impedance; two-wattmeter check (peak phasors)
+% ---- Givens ----
+Vph = 170;                             % peak phase voltage [V]
+Ztr = 1 + 1j;                          % line impedance, each phase [ohm]
+ZL  = [20+10j; 15; 10-5j];             % Z_A (inductive), Z_B (resistive), Z_C (capacitive) [ohm]
+
+% ---- Solution (L3 sl.24, 28, 41, 46) ----
+V   = Vph*exp(-1j*2*pi/3*[0; 1; 2]);  % V_A, V_B, V_C (peak)
+Y   = 1 ./ (Ztr + ZL);                 % line + load per phase [S]
+VOp = sum(V .* Y)/sum(Y);              % node O' voltage (Y_N = 0)
+I   = (V - VOp) .* Y;                  % phase currents [A peak]
+show = @(name, z) fprintf('%-8s = %8.3f /_ %8.2f deg\n', name, abs(z), angle(z)*180/pi);
+show('V_O''', VOp);
+show('I_A', I(1)); show('I_B', I(2)); show('I_C', I(3));
+Pload = sum(0.5*abs(I).^2 .* real(ZL));
+fprintf('P_load = %.2f W\n', Pload);
+W1 = real(0.5*(V(1) - V(3))*conj(I(1)));   % meter 1: V_AC and I_A
+W2 = real(0.5*(V(2) - V(3))*conj(I(2)));   % meter 2: V_BC and I_B
+fprintf('W1 = %.2f W, W2 = %.2f W, W1 + W2 = %.2f W\n', W1, W2, W1 + W2);
+Psrc  = sum(real(0.5*V .* conj(I)));
+Pline = sum(0.5*abs(I).^2)*real(Ztr);
+eta   = Pload/Psrc;
+fprintf('P_source = %.2f W, P_line = %.2f W, P_load + P_line = %.2f W\n', Psrc, Pline, Pload + Pline);
+fprintf('efficiency = %.2f %%\n', 100*eta);
+% ---- PowerTools check (peak phasors: halve the RMS-based tool powers) ----
+y  = threePhaseYY(V, Ztr, ZL);
+tw = twoWattmeter(V, I);
+fprintf('check |V_O''|: %.5f | %.5f V\n', abs(VOp), abs(y.VN));
+fprintf('check P_load: %.4f | %.4f W\n', Pload, 0.5*y.Ptot_load);
+fprintf('check W1: %.4f | %.4f W\n', W1, 0.5*tw.W1);
+fprintf('check W2: %.4f | %.4f W\n', W2, 0.5*tw.W2);
+
+%% [T6 AC power & phasors] 6E  Complex power, power factor and current from V and I (or from P and pf)
 % Question: a load at voltage V draws current I. Find S, P, Q and the power factor; then find
 % the current a load of power P at power factor pf draws from the same voltage.
 clear;
@@ -1210,68 +1957,7 @@ fprintf('check P: %.4f | %.4f W\n', real(S), PT);
 fprintf('check pf: %.5f | %.5f\n', pf, pfT);
 fprintf('check |I2|: %.4f | %.4f A\n', abs(I2), abs(I2T));
 
-%% [T6 AC power & phasors] 6B  Power-factor correction: capacitor kvar and capacitance (1-phase and 3-phase Y bank)
-% Question: raise the power factor of a load from pf1 to pf2. Find the capacitor kvar, the
-% capacitance and the line current before and after.
-clear;
-% ---- Givens ----
-f    = 60;          % [Hz]
-V    = 480;         % voltage across the capacitor/load [V rms] (line voltage for the 3-phase bank)
-P    = 50e3;        % real power [W] (total for 3-phase)
-pf1  = 0.75;        % present power factor (lagging)
-pf2  = 0.95;        % target power factor (lagging)
-conn = 'Y';         % '1ph', 'Y' or 'D' for the capacitor bank
-% ---- Solution (L2 sl.65, 69, 71) ----
-w  = 2*pi*f;
-Qc = P*(tan(acos(pf1)) - tan(acos(pf2)));      % total capacitor vars
-switch conn
-  case 'Y'                                     % each capacitor sees the phase voltage
-    Vcap = V/sqrt(3);
-    nCap = 3;
-    k    = sqrt(3);
-  case 'D'                                     % each capacitor sees the line voltage
-    Vcap = V;
-    nCap = 3;
-    k    = sqrt(3);
-  otherwise                                    % single phase
-    Vcap = V;
-    nCap = 1;
-    k    = 1;
-end
-Ceach = (Qc/nCap)/(w*Vcap^2);                  % Q = w C V^2 per capacitor
-Ibefore = P/(k*V*pf1);
-Iafter  = P/(k*V*pf2);
-fprintf('Qc = %.3f kvar, C = %.2f uF each (%s), I: %.2f -> %.2f A\n', Qc/1e3, Ceach*1e6, conn, Ibefore, Iafter);
-% ---- PowerTools check ----
-r = pfCorrect(P, pf1, pf2, V, f, conn);
-fprintf('check Qc: %.4f | %.4f kvar\n', Qc/1e3, r.Qc/1e3);
-fprintf('check C each: %.4f | %.4f uF\n', Ceach*1e6, r.C*1e6);
-fprintf('check I after: %.4f | %.4f A\n', Iafter, r.Inew);
-
-%% [T6 AC power & phasors] 6C  Unbalanced Y-Y with line impedance, no neutral: V_O', currents, powers, efficiency
-% Question: a balanced source feeds an unbalanced Y load through equal line impedances with no
-% neutral wire. Find the load-neutral voltage, the line currents, the load power and efficiency.
-clear;
-% ---- Givens ----
-Vph = 120;                       % source phase voltage [V rms]
-Ztr = 1 + 1j;                    % line impedance per phase [ohm]
-ZL  = [20+10j; 15; 10-5j];       % load impedances Z_A, Z_B, Z_C [ohm]
-% ---- Solution (L3 sl.24, 28) ----
-V   = Vph*exp(-1j*2*pi/3*[0; 1; 2]);           % positive sequence
-Y   = 1./(Ztr + ZL);
-VOp = sum(V.*Y)/sum(Y);                        % node O' voltage (no neutral)
-I   = (V - VOp).*Y;
-Pload = sum(abs(I).^2.*real(ZL));              % RMS phasors: no factor 1/2
-Psrc  = real(sum(V.*conj(I)));
-eta   = Pload/Psrc;
-fprintf('|V_O''| = %.4f V, |I_A| = %.4f A, P_load = %.3f W, eta = %.3f %%\n', abs(VOp), abs(I(1)), Pload, 100*eta);
-% ---- PowerTools check ----
-y = threePhaseYY(V, Ztr, ZL);
-fprintf('check |V_O''|: %.5f | %.5f V\n', abs(VOp), abs(y.VN));
-fprintf('check P_load: %.4f | %.4f W\n', Pload, y.Ptot_load);
-fprintf('check eta: %.5f | %.5f %%\n', 100*eta, 100*y.eta);
-
-%% [T6 AC power & phasors] 6D  Two-wattmeter readings and the Y <-> Delta equivalent load
+%% [T6 AC power & phasors] 6F  Two-wattmeter readings and the Y <-> Delta equivalent load
 % Question: for a balanced Y load, find the two wattmeter readings (meters on A and B, common
 % lead on C), check that they add to P, find Q from them, and convert the load to Delta.
 clear;
@@ -1296,7 +1982,134 @@ fprintf('check P: %.4f | %.4f W\n', Ptot, tw.P);
 fprintf('check Q: %.4f | %.4f var\n', Qtot, tw.Qbal);
 fprintf('check |Z_Delta|: %.4f | %.4f ohm\n', abs(ZD), abs(ZabT));
 
-%% [T7 Transmission efficiency] 7A  DC / single-phase line: loss and efficiency at different load voltages
+%% [T7 Transmission efficiency] 7A Load power, source power, line loss and efficiency of an unbalanced Y-Y line (HW2 P1b, peak phasors) [Review: T7 Worked example 1]
+% Question: same circuit as Topic 6 Worked example 1 (b). Compute the power from the load side and
+% from the source side, the line loss and the efficiency.
+clear;
+% HW2 Problem 1b (iii, iv): load power, source power, efficiency (unbalanced Y-Y, peak phasors)
+% ---- Givens ----
+Vph = 170;                             % peak phase voltage [V]
+Ztr = 2 + 3j;                          % line impedance [ohm]
+ZL  = [25+15j; 10+25j; 50+5j];         % load per phase [ohm]
+
+% ---- Solution ----
+V   = Vph*exp(-1j*2*pi/3*[0; 1; 2]);  % V_A, V_B, V_C (peak)
+Y   = 1 ./ (Ztr + ZL);
+VOp = sum(V .* Y)/sum(Y);              % node O' voltage (L3 sl.24)
+I   = (V - VOp) .* Y;                  % phase currents [A peak]
+Pl  = 0.5*abs(I).^2 .* real(ZL);       % load view: P = (1/2)|I|^2 Re{Z} [W]
+Ps  = real(0.5*V .* conj(I));          % source view: P = Re{(1/2) V I*} [W]
+Pt  = 0.5*abs(I).^2*real(Ztr);         % line loss [W]
+eta = sum(Pl)/sum(Ps);
+fprintf('P_load   (A,B,C) = %7.2f %7.2f %7.2f W,  total %.2f W\n', Pl, sum(Pl));
+fprintf('P_source (A,B,C) = %7.2f %7.2f %7.2f W,  total %.2f W\n', Ps, sum(Ps));
+fprintf('P_line   (A,B,C) = %7.2f %7.2f %7.2f W,  total %.2f W\n', Pt, sum(Pt));
+fprintf('P_source - P_load - P_line = %.2e W\n', sum(Ps) - sum(Pl) - sum(Pt));
+fprintf('efficiency = %.2f %%\n', 100*eta);
+% ---- PowerTools check (peak phasors: halve the RMS-based tool powers) ----
+y = threePhaseYY(V, Ztr, ZL);
+fprintf('check P_load: %.4f | %.4f W\n', sum(Pl), 0.5*y.Ptot_load);
+fprintf('check P_line: %.4f | %.4f W\n', sum(Pt), 0.5*y.Ploss);
+fprintf('check efficiency: %.5f | %.5f %%\n', 100*eta, 100*y.eta);
+
+%% [T7 Transmission efficiency] 7B Loss and efficiency of a 2-port network (HW4 Q3c-iv), with and without the generator resistance [Review: T7 Worked example 2]
+% Question: the HW4 Q3 network. Find the power into bus 1, the load powers, the loss and efficiency.
+clear;
+% HW4 Q3c-iv: transmission loss and efficiency of the 2-port network (RMS phasors)
+% ---- Givens ----
+f    = 60;              % frequency [Hz]
+E0   = 225;             % generator EMF [V rms]
+Rg   = 0.3;             % generator resistance [ohm]
+Lg   = 50e-3;           % generator inductance [H]
+a    = 0.1;             % ideal transformer N1/N2
+R    = 0.534e-3;        % line resistance [ohm/m]
+L    = 0.905e-6;        % line inductance [H/m]
+C    = 13.56e-12;       % line capacitance [F/m]
+len1 = 100e3;           % branch 1 line length [m]
+len2 = 5e3;             % branch 2 line length [m]
+Z3   = 4000 + 1000j;    % load 3, end of branch 1 [ohm]
+Z5   = 10 + 3j;         % load 5, end of branch 2 [ohm]
+
+% ---- Solution ----
+w   = 2*pi*f;
+Zg  = Rg + 1j*w*Lg;                            % [ohm]
+z   = R + 1j*w*L;                              % series impedance per metre
+y   = 1j*w*C;                                  % shunt admittance per metre
+Z0  = sqrt(z/y);
+gam = sqrt(z*y);
+line  = @(d) [cosh(gam*d), Z0*sinh(gam*d); sinh(gam*d)/Z0, cosh(gam*d)];   % line ABCD (L8 sl.10)
+shunt = @(Z) [1 0; 1/Z 1];                     % shunt element
+M1 = [a 0; 0 1/a];                             % ideal transformer
+B1 = M1*line(len1)*shunt(Z3);                  % branch 1
+B2 = line(len2)*shunt(Z5);                     % branch 2
+Zin1  = B1(1,1)/B1(2,1);                       % input impedance = A/C (open far end)
+Zin2  = B2(1,1)/B2(2,1);
+Zload = Zin1*Zin2/(Zin1 + Zin2);               % both branches in parallel at bus 1
+Igen  = E0/(Zg + Zload);                       % generator current [A]
+V1    = Zload*Igen;                            % bus 1 voltage [V]
+Pin   = real(V1*conj(Igen));                   % power into the network at bus 1 [W]
+% Step back to the load buses: [V_end; I_end] = M \ [V_start; I_start]
+x3 = (M1*line(len1)) \ [V1; V1/Zin1];          % [V3; I3]
+V3 = x3(1);
+P3 = real(V3*conj(V3/Z3));
+x4 = line(len2) \ [V1; V1/Zin2];               % [V4; I5]
+V4 = x4(1);
+P5 = real(V4*conj(V4/Z5));
+Pout  = P3 + P5;
+Ploss = Pin - Pout;
+Pgen  = real(E0*conj(Igen));                   % includes the generator resistance loss
+fprintf('P_bus1 = %.2f W, P3 = %.2f W, P5 = %.2f W\n', Pin, P3, P5);
+fprintf('P_out = %.2f W, P_loss = %.2f W\n', Pout, Ploss);
+fprintf('efficiency (bus 1 -> loads) = %.2f %%\n', 100*Pout/Pin);
+fprintf('including generator resistance: P_gen = %.2f W, efficiency = %.2f %%\n', Pgen, 100*Pout/Pgen);
+% ---- PowerTools check ----
+Mb1 = abcdXfmr(a)*abcdLine(R, L, C, 0, len1, f);
+Mb2 = abcdLine(R, L, C, 0, len2, f);
+Zin1T = zin(Mb1*abcdShunt(Z3), Inf);
+[V3T, I3T] = abcdRecv(Mb1, V1, V1/Zin1T);
+P3T = abs(V3T)^2*real(1/Z3);
+fprintf('check |Zin1|: %.5f | %.5f ohm\n', abs(Zin1), abs(Zin1T));
+fprintf('check P3: %.4f | %.4f W\n', P3, P3T);
+
+%% [T7 Transmission efficiency] 7C Same power at two line voltages (138 kV vs 345 kV), loss ratio, power-factor correction [Review: T7 Now you try]
+% Question: 100 MW at 0.9 pf over 12 ohm per phase.
+clear;
+% Three-phase transmission: same delivered power at two line voltages (RMS values)
+% ---- Givens ----
+P   = 100e6;        % delivered three-phase power [W]
+pf  = 0.90;         % load power factor, lagging
+R   = 12;           % line resistance per phase [ohm] (0.08 ohm/km x 150 km)
+VL1 = 138e3;        % line-to-line voltage, case 1 [V]
+VL2 = 345e3;        % line-to-line voltage, case 2 [V]
+pf3 = 0.98;         % twist: corrected power factor at VL1
+
+% ---- Solution ----
+I1   = P/(sqrt(3)*VL1*pf);                     % line current, case 1 [A rms]
+Pl1  = 3*I1^2*R;                               % total loss, 3 conductors [W] (L1 sl.44-45)
+eta1 = P/(P + Pl1);
+I2   = P/(sqrt(3)*VL2*pf);
+Pl2  = 3*I2^2*R;
+eta2 = P/(P + Pl2);
+fprintf('%.0f kV: I = %.1f A, loss = %.3f MW (%.3f MW per phase), eta = %.2f %%\n', VL1/1e3, I1, Pl1/1e6, Pl1/3e6, 100*eta1);
+fprintf('%.0f kV: I = %.1f A, loss = %.3f MW, eta = %.2f %%\n', VL2/1e3, I2, Pl2/1e6, 100*eta2);
+fprintf('loss ratio = %.3f, (VL2/VL1)^2 = %.3f\n', Pl1/Pl2, (VL2/VL1)^2);
+% Twist: raise the power factor at VL1 with capacitors at the load end
+I3   = P/(sqrt(3)*VL1*pf3);
+Pl3  = 3*I3^2*R;
+eta3 = P/(P + Pl3);
+fprintf('%.0f kV, pf %.2f: I = %.1f A, loss = %.3f MW, eta = %.2f %%, loss saved = %.1f %%\n', ...
+        VL1/1e3, pf3, I3, Pl3/1e6, 100*eta3, 100*(1 - Pl3/Pl1));
+% ---- PowerTools check ----
+conn = '3ph';
+q1 = lineLoss(P, VL1, R, pf, conn);
+q2 = lineLoss(P, VL2, R, pf, conn);
+q3 = lineLoss(P, VL1, R, pf3, conn);
+fprintf('check loss at VL1: %.5f | %.5f MW\n', Pl1/1e6, q1.Ploss/1e6);
+fprintf('check loss at VL2: %.5f | %.5f MW\n', Pl2/1e6, q2.Ploss/1e6);
+fprintf('check loss at pf3: %.5f | %.5f MW\n', Pl3/1e6, q3.Ploss/1e6);
+fprintf('check efficiency at VL1: %.5f | %.5f %%\n', 100*eta1, 100*q1.eta);
+
+%% [T7 Transmission efficiency] 7D  DC / single-phase line: loss and efficiency at different load voltages
 % Question: a load of power P is supplied over a line of total (loop) resistance R. Find the
 % current, loss and efficiency at each load voltage.
 clear;
@@ -1315,36 +2128,7 @@ for k = 1:numel(Vlist)
   fprintf('check eta at %g V: %.6f | %.6f\n', Vlist(k), eta, q.eta);
 end
 
-%% [T7 Transmission efficiency] 7B  Three-phase line: same power at two line voltages, loss ratio, effect of power factor
-% Question: P (three-phase) is delivered at power factor pf over a line of R per phase. Compare
-% the loss and efficiency at two line voltages, then at a corrected power factor.
-clear;
-% ---- Givens ----
-P    = 100e6;       % three-phase load power [W]
-pf   = 0.90;        % load power factor
-R    = 12;          % line resistance per phase [ohm]
-VL1  = 138e3;       % line voltage, case 1 [V]
-VL2  = 345e3;       % line voltage, case 2 [V]
-pf3  = 0.98;        % corrected power factor at VL1
-% ---- Solution (L3 sl.47, L2 sl.33) ----
-I1  = P/(sqrt(3)*VL1*pf);
-Pl1 = 3*I1^2*R;
-I2  = P/(sqrt(3)*VL2*pf);
-Pl2 = 3*I2^2*R;
-I3  = P/(sqrt(3)*VL1*pf3);
-Pl3 = 3*I3^2*R;
-fprintf('loss: %.3f MW at %g kV, %.3f MW at %g kV (ratio %.3f = (VL2/VL1)^2 = %.3f); pf %.2f: %.3f MW\n', ...
-        Pl1/1e6, VL1/1e3, Pl2/1e6, VL2/1e3, Pl1/Pl2, (VL2/VL1)^2, pf3, Pl3/1e6);
-% ---- PowerTools check ----
-conn = '3ph';
-q1 = lineLoss(P, VL1, R, pf, conn);
-q2 = lineLoss(P, VL2, R, pf, conn);
-q3 = lineLoss(P, VL1, R, pf3, conn);
-fprintf('check loss at VL1: %.5f | %.5f MW\n', Pl1/1e6, q1.Ploss/1e6);
-fprintf('check loss at VL2: %.5f | %.5f MW\n', Pl2/1e6, q2.Ploss/1e6);
-fprintf('check loss at pf3: %.5f | %.5f MW\n', Pl3/1e6, q3.Ploss/1e6);
-
-%% [T7 Transmission efficiency] 7C  Minimum efficiency -> maximum line resistance -> maximum copper cable length
+%% [T7 Transmission efficiency] 7E  Minimum efficiency -> maximum line resistance -> maximum copper cable length
 % Question: a load P at voltage V must be supplied with efficiency at least etaMin. Find the
 % largest allowed line resistance and the longest two-wire copper cable of diameter d.
 clear;
@@ -1365,44 +2149,141 @@ fprintf('Ploss max = %.2f kW, Rmax = %.5f ohm, max length = %.3f km\n', Pmaxloss
 q = lineLoss(P, V, Rmax);
 fprintf('check eta at Rmax: %.6f | %.6f\n', etaMin, q.eta);
 
-%% [T8 Thermodynamic efficiency] 8A  Carnot limit (kelvin and Celsius inputs)
-% Question: find the maximum (Carnot) efficiency between a hot and a cold reservoir.
+%% [T8 Thermodynamic efficiency] 8A 500 MW steam plant, Rankine cycle A (BTU units): cycle and plant efficiency, fuel, heat rate, steam flow, Carnot [Review: T8 Worked example 1]
+% Question: Table 2.1 cycle A, boiler 0.88, generator 0.985, 500 MW out.
 clear;
+% Steam plant chain: Rankine cycle A (L1 sl.28) x boiler x generator
 % ---- Givens ----
-TH_K = 2300;        % hot reservoir [K]
-TC_K = 293;         % cold reservoir [K]
-TH_C = 540;         % second case: hot side [C]
-TC_C = 30;          % second case: cold side [C]
-% ---- Solution (L1 sl.12, 19) ----
-etaK = 1 - TC_K/TH_K;                          % eta = 1 - TC/TH, temperatures in kelvin
-etaC = 1 - (TC_C + 273.15)/(TH_C + 273.15);    % convert Celsius to kelvin first
-fprintf('Carnot: %.4f %% (K inputs), %.4f %% (C inputs)\n', 100*etaK, 100*etaC);
+h1         = 1457.5;    % turbine inlet enthalpy [BTU/lbm] (Table 2.1, cycle A)
+h2         = 852.52;    % turbine exhaust enthalpy [BTU/lbm]
+w_pump     = 7.46;      % pump work h4 - h3 [BTU/lbm]
+q_in       = 1380.31;   % heat added h1 - h4 [BTU/lbm]
+eta_boiler = 0.88;      % fuel heat -> steam heat
+eta_gen    = 0.985;     % shaft work -> electricity
+P_elec     = 500e6;     % net electrical output [W]
+TsteamF    = 1000;      % steam temperature [F]
+TcondC     = 39;        % condenser temperature [C]
+
+% ---- Unit conversions (L1 sl.11: 1 quad = 1e15 BTU = 293.07 TWh) ----
+Wh_per_BTU  = 293.07e12/1e15;                  % 0.29307 Wh per BTU
+J_per_BTU   = Wh_per_BTU*3600;                 % 1055.05 J per BTU
+BTU_per_kWh = 1000/Wh_per_BTU;                 % 3412 BTU per kWh
+fprintf('1 BTU = %.5f Wh = %.2f J;  1 kWh = %.1f BTU\n', Wh_per_BTU, J_per_BTU, BTU_per_kWh);
+
+% ---- Rankine cycle (L1 sl.26-28) ----
+w_turb    = h1 - h2;                           % turbine work [BTU/lbm]
+w_net     = w_turb - w_pump;                   % net work [BTU/lbm]
+eta_cycle = w_net/q_in;
+fprintf('w_turb = %.2f, w_net = %.2f BTU/lbm, eta_Rankine = %.2f %%\n', w_turb, w_net, 100*eta_cycle);
+
+% ---- Plant stages ----
+eta_plant = eta_boiler*eta_cycle*eta_gen;
+P_fuel    = P_elec/eta_plant;                  % fuel heat input rate [W]
+heat_rate = BTU_per_kWh/eta_plant;             % BTU of fuel per kWh of electricity
+fprintf('overall efficiency = %.2f %%\n', 100*eta_plant);
+fprintf('fuel heat input = %.1f MW = %.3e BTU/hr\n', P_fuel/1e6, P_fuel*3600/J_per_BTU);
+fprintf('fuel energy per day = %.3e kWh = %.3e BTU\n', P_fuel*24/1000, P_fuel*24*3600/J_per_BTU);
+fprintf('heat rate = %.0f BTU of fuel per kWh of electricity\n', heat_rate);
+P_shaft = P_elec/eta_gen;                      % turbine-generator shaft power [W]
+mdot    = P_shaft/(w_net*J_per_BTU);           % steam flow [lbm/s]
+fprintf('shaft power = %.1f MW, steam flow = %.1f lbm/s\n', P_shaft/1e6, mdot);
+Q_steam = mdot*q_in*J_per_BTU;                 % heat delivered to steam [W]
+fprintf('heat into steam = %.1f MW; Q_steam/eta_boiler = %.1f MW (matches fuel)\n', Q_steam/1e6, Q_steam/eta_boiler/1e6);
+
+% ---- Carnot bound between steam and condenser (L1 sl.19) ----
+TH = (TsteamF - 32)*5/9 + 273.15;              % [K]
+TC = TcondC + 273.15;                          % [K]
+eta_carnot = (TH - TC)/TH;
+fprintf('TH = %.2f K, TC = %.2f K, Carnot = %.2f %%, Rankine/Carnot = %.2f\n', TH, TC, 100*eta_carnot, eta_cycle/eta_carnot);
+fprintf('waste heat to condenser etc = %.1f MW\n', (P_fuel - P_elec)/1e6);
+% ---- PowerTools check ----
+h4 = h1 - q_in;                                  % pump outlet (q_in = h1 - h4)
+h3 = h4 - w_pump;                                % condenser outlet (w_pump = h4 - h3)
+rk = rankine(h1, h2, h3, h4);
+fprintf('check Rankine eta: %.6f | %.6f\n', eta_cycle, rk.eta);
+fprintf('check Carnot: %.6f | %.6f\n', eta_carnot, carnot(TH, TC));
+
+%% [T8 Thermodynamic efficiency] 8B Power of a 4-stroke Otto engine, plus Carnot checks in kelvin and Celsius [Review: T8 Worked example 2]
+% Question: r = 9, QH = 2500 J per cycle, 3000 rpm. Find efficiency, power, hp and torque.
+clear;
+% 4-stroke Otto engine: efficiency, power, torque, horsepower (L1 sl.16, 19, 30)
+% ---- Givens ----
+r      = 9;         % compression ratio
+gam    = 1.4;       % heat capacity ratio of air
+QH     = 2500;      % heat absorbed per thermodynamic cycle [J]
+n      = 3000;      % engine speed [rpm]
+kappa  = 2;         % revolutions per thermodynamic cycle (4-stroke)
+TH_K   = 2300;      % Carnot check: hot reservoir [K] (L1 sl.19)
+TC_K   = 293;       % Carnot check: cold reservoir [K]
+TH_C   = 540;       % second check: hot side [C]
+TC_C   = 30;        % second check: cold side [C]
+W_per_hp = 745.7;   % watts per horsepower
+
+% ---- Solution ----
+eta   = 1 - 1/r^(gam - 1);                     % Otto efficiency (L1 sl.16)
+W     = eta*QH;                                % work per cycle [J]
+dt    = kappa*60/n;                            % time per thermodynamic cycle [s]
+P     = W/dt;                                  % mechanical power [W]
+hp    = P/W_per_hp;                            % horsepower
+Omega = n*pi/30;                               % shaft speed [rad/s]
+tau   = P/Omega;                               % torque [N m]
+fprintf('eta = %.4f, W = %.1f J, dt = %.3f s\n', eta, W, dt);
+fprintf('P = %.2f kW = %.1f hp, torque = %.1f N m\n', P/1e3, hp, tau);
+fprintf('fuel heat rate = %.2f kW; heat rejected = %.2f kW\n', QH/dt/1e3, (QH - W)/dt/1e3);
+etaCarnotK = (TH_K - TC_K)/TH_K;               % kelvin inputs
+fprintf('Carnot(%g K, %g K) = %.2f %%  (slide 19 prints 68.5 %%)\n', TH_K, TC_K, 100*etaCarnotK);
+TH2 = TH_C + 273.15;                           % convert C -> K first
+TC2 = TC_C + 273.15;
+fprintf('Carnot(%g C, %g C) = %.2f %%\n', TH_C, TC_C, 100*(1 - TC2/TH2));
+fprintf('Carnot with C used as K by mistake = %.2f %%\n', 100*(1 - TC_C/TH_C));
 % ---- PowerTools check ----
 unitC = 'C';
-fprintf('check Carnot K: %.6f | %.6f\n', etaK, carnot(TH_K, TC_K));
-fprintf('check Carnot C: %.6f | %.6f\n', etaC, carnot(TH_C, TC_C, unitC));
-
-%% [T8 Thermodynamic efficiency] 8B  Otto engine: efficiency, work per cycle, power, torque
-% Question: a 4-stroke engine with compression ratio r absorbs QH per cycle at n rpm. Find the
-% efficiency, the work per cycle, the power and the torque.
-clear;
-% ---- Givens ----
-r     = 9;          % compression ratio
-gam   = 1.4;        % heat capacity ratio
-QH    = 2500;       % heat in per thermodynamic cycle [J]
-n     = 3000;       % speed [rpm]
-kappa = 2;          % revolutions per thermodynamic cycle (4-stroke)
-% ---- Solution (L1 sl.15-16, 30) ----
-eta   = 1 - 1/r^(gam - 1);                     % Otto efficiency
-W     = eta*QH;                                % work per cycle [J]
-dt    = kappa*60/n;                            % time per cycle [s]
-P     = W/dt;                                  % power [W]
-tau   = P/(n*pi/30);                           % torque [N m]
-fprintf('eta = %.4f, W = %.2f J, P = %.3f kW, torque = %.2f N m\n', eta, W, P/1e3, tau);
-% ---- PowerTools check ----
 fprintf('check Otto eta: %.6f | %.6f\n', eta, otto(r, gam));
+fprintf('check Carnot K: %.6f | %.6f\n', etaCarnotK, carnot(TH_K, TC_K));
+fprintf('check Carnot C: %.6f | %.6f\n', 1 - TC2/TH2, carnot(TH_C, TC_C, unitC));
 
-%% [T8 Thermodynamic efficiency] 8C  Rankine steam plant: cycle and plant efficiency, fuel heat, heat rate
+%% [T8 Thermodynamic efficiency] 8C Rankine cycle C plant (300 MW): cycle and plant efficiency, fuel and waste heat, heat rate, steam flow, Carnot [Review: T8 Now you try]
+% Question: 1000 psia cycle C, boiler 0.90, generator 0.98, 300 MW out.
+clear;
+% Steam plant with Rankine cycle C (1000 psia, 668.11 F saturated; L1 sl.28)
+% ---- Givens ----
+h1      = 1303.1;    % turbine inlet enthalpy [BTU/lbm]
+h2      = 834.44;    % turbine exhaust enthalpy [BTU/lbm]
+w_pump  = 2.98;      % pump work [BTU/lbm]
+q_in    = 1230.39;   % heat added [BTU/lbm]
+eta_b   = 0.90;      % boiler efficiency
+eta_g   = 0.98;      % generator efficiency
+P_elec  = 300e6;     % electrical output [W]
+TsteamF = 668.11;    % steam temperature [F]
+TcondC  = 39;        % condenser temperature [C]
+
+% ---- Solution ----
+Wh_per_BTU = 293.07e12/1e15;                   % L1 sl.11 conversion
+J_per_BTU  = Wh_per_BTU*3600;
+w_net      = (h1 - h2) - w_pump;               % [BTU/lbm]
+eta_cycle  = w_net/q_in;
+eta_plant  = eta_b*eta_cycle*eta_g;
+P_fuel     = P_elec/eta_plant;                 % [W]
+heat_rate  = 1000/Wh_per_BTU/eta_plant;        % BTU per kWh of electricity
+mdot       = (P_elec/eta_g)/(w_net*J_per_BTU); % steam flow [lbm/s]
+TH = (TsteamF - 32)*5/9 + 273.15;              % [K]
+TC = TcondC + 273.15;                          % [K]
+eta_carnot = 1 - TC/TH;
+fprintf('w_net = %.2f BTU/lbm, eta_cycle = %.2f %%\n', w_net, 100*eta_cycle);
+fprintf('eta_plant = %.2f %%\n', 100*eta_plant);
+fprintf('fuel heat = %.1f MW, waste heat = %.1f MW\n', P_fuel/1e6, (P_fuel - P_elec)/1e6);
+fprintf('heat rate = %.0f BTU/kWh\n', heat_rate);
+fprintf('steam flow = %.1f lbm/s\n', mdot);
+fprintf('TH = %.2f K, TC = %.2f K, Carnot = %.2f %%\n', TH, TC, 100*eta_carnot);
+fprintf('fuel per hour = %.3e BTU\n', P_fuel*3600/J_per_BTU);
+% ---- PowerTools check ----
+h4 = h1 - q_in;
+h3 = h4 - w_pump;
+rk = rankine(h1, h2, h3, h4);
+fprintf('check Rankine eta: %.6f | %.6f\n', eta_cycle, rk.eta);
+fprintf('check Carnot: %.6f | %.6f\n', eta_carnot, carnot(TH, TC));
+
+%% [T8 Thermodynamic efficiency] 8D  Rankine steam plant: cycle and plant efficiency, fuel heat, heat rate
 % Question: from the four state enthalpies find the Rankine efficiency; with boiler and generator
 % efficiencies find the plant efficiency, the fuel heat input and fuel use for output P.
 clear;
@@ -1430,7 +2311,7 @@ fu = fuelRate(Pelec, etaB*rk.eta*etaG, HV);
 fprintf('check Rankine eta: %.6f | %.6f\n', etaR, rk.eta);
 fprintf('check fuel kg/s: %.5f | %.5f\n', mdot, fu.mdot);
 
-%% [T8 Thermodynamic efficiency] 8D  Brayton (gas turbine) efficiency from the pressure ratio
+%% [T8 Thermodynamic efficiency] 8E  Brayton (gas turbine) efficiency from the pressure ratio
 % Question: find the ideal Brayton efficiency for pressure ratio rp.
 clear;
 % ---- Givens ----
@@ -1442,40 +2323,149 @@ fprintf('Brayton eta = %.4f %%\n', 100*eta);
 % ---- PowerTools check ----
 fprintf('check Brayton eta: %.6f | %.6f\n', eta, brayton(rp, gam));
 
-%% [T9 Single-line diagrams] 9A  Y-bus from the drawn branches (line charging and a shunt capacitor)
-% Question: from the single-line diagram's branch list (series impedance and total charging of
-% each line) and a capacitor bank at one bus, build the bus admittance matrix.
+%% [T9 Single-line diagrams] 9A Draw the SLD of HW4 Q4a as data: buses, what sits on each, bus types, scheduled powers, Y-bus pattern [Review: T9 Worked example 1]
+% Question: G1 (Y grounded) and load Z1 on bus 1; T1 to bus 2; 40 km line to the zig-zag T3
+% (bus 3); T3 secondary is bus 4 with the 40 kW + j20 kvar load; G2 on bus 5; Y-Y T2 to bus 6;
+% 20 km line from bus 6 to bus 4. List the buses, their types and which Y-bus entries are nonzero.
 clear;
-% ---- Givens (per unit) ----
-%      from to  Zseries       total charging Y
-br = [1 2 0.02+0.06j 0;
-      1 3 0.08+0.24j 0;
-      2 3 0.06+0.18j 0.06j;
-      3 4 0.04+0.12j 0];
-capBus = 4;         % bus with the capacitor bank
-Ycap   = 0.2j;      % capacitor admittance [pu]
-N      = 4;         % number of buses
-% ---- Solution (L9 sl.32, 35, 37) ----
-Y = zeros(N);
-for m = 1:size(br, 1)
-  i   = br(m,1);                               % from bus
-  k   = br(m,2);                               % to bus
-  y   = 1/br(m,3);                             % series admittance
-  ysh = br(m,4)/2;                             % half the charging at each end
+% ---- Givens: the diagram as data ----
+%            name       kind        bus A  bus B (0 = connects to one bus only)
+elements = {'G1',      'generator',  1,     0;
+            'Z1',      'load',       1,     0;
+            'T1',      'xfmr',       1,     2;
+            'Line1',   'line',       2,     3;
+            'T3',      'xfmr',       3,     4;
+            'Load4',   'load',       4,     0;
+            'G2',      'generator',  5,     0;
+            'T2',      'xfmr',       5,     6;
+            'Line2',   'line',       6,     4};
+Pload4 = 40e3;      % load on bus 4 [W]
+Qload4 = 20e3;      % load on bus 4 [var]
+loadBus = 4;        % bus that carries Pload4 + jQload4
+% ---- Solution ----
+busA  = cell2mat(elements(:,3));
+busB  = cell2mat(elements(:,4));
+nBus  = max([busA; busB]);                       % every transformer side / line end is a bus (L9 sl.6)
+kinds = elements(:,2);
+genBuses = busA(strcmp(kinds, 'generator'));
+slack    = genBuses(1);                          % one slack bus, on a generator (L9 sl.8, 31)
+pvBuses  = genBuses(2:end);                      % other generator buses: voltage controlled
+types    = 3*ones(1, nBus);                      % 3 = PQ (load) by default
+types(slack)   = 1;
+types(pvBuses) = 2;
+Psch = zeros(1, nBus);
+Qsch = zeros(1, nBus);
+Psch(loadBus) = -Pload4;                         % power leaving the bus is negative (L9 sl.29-31)
+Qsch(loadBus) = -Qload4;
+isBranch = busB > 0;                             % series elements join two buses (L9 sl.32-35)
+pairs = sort([busA(isBranch) busB(isBranch)], 2);
+nOffDiag = size(unique(pairs, 'rows'), 1);       % nonzero Y(i,k) pairs above the diagonal
+typeName = {'slack', 'PV', 'PQ'};
+for k = 1:nBus
+  onBus = elements(busA == k | busB == k, 1)';
+  fprintf('bus %d (%s): %s\n', k, typeName{types(k)}, strjoin(onBus, ', '));
+end
+fprintf('scheduled at bus %d: P = %.0f W, Q = %.0f var; nonzero off-diagonal Y pairs = %d\n', loadBus, Psch(loadBus), Qsch(loadBus), nOffDiag);
+% ---- PowerTools check: build Y from the branch list (values unknown, so a placeholder impedance) ----
+Zplaceholder = 1j;
+br = [pairs, Zplaceholder*ones(size(pairs, 1), 1)];
+Y  = ybus(br, nBus);
+fprintf('check number of buses: %d | %d\n', nBus, size(Y, 1));
+fprintf('check nonzero off-diagonal pairs: %d | %d\n', nOffDiag, nnz(triu(Y, 1)));
+
+%% [T9 Single-line diagrams] 9B From the drawn branches to the Y-bus (HW4 Q4b system): exact long-line pi for each line [Review: T9 Worked example 2]
+% Question: lines of 100, 50 and 10 km (R, L, C per metre) and a load at bus 4. Build the Y-bus.
+clear;
+% Y-bus of HW4 Q4b system (Fig. 5) from its branch list, exact long-line pi
+% ---- Givens ----
+f      = 60;                    % frequency [Hz]
+R      = 0.3e-3;                % line resistance [ohm/m]
+L      = 1e-6;                  % line inductance [H/m]
+C      = 20e-12;                % line capacitance [F/m]
+G      = 0;                     % line conductance [S/m]
+from   = [1 2 2];               % branch list: from bus
+to     = [2 3 4];               % branch list: to bus
+len    = [100e3 50e3 10e3];     % branch lengths [m]
+Z4load = 800 + 400j;            % load at bus 4, a shunt to neutral [ohm]
+N      = 4;                     % number of buses
+
+% ---- Solution (L9 sl.32-35) ----
+w   = 2*pi*f;
+gam = sqrt((G + 1j*w*C)*(R + 1j*w*L));        % propagation constant [1/m]
+Z0  = sqrt((R + 1j*w*L)/(G + 1j*w*C));        % characteristic impedance [ohm]
+Y   = zeros(N, N);
+for m = 1:numel(from)
+  A   = cosh(gam*len(m));
+  B   = Z0*sinh(gam*len(m));      % series impedance of the exact pi
+  ysh = (A - 1)/B;                % shunt admittance at EACH end
+  y   = 1/B;                      % series admittance
+  i = from(m);
+  k = to(m);
   Y(i,i) = Y(i,i) + y + ysh;
   Y(k,k) = Y(k,k) + y + ysh;
   Y(i,k) = Y(i,k) - y;
   Y(k,i) = Y(k,i) - y;
 end
-Y(capBus,capBus) = Y(capBus,capBus) + Ycap;    % shunt: diagonal only
-fprintf('Y(3,3) = %.4f %+.4fj, Y(1,2) = %.4f %+.4fj\n', real(Y(3,3)), imag(Y(3,3)), real(Y(1,2)), imag(Y(1,2)));
+Y(4,4) = Y(4,4) + 1/Z4load;       % shunt load: diagonal only
+fprintf('Y-bus entries (S), rows = buses 1..4:\n');
+for r = 1:N
+  for c = 1:N
+    fprintf('Y(%d,%d) = %9.6f %+9.6fj\n', r, c, real(Y(r,c)), imag(Y(r,c)));
+  end
+end
+fprintf('|Y22| = %.6f S at %.3f deg\n', abs(Y(2,2)), angle(Y(2,2))*180/pi);
+% ---- PowerTools check: [from to Zseries Ycharging_total] with Zseries = B, Ych = 2(A-1)/B ----
+brT = zeros(numel(from) + 1, 4);
+for m = 1:numel(from)
+  M = abcdLine(R, L, C, G, len(m), f);
+  brT(m,:) = [from(m), to(m), M(1,2), 2*(M(1,1) - 1)/M(1,2)];
+end
+brT(end,:) = [4, 0, Z4load, 0];
+YT = ybus(brT, N);
+fprintf('check |Y22|: %.7f | %.7f S\n', abs(Y(2,2)), abs(YT(2,2)));
+fprintf('check |Y44|: %.7f | %.7f S\n', abs(Y(4,4)), abs(YT(4,4)));
+
+%% [T9 Single-line diagrams] 9C Read a four-bus system, then build its Y-bus (line charging and a capacitor bank) [Review: T9 Now you try]
+% Question: four buses, four branches (one with charging) and a capacitor bank on bus 4.
+clear;
+% Y-bus of a 4-bus per-unit system from its branch list
+% ---- Givens ----
+%        from to  z (pu)        total line charging b (pu)
+br = [1 2 0.02+0.06j 0;
+      1 3 0.08+0.24j 0;
+      2 3 0.06+0.18j 0.06j;
+      3 4 0.04+0.12j 0];
+capBus = 4;                       % bus with a capacitor bank
+Ycap   = 0.2j;                    % capacitor bank admittance [pu]
+N      = 4;                       % number of buses
+
+% ---- Solution (L9 sl.32-35) ----
+Y = zeros(N);
+for m = 1:size(br, 1)
+  i   = br(m,1);
+  k   = br(m,2);
+  y   = 1/br(m,3);                % series admittance of the branch
+  ysh = br(m,4)/2;                % half of the charging at EACH end
+  Y(i,i) = Y(i,i) + y + ysh;
+  Y(k,k) = Y(k,k) + y + ysh;
+  Y(i,k) = Y(i,k) - y;
+  Y(k,i) = Y(k,i) - y;
+end
+Y(capBus,capBus) = Y(capBus,capBus) + Ycap;   % shunt element: diagonal only
+for r = 1:N
+  for c = r:N
+    fprintf('Y(%d,%d) = %8.4f %+8.4fj\n', r, c, real(Y(r,c)), imag(Y(r,c)));
+  end
+end
+fprintf('|Y33| = %.4f pu at %.3f deg\n', abs(Y(3,3)), angle(Y(3,3))*180/pi);
+fprintf('nonzero off-diagonal pairs: %d\n', nnz(triu(Y, 1)));
 % ---- PowerTools check ----
-YT = ybus([br; capBus 0 1/Ycap 0], N);         % a shunt is a branch to bus 0 (ground)
+YT = ybus([br; capBus 0 1/Ycap 0], N);           % a shunt is a branch to bus 0 (ground)
 fprintf('check Y33 real: %.6f | %.6f\n', real(Y(3,3)), real(YT(3,3)));
 fprintf('check Y33 imag: %.6f | %.6f\n', imag(Y(3,3)), imag(YT(3,3)));
 fprintf('check Y44 imag: %.6f | %.6f\n', imag(Y(4,4)), imag(YT(4,4)));
 
-%% [T9 Single-line diagrams] 9B  Bus types, scheduled net power, power-flow solution (Gauss-Seidel by hand, Newton-Raphson check)
+%% [T9 Single-line diagrams] 9D  Bus types, scheduled net power, power-flow solution (Gauss-Seidel by hand, Newton-Raphson check)
 % Question: bus 1 is the slack, bus 2 a generator (PV) bus, bus 3 a load (PQ) bus. Scheduled
 % net power = generation - load. Solve the bus voltages and the slack power.
 clear;
@@ -1524,81 +2514,129 @@ fprintf('check |V3|: %.6f | %.6f pu\n', abs(V(3)), abs(pf.V(3)));
 fprintf('check angle V3: %.5f | %.5f deg\n', angle(V(3))*180/pi, angle(pf.V(3))*180/pi);
 fprintf('check slack P: %.6f | %.6f pu\n', real(Sslack), real(pf.S(1)));
 
-%% [T9 Single-line diagrams] 9C  Exact long-line pi into the Y-bus (lines given by R, L, C and length)
-% Question: lines of the diagram are given per metre with lengths; a load impedance sits at one
-% bus. Turn each line into its exact pi (series B, shunt (A-1)/B each end) and build Y.
+%% [T10 Slot filling] 10A Winding layout for 24 slots, 4 poles, 3 phases, 2 layers: numbers, slot table, winding factors [Review: T10 Worked example 1]
+% Question: fill a 24-slot, 4-pole, 3-phase, 2-layer stator and find kp, kd, kw.
 clear;
+% Two-layer winding layout and winding factors (method of L6 sl.41-45)
 % ---- Givens ----
-f      = 60;                    % [Hz]
-R      = 0.3e-3;                % [ohm/m]
-L      = 1e-6;                  % [H/m]
-C      = 20e-12;                % [F/m]
-from   = [1 2 2];               % branch list
-to     = [2 3 4];
-len    = [100e3 50e3 10e3];     % [m]
-loadBus = 4;                    % bus with a shunt load
-Zload  = 800 + 400j;            % [ohm]
-N      = 4;
-% ---- Solution (L9 sl.32, 35; L8 sl.10, 18) ----
-w   = 2*pi*f;
-z   = R + 1j*w*L;
-y   = 1j*w*C;
-Z0  = sqrt(z/y);
-gam = sqrt(z*y);
-Y = zeros(N);
-for m = 1:numel(from)
-  A   = cosh(gam*len(m));                      % line ABCD (L8 sl.10)
-  B   = Z0*sinh(gam*len(m));
-  ys  = 1/B;                                   % series admittance of the exact pi
-  ysh = (A - 1)/B;                             % shunt admittance at each end
-  i   = from(m);
-  k   = to(m);
-  Y(i,i) = Y(i,i) + ys + ysh;
-  Y(k,k) = Y(k,k) + ys + ysh;
-  Y(i,k) = Y(i,k) - ys;
-  Y(k,i) = Y(k,i) - ys;
-end
-Y(loadBus,loadBus) = Y(loadBus,loadBus) + 1/Zload;
-fprintf('|Y22| = %.6f S at %.3f deg\n', abs(Y(2,2)), angle(Y(2,2))*180/pi);
-% ---- PowerTools check: [from to Zseries Ycharging_total] with Zseries = B, Ych = 2(A-1)/B ----
-brT = zeros(numel(from) + 1, 4);
-for m = 1:numel(from)
-  M = abcdLine(R, L, C, 0, len(m), f);
-  brT(m,:) = [from(m), to(m), M(1,2), 2*(M(1,1) - 1)/M(1,2)];
-end
-brT(end,:) = [loadBus, 0, Zload, 0];
-YT = ybus(brT, N);
-fprintf('check |Y22|: %.7f | %.7f S\n', abs(Y(2,2)), abs(YT(2,2)));
-fprintf('check |Y44|: %.7f | %.7f S\n', abs(Y(4,4)), abs(YT(4,4)));
-
-%% [T10 Slot filling] 10A  Winding layout numbers: slots per group, coils per pole, slot/pole/coil pitch, phase spacing, table
-% Question: for S slots, P poles, m phases and a given number of layers, find the numbers needed
-% to fill the slots and print the slot table.
-clear;
-% ---- Givens ----
-S      = 48;        % slots
-P      = 4;         % poles
-m      = 3;         % phases
+S      = 24;        % number of slots
+P      = 4;         % number of poles
+m      = 3;         % number of phases
 layers = 2;         % winding layers
-% ---- Solution (L6 sl.12, 39, 41-45) ----
-spg   = layers*S/(m*P);                        % slots per phase group
-k     = spg/2;                                 % coils per pole
-gam   = 360/S;                                 % slot pitch [mech deg]
-alpha = 360/P;                                 % pole pitch [mech deg]
-rho   = alpha - k*gam;                         % coil pitch [mech deg]
-polePitchSlots  = alpha/gam;
-coilPitchSlots  = rho/gam;
-phaseSpaceSlots = 360/((P/2)*m)/gam;           % next phase starts this many slots later
-fprintf('slots/group = %g, k = %g, gamma = %g deg, pole pitch = %g slots, coil pitch = %g slots, phase spacing = %g slots\n', ...
-        spg, k, gam, polePitchSlots, coilPitchSlots, phaseSpaceSlots);
-% ---- PowerTools check ----
-t = slotTable(S, P, m, layers);
-fprintf('check slots per group: %g | %g\n', spg, t.spg);
-fprintf('check coil pitch slots: %g | %g\n', coilPitchSlots, t.coilPitch);
-fprintf('check phase spacing: %g | %g\n', phaseSpaceSlots, t.phaseSpacing);
-slotTable(S, P, m, layers);                    % prints the table
 
-%% [T10 Slot filling] 10B  Winding factors: pitch factor kp, distribution factor kd, kw (fundamental)
+% ---- Solution ----
+spg   = layers*S/m/P;               % slots per group
+k     = spg/2;                      % coils per pole
+gam   = 360/S;                      % slot pitch [mech deg]
+alpha = 360/P;                      % pole pitch [mech deg]
+rho   = alpha - k*gam;              % coil pitch [mech deg]
+pp    = round(alpha/gam);           % pole pitch [slots]
+cp    = round(rho/gam);             % coil pitch [slots]
+dph   = round(360/((P/2)*m)/gam);   % phase start spacing [slots]
+fprintf('slots/group = %d, k = %d coils/pole, gamma = %g deg\n', spg, k, gam);
+fprintf('pole pitch = %d slots, coil pitch = %d slots, phase start spacing = %d slots\n', pp, cp, dph);
+top  = repmat({'   '}, 1, S);
+bot  = top;
+ph   = 'ABC';
+wrap = @(s) mod(s - 1, S) + 1;
+for n = 1:m
+  for pole = 1:P
+    sgn = '+-';
+    sg  = sgn(mod(pole - 1, 2) + 1);           % sign of the bottom side
+    nsg = '-+';
+    ng  = nsg(mod(pole - 1, 2) + 1);           % opposite sign on the top side
+    for c = 1:k
+      sb = wrap(1 + (n - 1)*dph + (pole - 1)*pp + (c - 1));
+      st = wrap(sb + cp);
+      bot{sb} = sprintf('%c%d%c', ph(n), pole, sg);
+      top{st} = sprintf('%c%d%c', ph(n), pole, ng);
+    end
+  end
+end
+rowLen = 12;                        % slots per printed row
+for s0 = 1:rowLen:S
+  idx = s0:min(s0 + rowLen - 1, S);
+  fprintf('slot   '); fprintf('%5d', idx);   fprintf('\n');
+  fprintf('top    '); fprintf('%5s', top{idx}); fprintf('\n');
+  fprintf('bottom '); fprintf('%5s', bot{idx}); fprintf('\n');
+end
+% Winding factors (electrical angles = space angles x P/2) (L6 sl.21-25)
+rho_e = (P/2)*rho;                  % coil pitch [elec deg]
+gam_e = (P/2)*gam;                  % slot pitch [elec deg]
+kp = sin(rho_e*pi/180/2);
+kd = sin(k*gam_e*pi/180/2)/(k*sin(gam_e*pi/180/2));
+kw = kp*kd;
+fprintf('rho_e = %g deg, gamma_e = %g deg\n', rho_e, gam_e);
+fprintf('kp = %.4f, kd = %.4f, kw = %.4f\n', kp, kd, kw);
+% ---- PowerTools check ----
+t  = slotTable(S, P, m, layers);
+wf = windingFactor(S, P, m, cp);
+fprintf('check slots per group: %g | %g\n', spg, t.spg);
+fprintf('check coil pitch: %g | %g slots\n', cp, t.coilPitch);
+fprintf('check kp: %.6f | %.6f\n', kp, wf.kp);
+fprintf('check kd: %.6f | %.6f\n', kd, wf.kd);
+
+%% [T10 Slot filling] 10B 48 slots, 4 poles, 3 phases, 2 layers: same method with new givens [Review: T10 Now you try]
+% Question: repeat Worked example 1 for 48 slots: group size, coils per pole, pitches, phase
+% spacing, slot table and winding factors.
+clear;
+% Change only the Givens of the tutorial script:
+S      = 48;        % number of slots
+P      = 4;         % number of poles
+m      = 3;         % number of phases
+layers = 2;         % winding layers
+% ---- Solution ----
+spg   = layers*S/m/P;               % slots per group
+k     = spg/2;                      % coils per pole
+gam   = 360/S;                      % slot pitch [mech deg]
+alpha = 360/P;                      % pole pitch [mech deg]
+rho   = alpha - k*gam;              % coil pitch [mech deg]
+pp    = round(alpha/gam);           % pole pitch [slots]
+cp    = round(rho/gam);             % coil pitch [slots]
+dph   = round(360/((P/2)*m)/gam);   % phase start spacing [slots]
+fprintf('slots/group = %d, k = %d coils/pole, gamma = %g deg\n', spg, k, gam);
+fprintf('pole pitch = %d slots, coil pitch = %d slots, phase start spacing = %d slots\n', pp, cp, dph);
+top  = repmat({'   '}, 1, S);
+bot  = top;
+ph   = 'ABC';
+wrap = @(s) mod(s - 1, S) + 1;
+for n = 1:m
+  for pole = 1:P
+    sgn = '+-';
+    sg  = sgn(mod(pole - 1, 2) + 1);           % sign of the bottom side
+    nsg = '-+';
+    ng  = nsg(mod(pole - 1, 2) + 1);           % opposite sign on the top side
+    for c = 1:k
+      sb = wrap(1 + (n - 1)*dph + (pole - 1)*pp + (c - 1));
+      st = wrap(sb + cp);
+      bot{sb} = sprintf('%c%d%c', ph(n), pole, sg);
+      top{st} = sprintf('%c%d%c', ph(n), pole, ng);
+    end
+  end
+end
+rowLen = 12;                        % slots per printed row
+for s0 = 1:rowLen:S
+  idx = s0:min(s0 + rowLen - 1, S);
+  fprintf('slot   '); fprintf('%5d', idx);   fprintf('\n');
+  fprintf('top    '); fprintf('%5s', top{idx}); fprintf('\n');
+  fprintf('bottom '); fprintf('%5s', bot{idx}); fprintf('\n');
+end
+% Winding factors (electrical angles = space angles x P/2) (L6 sl.21-25)
+rho_e = (P/2)*rho;                  % coil pitch [elec deg]
+gam_e = (P/2)*gam;                  % slot pitch [elec deg]
+kp = sin(rho_e*pi/180/2);
+kd = sin(k*gam_e*pi/180/2)/(k*sin(gam_e*pi/180/2));
+kw = kp*kd;
+fprintf('rho_e = %g deg, gamma_e = %g deg\n', rho_e, gam_e);
+fprintf('kp = %.4f, kd = %.4f, kw = %.4f\n', kp, kd, kw);
+% ---- PowerTools check ----
+t  = slotTable(S, P, m, layers);
+wf = windingFactor(S, P, m, cp);
+fprintf('check coil pitch: %g | %g slots\n', cp, t.coilPitch);
+fprintf('check phase spacing: %g | %g slots\n', dph, t.phaseSpacing);
+fprintf('check kw: %.6f | %.6f\n', kw, wf.kw);
+
+%% [T10 Slot filling] 10C  Winding factors: pitch factor kp, distribution factor kd, kw (fundamental)
 % Question: find the pitch, distribution and winding factors for a winding with coil pitch
 % cpSlots in a machine with S slots and P poles.
 clear;
@@ -1621,7 +2659,7 @@ fprintf('check kp: %.6f | %.6f\n', kp, wf.kp);
 fprintf('check kd: %.6f | %.6f\n', kd, wf.kd);
 fprintf('check kw: %.6f | %.6f\n', kw, wf.kw);
 
-%% [T10 Slot filling] 10C  Harmonic winding factors: which coil pitch suppresses the 5th harmonic
+%% [T10 Slot filling] 10D  Harmonic winding factors: which coil pitch suppresses the 5th harmonic
 % Question: compute kw for harmonic h at several coil pitches and pick the pitch that best
 % suppresses that harmonic while keeping the fundamental high.
 clear;
@@ -1644,60 +2682,131 @@ for c = cpList
   fprintf('check kw%d at pitch %d: %.6f | %.6f\n', h, c, kwh, wh.kw);
 end
 
-%% [T11 Field superposition] 11A  MMF amplitude: one phase Fm, three phases 3/2 Fm, two phases Fm; synchronous speed
-% Question: find the single-phase MMF amplitude, the amplitude of the rotating wave for three
-% and two phases, and the speed of the wave.
+%% [T11 Field superposition] 11A Air-gap MMF of a 2-phase machine (HW3 P4f): amplitude and peak position over time [Review: T11 Worked example 1]
+% Question: two windings 90 deg apart in space, fed 90 deg apart in time. Show the sum is a wave of
+% constant amplitude Fm that moves around the gap.
 clear;
-% ---- Givens ----
-k  = 0.92;          % winding factor
-N  = 60;            % turns per phase
-I0 = 20;            % current amplitude [A]
-p  = 6;             % poles
-f  = 50;            % [Hz]
-% ---- Solution (L6 sl.47-49, 52) ----
-Fm   = (4/pi)*(k*N/2)*I0;                      % one phase
-F3   = 3/2*Fm;                                 % three phases
-F2   = Fm;                                     % two phases (90 deg in space and time)
-nsyn = 120*f/p;                                % [rpm]
-Om   = 4*pi*f/p;                               % [rad/s]
-fprintf('Fm = %.3f, F3 = %.3f, F2 = %.3f A-turns, nsyn = %g rpm (%.4f rad/s)\n', Fm, F3, F2, nsyn, Om);
-% ---- PowerTools check ----
-wtCheck = 0;                                   % any instant
-m3 = mmfField(Fm, 3, p, wtCheck);
-m2 = mmfField(Fm, 2, p, wtCheck);
-[nsT, wmT] = syncSpeed(f, p);
-fprintf('check 3-phase peak: %.4f | %.4f A-turns\n', F3, m3.Fpeak);
-fprintf('check 2-phase peak: %.4f | %.4f A-turns\n', F2, m2.Fpeak);
-fprintf('check Omega: %.5f | %.5f rad/s\n', Om, wmT);
+% HW3 4f: two-phase machine (90 deg in space, 90 deg in time), sum of the two MMFs
+% ---- Givens (assumed example values) ----
+k     = 0.9;                   % winding factor
+N     = 100;                   % turns per phase
+I0    = 10;                    % current amplitude [A]
+p     = 4;                     % number of poles
+f     = 60;                    % frequency [Hz]
+tList = [0 2e-3 4e-3 6e-3];    % instants to check [s]
+nGrid = 3601;                  % points around the air gap
 
-%% [T11 Field superposition] 11B  Net MMF at a point and instant, and where the peak is at that instant
-% Question: find the total MMF at mechanical angle theta at time t, both from the rotating-wave
-% formula and by adding the three phases, and find where the peak is.
+% ---- Solution (L6 sl.47-49) ----
+w  = 2*pi*f;
+Fm = (4/pi)*(k*N/2)*I0;                  % single-phase amplitude [A-turns]
+th = linspace(0, 2*pi, nGrid);           % mechanical space angle [rad]
+spatialPeriod = 4*pi/p;                  % one pole pair [rad]
+fprintf('Fm = 4/pi*(kN/2)*I0 = %.2f A-turns\n', Fm);
+fprintf('2-phase predicted amplitude 2kNI0/pi = %.2f A-turns\n', 2*k*N*I0/pi);
+for t = tList
+  FA = Fm*cos(w*t)*cos(p/2*th);
+  FB = Fm*cos(w*t - pi/2)*cos(p/2*th - pi/2);
+  F  = FA + FB;
+  [Fpk, i] = max(F(th < spatialPeriod));   % search one spatial period
+  thPeak   = th(i);                        % [rad]
+  thTheory = mod(2*w*t/p, spatialPeriod);  % predicted first peak [rad]
+  fprintf('t = %4.1f ms: peak F = %7.2f at theta = %6.2f deg (theory %6.2f deg)\n', ...
+          t*1e3, Fpk, thPeak*180/pi, thTheory*180/pi);
+end
+% ---- PowerTools check (last instant of the loop) ----
+onePair = th(th < spatialPeriod);                % search one pole pair, as the page does
+mm = mmfField(Fm, 2, p, w*t*180/pi, onePair*180/pi);
+fprintf('check peak: %.4f | %.4f A-turns\n', Fpk, mm.Fpeak);
+fprintf('check peak position: %.3f | %.3f deg\n', thPeak*180/pi, mm.thetaPeak_deg);
+
+%% [T11 Field superposition] 11B Three phases add up to (3/2) Fm cos(wt - p theta/2): direct sum, peak travel, phase swap [Review: T11 Worked example 2]
+% Question: add the three phase MMFs directly, track the peak, and show that swapping B and C
+% reverses the direction.
 clear;
+% 3-phase rotating MMF by direct summation, then peak location vs time
+% ---- Givens (assumed example values) ----
+k     = 0.9;                          % winding factor
+N     = 100;                          % turns per phase
+I0    = 10;                           % current amplitude [A]
+p     = 4;                            % number of poles
+f     = 60;                           % frequency [Hz]
+tList = [0 1e-3 2e-3 3e-3 4e-3];      % instants to check [s]
+nGrid = 7201;                         % points around the air gap
+
+% ---- Solution (L6 sl.36-39, 47-51) ----
+w  = 2*pi*f;
+Fm = (4/pi)*(k*N/2)*I0;               % single-phase amplitude [A-turns]
+th = linspace(0, 2*pi, nGrid);        % mechanical space angle [rad]
+spatialPeriod = 4*pi/p;               % [rad]
+F3theory = 3/2*Fm;                    % 3-phase amplitude
+nsyn  = 120*f/p;                      % [rpm]
+Omega = 4*pi*f/p;                     % [rad/s]
+fprintf('Fm = %.2f, (3/2)Fm = 3kNI0/pi = %.2f A-turns\n', Fm, F3theory);
+fprintf('sync speed = %.1f rpm, Omega = %.4f rad/s\n', nsyn, Omega);
+fprintf('\n  t[ms]  peak F   theta_peak(ABC)  theory   theta_peak(ACB swap)\n');
+for t = tList
+  FA = Fm*cos(w*t)*cos(p/2*th);
+  FB = Fm*cos(w*t - 2*pi/3)*cos(p/2*th - 2*pi/3);
+  FC = Fm*cos(w*t - 4*pi/3)*cos(p/2*th - 4*pi/3);
+  F  = FA + FB + FC;
+  [Fpk, i] = max(F(th < spatialPeriod));     % one spatial period
+  % Swapped B and C currents (reverses the rotation)
+  FBs = Fm*cos(w*t - 4*pi/3)*cos(p/2*th - 2*pi/3);
+  FCs = Fm*cos(w*t - 2*pi/3)*cos(p/2*th - 4*pi/3);
+  Fs  = FA + FBs + FCs;
+  [Fsp, j] = max(Fs(th < spatialPeriod));
+  thTheory = mod(2*w*t/p, spatialPeriod);
+  fprintf('  %4.1f  %7.2f  %10.2f deg   %6.2f   %10.2f deg\n', t*1e3, Fpk, th(i)*180/pi, thTheory*180/pi, th(j)*180/pi);
+end
+% ---- PowerTools check (last instant of the loop) ----
+onePair = th(th < spatialPeriod);                % search one pole pair, as the page does
+mm = mmfField(Fm, 3, p, w*t*180/pi, onePair*180/pi);
+[nsT, wmT] = syncSpeed(f, p);
+fprintf('check 3-phase peak: %.4f | %.4f A-turns\n', Fpk, mm.Fpeak);
+fprintf('check peak position: %.3f | %.3f deg\n', th(i)*180/pi, mm.thetaPeak_deg);
+fprintf('check synchronous speed: %.3f | %.3f rpm\n', nsyn, nsT);
+
+%% [T11 Field superposition] 11C A 6-pole, 50 Hz machine: Fm, 3-phase amplitude, speed, MMF at a point and instant, peak position [Review: T11 Now you try]
+% Question: k = 0.92, N = 60, I0 = 20 A, 6 poles, 50 Hz; evaluate at 20 deg and 3 ms.
+clear;
+% 6-pole, 50 Hz machine: MMF amplitude, speed and the wave at one instant
 % ---- Givens ----
 k        = 0.92;    % winding factor
 N        = 60;      % turns per phase
-I0       = 20;      % [A]
-p        = 6;       % poles
-f        = 50;      % [Hz]
-tCheck   = 3e-3;    % instant [s]
-thDeg    = 20;      % mechanical angle [deg]
-% ---- Solution (L6 sl.48-49) ----
-w    = 2*pi*f;
-Fm   = (4/pi)*(k*N/2)*I0;
-th   = thDeg*pi/180;
-Fnet = 3/2*Fm*cos(w*tCheck - p/2*th);          % rotating wave
-Fsum = Fm*(cos(w*tCheck)*cos(p/2*th) + cos(w*tCheck - 2*pi/3)*cos(p/2*th - 2*pi/3) + cos(w*tCheck - 4*pi/3)*cos(p/2*th - 4*pi/3));
-thPeak = 2*w*tCheck/p;                         % peak where w t - (p/2) theta = 0 [rad]
-fprintf('F(%g deg, %g ms) = %.3f (formula) = %.3f (sum) A-turns, peak at %.3f deg\n', thDeg, tCheck*1e3, Fnet, Fsum, thPeak*180/pi);
-% ---- PowerTools check ----
-wtDeg = w*tCheck*180/pi;                       % electrical time angle [deg]
-mm = mmfField(Fm, 3, p, wtDeg, thDeg);
-mp = mmfField(Fm, 3, p, wtDeg, linspace(0, 360/(p/2), 20001));   % one pole pair
-fprintf('check F at theta: %.4f | %.4f A-turns\n', Fnet, mm.F);
-fprintf('check peak position: %.3f | %.3f deg\n', thPeak*180/pi, mp.thetaPeak_deg);
+I0       = 20;      % current amplitude [A]
+p        = 6;       % number of poles
+f        = 50;      % frequency [Hz]
+tCheck   = 3e-3;    % instant to evaluate [s]
+thCheckD = 20;      % mechanical angle to evaluate [deg]
+hSpace   = 5;       % space harmonic to report
 
-%% [T11 Field superposition] 11C  Direction of rotation: swap phases B and C, and a two-phase machine
+% ---- Solution (L6 sl.47-52) ----
+w    = 2*pi*f;
+Fm   = (4/pi)*(k*N/2)*I0;                % single-phase amplitude [A-turns]
+F3   = 3/2*Fm;                           % 3-phase amplitude
+F2   = Fm;                               % 2-phase amplitude
+nsyn = 120*f/p;                          % [rpm]
+Om   = 4*pi*f/p;                         % [rad/s]
+th   = thCheckD*pi/180;                  % [rad]
+Fnet = F3*cos(w*tCheck - p/2*th);        % rotating-wave formula
+% Brute-force check: add the three phase MMFs directly
+FA = Fm*cos(w*tCheck)*cos(p/2*th);
+FB = Fm*cos(w*tCheck - 2*pi/3)*cos(p/2*th - 2*pi/3);
+FC = Fm*cos(w*tCheck - 4*pi/3)*cos(p/2*th - 4*pi/3);
+thPeak = 2*w*tCheck/p;                   % peak location [rad, mechanical]
+fprintf('Fm = %.2f, F3 = %.2f, F2 = %.2f A-turns\n', Fm, F3, F2);
+fprintf('nsyn = %.1f rpm, Omega = %.3f rad/s\n', nsyn, Om);
+fprintf('F(%g deg, %g ms) formula = %.2f, direct sum = %.2f A-turns\n', thCheckD, tCheck*1e3, Fnet, FA + FB + FC);
+fprintf('peak at theta = %.2f deg (mech) at t = %g ms\n', thPeak*180/pi, tCheck*1e3);
+fprintf('%dth space harmonic: %.1f rpm (negative = backwards)\n', hSpace, -nsyn/hSpace);
+% ---- PowerTools check ----
+mm = mmfField(Fm, 3, p, w*tCheck*180/pi, thCheckD);
+[nsT, wmT] = syncSpeed(f, p);
+fprintf('check F at the point: %.4f | %.4f A-turns\n', Fnet, mm.F);
+fprintf('check synchronous speed: %.3f | %.3f rpm\n', nsyn, nsT);
+fprintf('check Omega: %.4f | %.4f rad/s\n', Om, wmT);
+
+%% [T11 Field superposition] 11D  Direction of rotation: swap phases B and C, and a two-phase machine
 % Question: show where the MMF peak is at two instants for the normal sequence and with B and C
 % swapped; repeat for a two-phase machine.
 clear;
@@ -1723,237 +2832,411 @@ for wt = wtList*pi/180
   fprintf('check 2-phase peak at wt %g: %.4f | %.4f deg\n', wt*180/pi, th(i2)*180/pi, m2.thetaPeak_deg);
 end
 
-%% [T12 3-phase & phase-shifting transformers] 12A  Connection ratios: turns ratio, secondary line voltage, currents, 30 deg shift
-% Question: for a bank with connection conn (e.g. Delta-Y), primary line voltage VLL1 and the
-% required secondary line voltage VLL2, find the per-winding turns ratio, then the winding and
-% line currents at rated S3.
+%% [T12 3-phase & phase-shifting transformers] 12A Delta-Y turns ratio and secondary line voltage phasor (HW2 P7) [Review: T12 Worked example 1]
+% Question: (a) turns ratio for 13.2 kV Delta to 240 V Y. (b) with a = 26 and Vab = 7200 V at 60 deg,
+% find V_a'c' and V_c'a'.
 clear;
+% Delta-Y transformer: turns ratio and secondary line voltage (HW2 P7)
 % ---- Givens ----
-conn = 'DY';        % 'YY', 'YD', 'DY' or 'DD' (primary first)
-VLL1 = 13200;       % primary line voltage [V]
-VLL2 = 240;         % required secondary line voltage [V]
-S3   = 500e3;       % three-phase rating [VA]
-% ---- Solution (L5 sl.18, 21-24, 37) ----
-if conn(1) == 'Y'   % Y winding sees the phase voltage
-  Vw1 = VLL1/sqrt(3);
-else
-  Vw1 = VLL1;
-end
-if conn(2) == 'Y'   % Delta winding sees the line voltage
-  Vw2 = VLL2/sqrt(3);
-else
-  Vw2 = VLL2;
-end
-a   = Vw1/Vw2;                                 % per-winding turns ratio N1/N2
-IL1 = S3/(sqrt(3)*VLL1);
-IL2 = S3/(sqrt(3)*VLL2);
-if conn(2) == 'Y'
-  Iw2 = IL2;
-else
-  Iw2 = IL2/sqrt(3);
-end
-shift = 30*(conn(1) ~= conn(2));               % Y-Delta or Delta-Y: 30 deg (L5 sl.22-23)
-fprintf('a = %.4f, IL1 = %.3f A, IL2 = %.2f A, Iw2 = %.2f A, shift = %d deg\n', a, IL1, IL2, Iw2, shift);
+VLL1a    = 13200;    % part a: primary line voltage [V rms] (across one delta winding)
+VLL2a    = 240;      % part a: secondary line voltage [V rms]
+aB       = 26;       % part b: turns ratio N1/N2 of each transformer
+VabMag   = 7200;     % part b: primary line voltage magnitude [V rms]
+VabAngD  = 60;       % part b: primary line voltage angle [deg]
+
+% ---- Part a: turns ratio (L5 sl.23, 37) ----
+Vph2a = VLL2a/sqrt(3);                 % a wye winding sees the phase voltage
+aA    = VLL1a/Vph2a;                   % a = N1/N2 = V1 winding / V2 winding
+fprintf('7a: a = %.3f\n', aA);
+
+% ---- Part b: secondary line voltage phasor ----
+Vab = VabMag*exp(1j*VabAngD*pi/180);   % primary line voltage, positive (abc) sequence
+Vca = Vab*exp(1j*2*pi/3);              % V_ca leads V_ab by 120 deg
+Vac = -Vca;
+% L5 sl.37, Delta-Y column:  Vac/Va'c' = (a/sqrt(3)) e^{-j pi/6}
+Vacp  = Vac*sqrt(3)/aB*exp(1j*pi/6);   % V_a'c'
+Vcpap = -Vacp;                         % V_c'a'
+fprintf('|V_a''c''| = %.2f V, angle = %.2f deg\n', abs(Vacp), angle(Vacp)*180/pi);
+fprintf('V_c''a'' = %.2f V at %.2f deg\n', abs(Vcpap), angle(Vcpap)*180/pi);
+% Cross-check: phase voltages across the wye windings
+Van = Vab/aB;                          % delta winding A sees V_ab -> secondary V_a'n
+Vcn = Vca/aB;                          % winding C sees V_ca -> V_c'n
+fprintf('V_a''n = %.2f V at %.2f deg\n', abs(Van), angle(Van)*180/pi);
+Vcpap2 = Vcn - Van;                    % V_c'a' = V_c'n - V_a'n
+fprintf('check V_c''a'' = %.2f V at %.2f deg\n', abs(Vcpap2), angle(Vcpap2)*180/pi);
+fprintf('sqrt(3)*|Vab|/a = %.2f V\n', sqrt(3)*VabMag/aB);
 % ---- PowerTools check ----
-t3 = xfmr3ph(conn, VLL1, a, S3);
-fprintf('check VLL2: %.4f | %.4f V\n', VLL2, t3.VLL2);
-fprintf('check IL2: %.4f | %.4f A\n', IL2, t3.IL2);
-fprintf('check Iw2: %.4f | %.4f A\n', Iw2, t3.Iw2);
+conn = 'DY';
+tA = xfmr3ph(conn, VLL1a, aA);
+tB = xfmr3ph(conn, VabMag, aB);
+fprintf('check part a VLL2: %.4f | %.4f V\n', VLL2a, tA.VLL2);
+fprintf('check part b |V_a''c''|: %.4f | %.4f V\n', abs(Vacp), tB.VLL2);
 
-%% [T12 3-phase & phase-shifting transformers] 12B  Y-Delta bank feeding a Y load: per-phase model, current, output, efficiency
-% Question: each transformer has Req, Xeq, Rc (referred to the primary). The Y-Delta bank feeds a
-% balanced Y load Z. Find the secondary line voltage, the winding current, Pout and efficiency.
+%% [T12 3-phase & phase-shifting transformers] 12B Delta-Delta bank efficiency, then open-Delta (V-V), capacity and efficiency sweep (HW3 P1) [Review: T12 Worked example 2]
+% Question: three transformers (Req, Leq, Re, a = 2) in Delta-Delta feed a 20 + j8 ohm Y load;
+% then one is removed (V-V).
 clear;
+% Delta-Delta bank efficiency and V-V operation (HW3 P1)
 % ---- Givens ----
-VLL1 = 4160;        % primary line voltage [V] (Y)
-a    = 10;          % N1/N2 of each transformer
-Req  = 3.0;         % [ohm] referred to primary
-Xeq  = 8.0;         % [ohm] referred to primary
-Rc   = 20e3;        % core-loss resistance [ohm]
-Z    = 0.4 + 0.2j;  % Y load per phase [ohm]
-% ---- Solution (L5 sl.31, 33-35, 37; L4 sl.59) ----
-VLL2 = VLL1/(a*sqrt(3));                       % Y-Delta line ratio a sqrt(3)
-V1   = VLL1/sqrt(3);                           % Y primary winding voltage
-ZLp  = a^2*3*Z;                                % Delta winding sees 3Z, referred to primary
-I    = V1/abs(Req + 1j*Xeq + ZLp);             % winding (series-branch) current
-Pout = 3*I^2*real(ZLp);
-Pcu  = 3*I^2*Req;
-Pc   = 3*V1^2/Rc;
-eta  = Pout/(Pout + Pcu + Pc);
-fprintf('VLL2 = %.2f V, I = %.4f A, Pout = %.3f kW, eta = %.5f\n', VLL2, I, Pout/1e3, eta);
-% ---- PowerTools check: one transformer, approximate model, load 3Z on its secondary ----
-p  = struct('a', a, 'Req', Req, 'Xeq', Xeq, 'Rc', Rc);
-x  = xfmrSolve(p, V1, 3*Z);
-t3 = xfmr3ph('YD', VLL1, a);
-fprintf('check VLL2: %.4f | %.4f V\n', VLL2, t3.VLL2);
-fprintf('check winding I: %.5f | %.5f A\n', I, abs(x.I2p));
-fprintf('check eta: %.6f | %.6f\n', eta, x.eta);
+f      = 60;            % frequency [Hz]
+Req    = 1.0;           % R1 + R2' [ohm]
+Leq    = 1.0e-3;        % L1l + L2l' [H]
+Re     = 800;           % core-loss resistance [ohm]
+a      = 2;             % turns ratio N1/N2
+Z      = 20 + 8j;       % balanced Y load per phase [ohm]
+VLL    = 480;           % line voltage for the bank powers [V rms]
+Rsweep = [0.5 1 2 5 10 25];   % resistive loads for the efficiency sweep [ohm]
 
-%% [T12 3-phase & phase-shifting transformers] 12C  Phase shifter (tapped Delta ring): tap fraction, output ratio, Delta-Delta ratio
-% Question: network 2 lags network 1 by dphi and has magnitude V2. Find the tap fraction of the
-% phase shifter, the voltage ratio out of the shifter, and the Delta-Delta ratio that follows.
-clear;
-% ---- Givens ----
-V1      = 120;      % network 1 phase voltage [V], 0 deg
-V2mag   = 115;      % network 2 phase voltage magnitude [V]
-dphiDeg = 20;       % required lag [deg]
-% ---- Solution (L5 sl.47-48, eq. 3-4) ----
-dphi = dphiDeg*pi/180;
-tau  = (sqrt(3) + tan(dphi))/(3*tan(dphi) + sqrt(3));
-kV   = sqrt(3)/(cos(dphi)*(3*tan(dphi) + sqrt(3)));   % |V'|/|V|
-Vsh  = kV*V1;
-aDD  = Vsh/V2mag;
-Vtap = V1 + (1 - tau)*(V1*exp(-1j*2*pi/3) - V1);       % tap point on the ring (check)
-fprintf('tau = %.5f, |V''|/|V| = %.5f, |V''| = %.3f V, a(DD) = %.5f, tap angle = %.3f deg\n', tau, kV, Vsh, aDD, angle(Vtap)*180/pi);
+% ---- Part a: delta-delta (L5 sl.31-37) ----
+w    = 2*pi*f;
+Xeq  = w*Leq;                  % [ohm]
+Zw   = 3*Z;                    % each delta winding sees 3Z
+ZLp  = a^2*Zw;                 % referred to the primary
+Ztot = Req + 1j*Xeq + ZLp;     % series branch + referred load
+Pl_per_I2  = real(ZLp);        % load power per |I|^2
+Pcu_per_I2 = Req;              % copper loss per |I|^2
+Pc_per_I2  = abs(Ztot)^2/Re;   % core loss per |I|^2 (V1 = I |Ztot|)
+eta_DD = Pl_per_I2/(Pl_per_I2 + Pcu_per_I2 + Pc_per_I2);
+fprintf('Zw = %g + j%g, ZLp = %g + j%g ohm\n', real(Zw), imag(Zw), real(ZLp), imag(ZLp));
+fprintf('Ztot = %.2f + j%.2f ohm, |Ztot|^2 = %.1f\n', real(Ztot), imag(Ztot), abs(Ztot)^2);
+fprintf('per I^2: load %.1f, copper %.1f, core %.2f\n', Pl_per_I2, Pcu_per_I2, Pc_per_I2);
+fprintf('eta (delta-delta) = %.4f\n', eta_DD);
+
+% ---- Bank powers at VLL (delta: each winding sees the line voltage) ----
+V1    = VLL;
+I     = V1/abs(Ztot);          % winding current [A]
+Pout  = 3*I^2*Pl_per_I2;
+Pcu   = 3*I^2*Req;
+Pcore = 3*V1^2/Re;
+fprintf('At %g V: Pout = %.2f kW, Pcu = %.1f W, Pcore = %.0f W\n', VLL, Pout/1e3, Pcu, Pcore);
+
+% ---- Part c: V-V, same load (L5 sl.28-30) ----
+ZvEq = sqrt(3)*Z*exp(1j*pi/6); % V-V equivalent load per winding
+ZLpv = a^2*ZvEq;
+Ztv  = Req + 1j*Xeq + ZLpv;
+eta_VV = real(ZLpv)/(real(ZLpv) + Req + abs(Ztv)^2/Re);
+fprintf('ZvEq = %.2f + j%.2f ohm\n', real(ZvEq), imag(ZvEq));
+fprintf('eta (V-V) = %.4f\n', eta_VV);
+
+% ---- Rating comparison ----
+Srated = 1;                    % per-transformer rating [pu]
+S_DD = 3*Srated;
+S_VV = sqrt(3)*Srated;
+fprintf('V-V / D-D capacity = %.4f ; V-V / (2 units) = %.4f\n', S_VV/S_DD, S_VV/(2*Srated));
+
+% ---- Efficiency vs R: delta-delta and V-V (resistive Y load) ----
+for k = 1:numel(Rsweep)
+  zd = a^2*3*Rsweep(k);
+  zv = a^2*sqrt(3)*Rsweep(k)*exp(1j*pi/6);
+  ed = real(zd)/(real(zd) + Req + abs(Req + 1j*Xeq + zd)^2/Re);
+  ev = real(zv)/(real(zv) + Req + abs(Req + 1j*Xeq + zv)^2/Re);
+  fprintf('R = %-5g  eta_DD = %.2f %%   eta_VV = %.2f %%\n', Rsweep(k), 100*ed, 100*ev);
+end
 % ---- PowerTools check ----
-ps = phaseShifter(dphiDeg);
-fprintf('check tau: %.6f | %.6f\n', tau, ps.tau);
-fprintf('check ratio: %.6f | %.6f\n', kV, ps.k);
+p  = struct('a', a, 'Req', Req, 'Xeq', Xeq, 'Rc', Re);
+bD = bankNodal(VLL, Z, p, 'DD');
+vv = vvRating(Srated);
+fprintf('check eta Delta-Delta: %.6f | %.6f\n', eta_DD, bD.eta);
+fprintf('check V-V / D-D capacity: %.6f | %.6f\n', S_VV/S_DD, vv.ratio);
 
-%% [T12 3-phase & phase-shifting transformers] 12D  Zig-zag connection: beta, magnitude ratio, turns ratio for a target voltage
-% Question: produce an output that lags by dphi with magnitude V2 from a primary phase voltage Vp
-% using a zig-zag secondary. Find beta, the magnitude gain and the turns ratio.
+%% [T12 3-phase & phase-shifting transformers] 12C Matching two networks: phase shifter + Delta-Delta (45 deg), and zig-zag (30 deg) (HW3 P3) [Review: T12 Worked example 3]
+% Question: (a) match 120 V to 110 V lagging 45 deg with a phase shifter and a Delta-Delta bank.
+% (b) produce 240 V lagging 30 deg from 120 V with a zig-zag transformer.
 clear;
+% Phase matching: phase shifter + delta-delta, and zig-zag (HW3 P3)
 % ---- Givens ----
-Vp      = 120;      % primary phase voltage [V]
-V2mag   = 240;      % target output magnitude [V]
-dphiDeg = 30;       % required lag [deg]
-% ---- Solution (L5 sl.49, 51-53) ----
-dphi = dphiDeg*pi/180;
-beta = 2*tan(dphi)/(sqrt(3) - tan(dphi));
+V1     = 120;       % network 1 phase a [V rms], angle 0
+V2aMag = 110;       % 3a: network 2 phase a magnitude [V rms]
+V2aAng = -45;       % 3a: network 2 phase a angle [deg]
+V2bMag = 240;       % 3b: target magnitude [V rms]
+V2bAng = -30;       % 3b: target angle [deg]
+
+% ---- 3a: phase shifter (L5 sl.47-48), then delta-delta ----
+V2a  = V2aMag*exp(1j*V2aAng*pi/180);
+dphi = abs(angle(V2a));                                   % lag to create [rad]
+tau  = (sqrt(3) + tan(dphi))/(3*tan(dphi) + sqrt(3));     % eq. 3
+k    = sqrt(3)/(cos(dphi)*(3*tan(dphi) + sqrt(3)));       % eq. 4: |V'|/|V|
+Vsh  = V1*k;                                              % magnitude out of the shifter [V]
+aDD  = Vsh/abs(V2a);                                      % delta-delta ratio restores the magnitude
+fprintf('3a: dphi = %.1f deg, tau = %.4f, |V''|/|V| = %.4f, |V''| = %.2f V, a = %.4f\n', ...
+        dphi*180/pi, tau, k, Vsh, aDD);
+Va   = V1;                                                % check: tap point on the delta ring
+Vb   = V1*exp(-1j*2*pi/3);
+Vtap = Va + (1 - tau)*(Vb - Va);
+Vout = Vtap/aDD;
+fprintf('check: %.2f V at %.2f deg\n', abs(Vout), angle(Vout)*180/pi);
+
+% ---- 3b: zig-zag (L5 sl.49-53) ----
+V2b  = V2bMag*exp(1j*V2bAng*pi/180);
+dphi = abs(angle(V2b));
+beta = 2*tan(dphi)/(sqrt(3) - tan(dphi));      % tertiary fraction
 gain = sqrt(beta^2 + beta + 1);                % |V'a|/|Vs,a|
-a    = gain*Vp/V2mag;                          % turns ratio
-Vsa  = Vp/a;
-Vout = Vsa - beta*Vsa*exp(1j*2*pi/3);          % V'a = Vs,a - beta Vs,c
-fprintf('beta = %.5f, gain = %.5f, a = %.5f, check |V''a| = %.3f V at %.3f deg\n', beta, gain, a, abs(Vout), angle(Vout)*180/pi);
+aZZ  = gain*V1/abs(V2b);                       % primary-to-secondary turns ratio
+fprintf('3b: beta = %.4f, gain = %.4f, a = %.4f\n', beta, gain, aZZ);
+Vsa = V1/aZZ;                                  % secondary phase a
+Vsc = Vsa*exp(1j*2*pi/3);                      % secondary phase c (leads a by 120 deg)
+Vo  = Vsa - beta*Vsc;                          % V'a = Vs,a - beta Vs,c
+fprintf('check: %.2f V at %.2f deg\n', abs(Vo), angle(Vo)*180/pi);
 % ---- PowerTools check ----
-zz = zigzag(dphiDeg);
+ps = phaseShifter(abs(V2aAng));
+zz = zigzag(abs(V2bAng));
+fprintf('check tau: %.6f | %.6f\n', tau, ps.tau);
+fprintf('check shifter ratio: %.6f | %.6f\n', k, ps.k);
 fprintf('check beta: %.6f | %.6f\n', beta, zz.beta);
-fprintf('check gain: %.6f | %.6f\n', gain, zz.ratio);
+fprintf('check zig-zag gain: %.6f | %.6f\n', gain, zz.ratio);
 
-%% [T12 3-phase & phase-shifting transformers] 12E  Open-Delta (V-V) bank: capacity and efficiency versus Delta-Delta
-% Question: two of three identical transformers remain (V-V). Find the bank capacity, and compare
-% its efficiency with the full Delta-Delta bank on the same balanced Y load.
+%% [T12 3-phase & phase-shifting transformers] 12D Y-Delta bank efficiency: secondary voltage, winding current, output power, efficiency [Review: T12 Now you try 1]
+% Question: 4160 V Y primary, a = 10, Req = 3, Xeq = 8, Re = 20 kohm, Y load 0.4 + j0.2 ohm.
 clear;
+% Y-Delta bank feeding a balanced Y load: efficiency (practice problem)
 % ---- Givens ----
-Seach = 50e3;       % rating of one transformer [VA]
-VLL   = 480;        % primary line voltage [V]
-a     = 2;          % N1/N2
-Req   = 1.0;        % [ohm] referred to primary
-Xeq   = 0.377;      % [ohm] referred to primary
-Rc    = 800;        % [ohm]
-Z     = 20 + 8j;    % balanced Y load per phase [ohm]
-% ---- Solution (L5 sl.28-30) ----
-Svv   = sqrt(3)*Seach;                         % V-V capacity
-ratio = Svv/(3*Seach);                         % = 0.577 of Delta-Delta
-ZLp   = a^2*3*Z;                               % D-D: each winding sees 3Z, referred
-etaDD = real(ZLp)/(real(ZLp) + Req + abs(Req + 1j*Xeq + ZLp)^2/Rc);   % per-phase model
-fprintf('V-V capacity = %.2f kVA (%.4f of D-D), eta D-D (per-phase model) = %.5f\n', Svv/1e3, ratio, etaDD);
-% ---- PowerTools check ----
-vv = vvRating(Seach);
-p  = struct('a', a, 'Req', Req, 'Xeq', Xeq, 'Rc', Rc);
-bD = bankNodal(VLL, Z, p, 'DD');               % exact 3-phase nodal solve
-bV = bankNodal(VLL, Z, p, 'VV');
-fprintf('check V-V capacity: %.4f | %.4f kVA\n', Svv/1e3, vv.Svv/1e3);
-fprintf('check eta D-D: %.6f | %.6f\n', etaDD, bD.eta);
-fprintf('V-V (nodal): eta = %.5f, line-voltage unbalance = %.3f %%\n', bV.eta, 100*bV.unbalance);
+VLL1 = 4160;        % primary line voltage [V rms] (Y)
+a    = 10;          % N1/N2 of each transformer
+Req  = 3.0;         % R1 + R2', referred to primary [ohm]
+Xeq  = 8.0;         % X1l + X2l', referred to primary [ohm]
+Re   = 20e3;        % core-loss resistance [ohm]
+Z    = 0.4 + 0.2j;  % Y-connected load per phase [ohm]
+shiftDeg = -30;     % Y-Delta: secondary lags primary (L5 sl.22)
 
-%% [T13 Magnetic circuits] 13A  Gapped core: reluctances, flux, B, H in the gap, gap MMF share, inductance
-% Question: an N-turn winding carrying I sits on a core of length lc with an air gap lg. Find
-% the reluctances, flux, flux density, gap field, the share of MMF across the gap, and L.
+% ---- Solution ----
+VLL2 = VLL1/(a*sqrt(3));       % Y-Delta line ratio a sqrt(3) (L5 sl.37)
+Zw   = 3*Z;                    % delta secondary winding sees 3Z
+ZLp  = a^2*Zw;                 % referred to primary
+V1   = VLL1/sqrt(3);           % Y primary: winding sees the phase voltage
+Zt   = Req + 1j*Xeq + ZLp;
+I    = V1/abs(Zt);             % series-branch current in one winding [A rms]
+Pl   = 3*I^2*real(ZLp);        % 3-phase output power [W]
+Pcu  = 3*I^2*Req;              % copper loss [W]
+Pc   = 3*V1^2/Re;              % core loss [W]
+eta  = Pl/(Pl + Pcu + Pc);
+fprintf('VLL2 = %.2f V at %d deg\n', VLL2, shiftDeg);
+fprintf('ZLp = %.1f + j%.1f ohm, V1 = %.2f V\n', real(ZLp), imag(ZLp), V1);
+fprintf('|Zt| = %.2f ohm, I = %.4f A\n', abs(Zt), I);
+fprintf('Pout = %.1f kW, Pcu = %.2f kW, Pcore = %.2f kW\n', Pl/1e3, Pcu/1e3, Pc/1e3);
+fprintf('eta = %.4f\n', eta);
+Vph2 = VLL2/sqrt(3);           % secondary phase voltage of the Y load [V]
+IL2  = Vph2/abs(Z);            % secondary line current [A]
+fprintf('secondary line current = %.1f A\n', IL2);
+% ---- PowerTools check: one transformer, approximate model, load 3Z on its Delta winding ----
+conn = 'YD';
+t3 = xfmr3ph(conn, VLL1, a);
+x  = xfmrSolve(struct('a', a, 'Req', Req, 'Xeq', Xeq, 'Rc', Re), V1, 3*Z);
+fprintf('check VLL2: %.4f | %.4f V\n', VLL2, t3.VLL2);
+fprintf('check winding current: %.5f | %.5f A\n', I, abs(x.I2p));
+fprintf('check efficiency: %.6f | %.6f\n', eta, x.eta);
+
+%% [T12 3-phase & phase-shifting transformers] 12E Phase shifter or zig-zag for a 20 deg lag at 115 V [Review: T12 Now you try 2]
+% Question: match 120 V to 115 V lagging 20 deg, both ways.
 clear;
+% Phase matching with new numbers: phase shifter + delta-delta, then zig-zag
+% ---- Givens ----
+V1     = 120;       % network 1 phase a [V rms], angle 0
+V2Mag  = 115;       % network 2 phase a magnitude [V rms]
+V2Ang  = -20;       % network 2 phase a angle [deg] (lagging)
+
+% ---- Phase shifter, then delta-delta (L5 sl.47-48) ----
+V2   = V2Mag*exp(1j*V2Ang*pi/180);
+dphi = abs(angle(V2));                                    % [rad]
+tau  = (sqrt(3) + tan(dphi))/(3*tan(dphi) + sqrt(3));
+k    = sqrt(3)/(cos(dphi)*(3*tan(dphi) + sqrt(3)));       % |V'|/|V|
+Vsh  = V1*k;                                              % [V]
+aDD  = Vsh/abs(V2);
+fprintf('tau = %.4f, k = %.4f, |V''| = %.2f V, a = %.4f\n', tau, k, Vsh, aDD);
+
+% ---- Zig-zag (L5 sl.49-53) ----
+beta = 2*tan(dphi)/(sqrt(3) - tan(dphi));
+gain = sqrt(beta^2 + beta + 1);
+aZZ  = gain*V1/abs(V2);
+fprintf('beta = %.4f, gain = %.4f, a = %.4f\n', beta, gain, aZZ);
+Vsa = V1/aZZ;
+Vsc = Vsa*exp(1j*2*pi/3);
+Vo  = Vsa - beta*Vsc;
+fprintf('check zig-zag: %.2f V at %.2f deg\n', abs(Vo), angle(Vo)*180/pi);
+Vtap = V1 + (1 - tau)*(V1*exp(-1j*2*pi/3) - V1);
+Vo2  = Vtap/aDD;
+fprintf('check shifter: %.2f V at %.2f deg\n', abs(Vo2), angle(Vo2)*180/pi);
+% ---- PowerTools check ----
+ps = phaseShifter(abs(V2Ang));
+zz = zigzag(abs(V2Ang));
+fprintf('check tau: %.6f | %.6f\n', tau, ps.tau);
+fprintf('check shifter ratio: %.6f | %.6f\n', k, ps.k);
+fprintf('check beta: %.6f | %.6f\n', beta, zz.beta);
+
+%% [T13 Magnetic circuits] 13A Non-contact charging port (HW2 P3): reluctances, open-circuit flux and current, loaded primary current [Review: T13 Worked example 1]
+% Question: primary and secondary cores separated by two non-magnetic barriers. Find the
+% reluctances, the open-circuit flux and current, then the primary current with a 1 kW load.
+clear;
+% Non-contact charging port: magnetic circuit with two non-magnetic barriers (HW2 P3)
+% ---- Givens ----
+f     = 60;                        % frequency [Hz]
+mur   = 20000;                     % core relative permeability
+A     = 0.01*0.01;                 % cross-section, 1 cm x 1 cm [m^2]
+tag   = 1e-3;                      % total barrier thickness per mating face [m]
+l1    = (6 + 4 + 4 + 0.5 + 0.5)*1e-2;   % primary centre-line path: 6 cm leg + 2 x 4 cm arms + ends [m]
+l2leg = 5e-2;                      % secondary straight leg before the barriers [m]
+N1    = 500;                       % primary turns
+N2    = 2000;                      % secondary turns
+V2oc  = 60;                        % 3b: open-circuit secondary voltage [V peak]
+RL    = 10;                        % 3c: load resistance [ohm]
+Pload = 1000;                      % 3c: load power [W]
+
+% ---- 3a: reluctances R = l/(mu A) (L4 sl.16-18, 23-24) ----
+w    = 2*pi*f;                     % [rad/s]
+mu0  = 4*pi*1e-7;                  % [H/m]
+muc  = mur*mu0;                    % core permeability [H/m]
+l2   = l2leg - 2*tag;              % secondary iron path [m]
+R1   = l1/(muc*A);                 % primary core
+R2   = l2/(muc*A);                 % secondary core
+Rg   = tag/(mu0*A);                % ONE barrier
+Rtot = R1 + R2 + 2*Rg;             % series: core 1 + gap + core 2 + gap
+fprintf('l1 = %.1f cm, l2 = %.1f cm\n', l1*100, l2*100);
+fprintf('R1 = %.4e, R2 = %.4e, Rg = %.4e (each of 2) A-t/Wb\n', R1, R2, Rg);
+fprintf('Rtot = %.4e A-t/Wb, gaps are %.2f %% of it\n', Rtot, 100*2*Rg/Rtot);
+
+% ---- 3b: open-circuit secondary (peak values) ----
+phi = V2oc/(w*N2);                 % |V| = w N |phi| (L4 sl.29-31)
+I1  = Rtot*phi/N1;                 % no secondary current: N1 I1 = Rtot phi
+V1  = w*N1*phi;
+fprintf('phi = %.4e Wb pk, B = %.4f T pk\n', phi, phi/A);
+fprintf('|I1| = %.4f A pk, |V1| = %.2f V pk\n', I1, V1);
+
+% ---- 3c: resistive load delivering Pload (rms phasors) ----
+V2    = sqrt(Pload*RL);            % rms, reference phasor [V]
+I2    = V2/RL;                     % rms, in phase with V2 [A]
+phiR  = V2/(1j*w*N2);              % rms flux phasor: V = j w N phi
+I1c   = (Rtot*phiR + N2*I2)/N1;    % N1 I1 - N2 I2 = Rtot phi (L4 sl.17, eq. 6)
+V1c   = V2*N1/N2;
+phipk = sqrt(2)*abs(phiR);         % peak flux [Wb]
+Bpk   = phipk/A;                   % [T]
+Hgap  = Bpk/mu0;                   % peak H in the barrier [A/m]
+fprintf('V2 = %.1f V rms, I2 = %.1f A rms\n', V2, I2);
+fprintf('phi = %.4e Wb pk (B = %.4f T pk), V1 = %.2f V rms\n', phipk, Bpk, V1c);
+fprintf('I1 = %.3f %+.3fj A rms, |I1| = %.3f A rms\n', real(I1c), imag(I1c), abs(I1c));
+fprintf('H in barrier = %.4e A/m pk\n', Hgap);
+% ---- PowerTools check ----
+mc = magCircuit(N1, I1, Rtot);
+fprintf('check R1: %.6e | %.6e A-t/Wb\n', R1, reluctance(l1, A, mur));
+fprintf('check Rg: %.6e | %.6e A-t/Wb\n', Rg, reluctance(tag, A));
+fprintf('check open-circuit flux: %.6e | %.6e Wb\n', phi, mc.phi);
+
+%% [T13 Magnetic circuits] 13B Perpendicular recording write head (HW2 P4): funnel reluctance and the write-current window [Review: T13 Worked example 2]
+% Question: find the funnel reluctance by integration, the total reluctance, and the current range
+% that switches the media under the write pole but not under the return pole.
+clear;
+% Perpendicular recording head: write-current window (HW2 P4)
+% ---- Givens ----
+mur   = 5000;                      % ferrite relative permeability
+d     = 0.5e-3;                    % depth into the page [m]
+wl    = 0.5e-3;                    % write pole / yoke width [m]
+g     = 10e-9;                     % air gap to the media [m]
+w1    = 0.5e-3;                    % funnel narrow end [m]
+w2    = 8e-3;                      % funnel wide end [m]
+h     = 2.5e-3;                    % funnel height [m]
+lcore = (10 + 5 + 2.5)*1e-3;       % yoke + write leg + straight part of return leg [m]
+N     = 100;                       % turns
+Hth   = 1e6;                       % media switching field [A/m]
+
+% ---- 4a: funnel reluctance, integrate dR = dy/(mu d w(y)) (L4 sl.16-18) ----
+mu0  = 4*pi*1e-7;
+mu   = mur*mu0;
+Rfun = h/(mu*d*(w2 - w1))*log(w2/w1);
+Rnum = integral(@(y) 1./(mu*d*(w1 + (w2 - w1)*y/h)), 0, h);   % numerical check
+fprintf('R_funnel = %.4e (numerical %.4e) A-t/Wb\n', Rfun, Rnum);
+
+% ---- 4b: current window (L4 sl.17, 23-24) ----
+Aw    = wl*d;                      % write pole face area [m^2]
+Ar    = w2*d;                      % return pole face area [m^2]
+Rcore = lcore/(mu*wl*d);
+Rgw   = g/(mu0*Aw);                % gap under the write pole
+Rgr   = g/(mu0*Ar);                % gap under the return pole
+Rtot  = Rcore + Rfun + Rgw + Rgr;  % all in series
+fprintf('Rcore = %.4e, Rgw = %.4e, Rgr = %.4e\n', Rcore, Rgw, Rgr);
+fprintf('Rtot = %.4e A-t/Wb\n', Rtot);
+phimin = Hth*mu0*Aw;               % must reach Hth under the write pole (H = phi/(mu0 A))
+phimax = Hth*mu0*Ar;               % must stay below Hth under the return pole
+Imin   = Rtot*phimin/N;
+Imax   = Rtot*phimax/N;
+fprintf('phi_min = %.4e Wb, phi_max = %.4e Wb\n', phimin, phimax);
+fprintf('%.2f mA <= I < %.1f mA\n', Imin*1e3, Imax*1e3);
+% ---- PowerTools check ----
+mc = magCircuit(N, Imin, [Rcore Rfun Rgw Rgr]);
+fprintf('check gap reluctance: %.6e | %.6e A-t/Wb\n', Rgw, reluctance(g, Aw));
+fprintf('check flux at Imin: %.6e | %.6e Wb\n', phimin, mc.phi);
+
+%% [T13 Magnetic circuits] 13C Gapped C-core: core and gap reluctance, flux, B, H, gap MMF share, inductance [Review: T13 Now you try 1]
+% Question: 200 turns, 2 A, mu_r = 4000, 30 cm core, 2 x 2 cm, 1 mm gap.
+clear;
+% Gapped C-core with one winding (practice problem)
 % ---- Givens ----
 N   = 200;          % turns
-I   = 2.0;          % [A]
-mur = 4000;         % relative permeability
-lc  = 0.30;         % core path [m]
-A   = 4e-4;         % cross-section [m^2]
+I   = 2.0;          % current [A]
+mur = 4000;         % core relative permeability
+lc  = 0.30;         % core path length [m]
+A   = 0.02*0.02;    % cross-section [m^2]
 lg  = 1e-3;         % air gap [m] (fringing neglected)
-% ---- Solution (L4 sl.9, 16-18, 23, 31) ----
-mu0  = 4*pi*1e-7;
-Rc   = lc/(mur*mu0*A);                         % R = l/(mu A)
-Rg   = lg/(mu0*A);
-Rt   = Rc + Rg;                                % series add (L4 sl.24)
-phi  = N*I/Rt;                                 % MMF = R phi
-B    = phi/A;
-Hg   = B/mu0;
-gapShare = Rg/Rt;
-L    = N^2/Rt;                                 % L = N^2/R
-fprintf('Rc = %.4e, Rg = %.4e, phi = %.4e Wb, B = %.4f T, Hg = %.4e A/m, gap %.2f %%, L = %.3f mH\n', Rc, Rg, phi, B, Hg, 100*gapShare, L*1e3);
-% ---- PowerTools check ----
-RcT = reluctance(lc, A, mur);
-RgT = reluctance(lg, A);
-mc  = magCircuit(N, I, [RcT RgT], [A A]);
-fprintf('check phi: %.6e | %.6e Wb\n', phi, mc.phi);
-fprintf('check L: %.5f | %.5f mH\n', L*1e3, mc.L*1e3);
-fprintf('check gap MMF: %.3f | %.3f A-turns\n', gapShare*N*I, mc.Fdrop(2));
 
-%% [T13 Magnetic circuits] 13B  Three-leg core with parallel paths: total reluctance, centre flux, flux split
-% Question: a winding on the centre leg drives flux through two outer legs in parallel (one has
-% an air gap). Find the total reluctance, the centre-leg flux and how it splits.
+% ---- Solution (L4 sl.16-18, 23-24, 31) ----
+mu0  = 4*pi*1e-7;
+Rc   = lc/(mur*mu0*A);             % core reluctance [A-t/Wb]
+Rg   = lg/(mu0*A);                 % gap reluctance
+Rt   = Rc + Rg;                    % series
+phi  = N*I/Rt;                     % flux [Wb]
+B    = phi/A;                      % flux density, same in core and gap [T]
+Hg   = B/mu0;                      % field in the gap [A/m]
+Hc   = B/(mur*mu0);                % field in the core [A/m]
+frac = Rg/Rt;                      % share of the MMF across the gap
+L    = N^2/Rt;                     % inductance [H]
+fprintf('Rc = %.4e, Rg = %.4e, Rt = %.4e A-t/Wb\n', Rc, Rg, Rt);
+fprintf('phi = %.4e Wb, B = %.4f T\n', phi, B);
+fprintf('Hg = %.4e A/m, Hc = %.1f A/m\n', Hg, Hc);
+fprintf('gap MMF share = %.2f %%\n', 100*frac);
+fprintf('L = %.4f H = %.2f mH\n', L, L*1e3);
+L0 = N^2/Rc;                       % twist: gap closed completely
+fprintf('L with no gap = %.3f H (%.1f times larger)\n', L0, L0/L);
+% ---- PowerTools check ----
+mc = magCircuit(N, I, [reluctance(lc, A, mur) reluctance(lg, A)], [A A]);
+fprintf('check flux: %.6e | %.6e Wb\n', phi, mc.phi);
+fprintf('check B: %.6f | %.6f T\n', B, mc.B(1));
+fprintf('check L: %.6f | %.6f H\n', L, mc.L);
+
+%% [T13 Magnetic circuits] 13D Three-leg core with parallel paths: reluctances, centre flux, flux split, inductance [Review: T13 Now you try 2]
+% Question: winding on the centre leg; left leg solid, right leg with a 0.5 mm gap.
 clear;
+% Three-leg core: winding on the centre leg, two outer legs in parallel
 % ---- Givens ----
 N    = 150;         % turns on the centre leg
-I    = 0.5;         % [A]
-mur  = 3000;        % relative permeability
-A    = 3e-4;        % every leg's cross-section [m^2]
+I    = 0.5;         % current [A]
+mur  = 3000;        % relative permeability everywhere
+A    = 3e-4;        % cross-section of every leg [m^2]
 lcen = 0.10;        % centre leg [m]
-lL   = 0.25;        % left leg path [m]
-lR   = 0.25;        % right leg path [m]
-gR   = 0.5e-3;      % gap in the right leg [m]
-% ---- Solution (L4 sl.24: parallel reluctances combine like resistors) ----
+lL   = 0.25;        % left outer leg path [m] (no gap)
+lR   = 0.25;        % right outer leg path [m] ...
+gR   = 0.5e-3;      % ... with an air gap [m]
+
+% ---- Solution (L4 sl.24: series add, parallel like resistors) ----
 mu0  = 4*pi*1e-7;
 Rcen = lcen/(mur*mu0*A);
 RL   = lL/(mur*mu0*A);
 RR   = lR/(mur*mu0*A) + gR/(mu0*A);
-Rpar = 1/(1/RL + 1/RR);
+Rpar = 1/(1/RL + 1/RR);            % parallel combination: permeances add
 Rtot = Rcen + Rpar;
-phi  = N*I/Rtot;
-phiR = phi*RL/(RL + RR);                       % flux divider: share goes inversely with reluctance
-fprintf('Rtot = %.4e A-t/Wb, phi = %.4e Wb, gapped leg carries %.2f %%\n', Rtot, phi, 100*phiR/phi);
+phi  = N*I/Rtot;                   % flux in the centre leg [Wb]
+phiL = phi*(1/RL)/(1/RL + 1/RR);   % flux divider (permeance ratio)
+phiR = phi - phiL;
+L    = N^2/Rtot;                   % [H]
+fprintf('Rcen = %.4e, RL = %.4e, RR = %.4e A-t/Wb\n', Rcen, RL, RR);
+fprintf('Rpar = %.4e, Rtot = %.4e\n', Rpar, Rtot);
+fprintf('phi = %.4e Wb, phiL = %.4e Wb, phiR = %.4e Wb\n', phi, phiL, phiR);
+fprintf('B centre = %.4f T, share of flux in gapped leg = %.2f %%\n', phi/A, 100*phiR/phi);
+fprintf('L = %.4f H\n', L);
 % ---- PowerTools check ----
 RparT = par(reluctance(lL, A, mur), reluctance(lR, A, mur) + reluctance(gR, A));
 mc    = magCircuit(N, I, [reluctance(lcen, A, mur) RparT]);
 fprintf('check Rtot: %.6e | %.6e A-t/Wb\n', Rtot, mc.Rtot);
-fprintf('check phi: %.6e | %.6e Wb\n', phi, mc.phi);
+fprintf('check flux: %.6e | %.6e Wb\n', phi, mc.phi);
+fprintf('check L: %.6f | %.6f H\n', L, mc.L);
 
-%% [T13 Magnetic circuits] 13C  Two windings on one core: open-circuit flux and current, then a resistive load (N1 I1 - N2 I2 = R phi)
-% Question: a core (total reluctance from its parts) carries N1 and N2 windings. With the
-% secondary open at voltage V2oc, find the flux and primary current; then with a load RL
-% drawing Pload, find the primary current phasor.
-clear;
-% ---- Givens ----
-f     = 60;         % [Hz]
-mur   = 20000;      % core relative permeability
-A     = 1e-4;       % cross-section [m^2]
-lcore = 0.198;      % total iron path [m]
-lgap  = 2e-3;       % total non-magnetic barrier [m]
-N1    = 500;        % primary turns
-N2    = 2000;       % secondary turns
-V2oc  = 60;         % open-circuit secondary voltage [V peak]
-RL    = 10;         % load [ohm]
-Pload = 1000;       % load power [W]
-% ---- Solution (L4 sl.16-18, 29-31) ----
-w     = 2*pi*f;
-mu0   = 4*pi*1e-7;
-Rtot  = lcore/(mur*mu0*A) + lgap/(mu0*A);      % series iron + gap
-phiOc = V2oc/(w*N2);                           % |V| = w N |phi| (peak)
-I1oc  = Rtot*phiOc/N1;                         % N1 I1 = R phi (no secondary current)
-V2    = sqrt(Pload*RL);                        % rms, 0 deg
-I2    = V2/RL;
-phi   = V2/(1j*w*N2);                          % rms flux phasor: V = j w N phi
-I1    = (Rtot*phi + N2*I2)/N1;                 % N1 I1 - N2 I2 = R phi
-fprintf('open circuit: phi = %.4e Wb pk, I1 = %.4f A pk;  loaded: I1 = %.3f %+.3fj A rms\n', phiOc, I1oc, real(I1), imag(I1));
-% ---- PowerTools check: total MMF = N1 I1 - N2 I2 drives phi through Rtot ----
-Rt  = reluctance(lcore, A, mur) + reluctance(lgap, A);
-mcO = magCircuit(N1, I1oc, Rt);
-Fnet = N1*I1 - N2*I2;                          % net MMF phasor
-oneTurn = 1;                                   % lump the windings into one MMF source
-mcL = magCircuit(oneTurn, Fnet, Rt);
-fprintf('check open-circuit phi: %.6e | %.6e Wb\n', phiOc, mcO.phi);
-fprintf('check loaded |phi|: %.6e | %.6e Wb\n', abs(phi), abs(mcL.phi));
-
-%% [T13 Magnetic circuits] 13D  Inverse problem: current needed for a target flux density in the gap
+%% [T13 Magnetic circuits] 13E  Inverse problem: current needed for a target flux density in the gap
 % Question: what current gives flux density Btarget in the gap of the core of 13A?
 clear;
 % ---- Givens ----
