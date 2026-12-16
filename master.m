@@ -1541,7 +1541,11 @@ Zf     = 2 + 3j;    % fault impedance, phase a to ground [ohm]
 Ipf = EA/((R + 1j*Xs) + Ztrans + Z);           % pre-fault current [A]
 Vpf = Z*Ipf;                                   % pre-fault Va at the fault point = Thevenin voltage
 Ztp = Ztrans + R + 1j*Xpp;                     % Z'trans: line + subtransient generator (L10 sl.28-30)
-Zpos = Ztp*Z/(Ztp + Z);                        % positive sequence: Z'trans || load
+Epp = Vpf + Ztp*Ipf;                           % E''A: voltage behind X'' that carries the pre-fault current
+fprintf('Ipf = %s A\n', pol(Ipf));
+fprintf('Vpf = %s V\n', pol(Vpf));
+fprintf('E''''A = %s V\n', pol(Epp));
+Zpos = Ztp*Z/(Ztp + Z);                       % positive sequence: Z'trans || load
 Zneg = Zpos;                                   % negative sequence: same network
 Z0   = Ztp;                                    % zero sequence: load neutral floating
 I0   = Vpf/(Zpos + Zneg + Z0 + 3*Zf);          % SLG: networks in series (L10 sl.33)
@@ -2580,7 +2584,7 @@ fprintf('check kd: %.6f | %.6f\n', kd, wf.kd);
 % Question: repeat Worked example 1 for 48 slots: group size, coils per pole, pitches, phase
 % spacing, slot table and winding factors.
 clear;
-% Change only the Givens of the tutorial script:
+% ---- Givens (change only these) ----
 S      = 48;        % number of slots
 P      = 4;         % number of poles
 m      = 3;         % number of phases
