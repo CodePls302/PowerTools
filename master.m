@@ -45,128 +45,136 @@ fprintf('CourseTools ready. Example index and quick reference below; full detail
 %   [T1 Transient stability]
 %       1A   Bolted fault, clearing time given: delta_c, delta_x, delta_y, delta_max, delta_cr, t_cr, Sp [Review: T1 Worked example 1]
 %       1B   Time-domain swing curve with ode45: max/min swing for tc, t_cr by bisection, effect of damping D [Review: T1 Worked example 2]
-%       1C   Equal-area with different numbers: delta0, delta_max, delta_c, delta_x, delta_y, delta_cr, t_cr, swing frequency [Review: T1 Now you try 1]
-%       1D   Fault power NOT zero (r1, r2): delta0_post, delta_max, delta_cr, t_cr, delta_c and delta_x for tc [Review: T1 Now you try 2]
+%       1C   Equal-area with different numbers: delta0, delta_max, delta_c, delta_x, delta_y, delta_cr, t_cr, swing frequency [Review: T1 Practice problem 1]
+%       1D   Fault power NOT zero (r1, r2): delta0_post, delta_max, delta_cr, t_cr, delta_c and delta_x for tc [Review: T1 Practice problem 2]
 %       1E   Clearing ANGLE given: is it stable? areas A1, A2 available, max swing
 %       1F   Network to Pmax: generator X'd + line + mid-line fault, then delta_cr
 %       1G   Small disturbance: synchronizing coefficient Sp and swing frequency
 %   [T2a Steady-state stability]
 %       2A   Constant-PF load behind a source reactance: max power per PF, two load voltages, voltage sag, nose sweep [Review: T2 Worked example 2]
-%       2B   Shunt compensation at the sending end of a 0.15-wavelength line: Zin, Xp, capacitor, currents [Review: T2 Now you try 2]
+%       2B   Shunt compensation at the sending end of a 0.15-wavelength line: Zin, Xp, capacitor, currents [Review: T2 Practice problem 2]
 %       2C   Power limit of a line: Pmax = |VS||VR|/|B| and the angle for a given P
 %       2D   Series compensation: a series capacitor raises Pmax and lowers delta
 %   [T2b Voltage regulation]
 %       2E   Lossless 0.1-wavelength line: ABCD, power limit, full-load VS, no-load voltage, regulation, length table [Review: T2 Worked example 1]
-%       2F   Lossy 250 km line: Z0, A, B, IL, VS, delta, no-load voltage, regulation, power-limit estimate [Review: T2 Now you try 1]
+%       2F   Lossy 250 km line: Z0, A, B, IL, VS, delta, no-load voltage, regulation, power-limit estimate [Review: T2 Practice problem 1]
 %       2G   Fixed source voltage and a load impedance: load voltage and current
 %       2H   Regulation versus load power factor (lagging, unity, leading)
+%   [T2c Line parameters]
+%       2I   R, L, C, G per metre from conductor geometry (HW4 Q2): skin effect, stranding and twist, GMD and GMR [Review: T2 Worked example 3]
 %   [T3 2-port]
 %       3A   Two-branch network from generator to loads (HW4 Q3): component ABCD, branch Zin, bus voltages, powers, efficiency [Review: T3 Worked example 1]
-%       3B   Four-component cascade: transformer, line, series impedance, shunt load: A, C, det, Zin, V1, VL, efficiency [Review: T3 Now you try]
+%       3B   Four-component cascade: transformer, line, series impedance, shunt load: A, C, det, Zin, V1, VL, efficiency [Review: T3 Practice problem]
 %       3C   Pi and T networks, Z-parameters <-> ABCD, reciprocity check (AD - BC = 1)
 %   [T4 Synchronous generator]
 %       4A   Grid-connected generator at leading pf (HW4 Q1a): Xs, I, E, delta, field current, P and Q [Review: T4 Worked example 1]
 %       4B   Isolated generator (HW3 P5): speed, current, E, field current, then slip test and salient-pole limit [Review: T4 Worked example 2]
-%       4C   Raising the field current at fixed power: I, Xs, E, delta, If, Q, then new delta and current [Review: T4 Now you try 1]
-%       4D   Salient-pole stability limit: speed, xd, xq, r, delta_max, Pmax, round-rotor comparison, pull-out torque [Review: T4 Now you try 2]
+%       4C   Raising the field current at fixed power: I, Xs, E, delta, If, Q, then new delta and current [Review: T4 Practice problem 1]
+%       4D   Salient-pole stability limit: speed, xd, xq, r, delta_max, Pmax, round-rotor comparison, pull-out torque [Review: T4 Practice problem 2]
 %   [T5 Fault analysis]
 %       5A   Sequence transform of an unbalanced set, then the SLG fault of HW4 Q6 [Review: T5 Worked example 1]
 %       5B   LL, DLG and three-phase faults on the HW4 Q6 network through Zf [Review: T5 Worked example 2]
-%       5C   Double line-to-ground fault with a grounded load neutral: E'', Z+, Z0, I+, I-, I0, phase currents, voltages [Review: T5 Now you try 1]
-%       5D   Three-phase versus line-to-line, bolted and through Zf, and the sqrt(3)/2 ratio [Review: T5 Now you try 2]
+%       5C   Double line-to-ground fault with a grounded load neutral: E'', Z+, Z0, I+, I-, I0, phase currents, voltages [Review: T5 Practice problem 1]
+%       5D   Three-phase versus line-to-line, bolted and through Zf, and the sqrt(3)/2 ratio [Review: T5 Practice problem 2]
 %   [T6 AC power & phasors]
 %       6A   Balanced and unbalanced Y-Y with line impedance (HW2 P1, peak phasors): V_O', currents, load voltages, powers [Review: T6 Worked example 1]
 %       6B   Nodal analysis with a Y load, then Y -> Delta conversion and Delta currents (HW2 P2) [Review: T6 Worked example 2]
-%       6C   Power factor correction (single phase): S1, Q1, Q2, Qc, capacitance, current before and after [Review: T6 Now you try 1]
-%       6D   Unbalanced Y-Y, no neutral, two-wattmeter check (peak phasors) [Review: T6 Now you try 2]
+%       6C   Power factor correction (single phase): S1, Q1, Q2, Qc, capacitance, current before and after [Review: T6 Practice problem 1]
+%       6D   Unbalanced Y-Y, no neutral, two-wattmeter check (peak phasors) [Review: T6 Practice problem 2]
 %       6E   Complex power, power factor and current from V and I (or from P and pf)
 %       6F   Two-wattmeter readings and the Y <-> Delta equivalent load
 %   [T7 Transmission efficiency]
 %       7A   Load power, source power, line loss and efficiency of an unbalanced Y-Y line (HW2 P1b, peak phasors) [Review: T7 Worked example 1]
 %       7B   Loss and efficiency of a 2-port network (HW4 Q3c-iv), with and without the generator resistance [Review: T7 Worked example 2]
-%       7C   Same power at two line voltages (138 kV vs 345 kV), loss ratio, power-factor correction [Review: T7 Now you try]
+%       7C   Same power at two line voltages (138 kV vs 345 kV), loss ratio, power-factor correction [Review: T7 Practice problem]
 %       7D   DC / single-phase line: loss and efficiency at different load voltages
 %       7E   Minimum efficiency -> maximum line resistance -> maximum copper cable length
 %   [T8 Thermodynamic efficiency]
 %       8A   500 MW steam plant, Rankine cycle A (BTU units): cycle and plant efficiency, fuel, heat rate, steam flow, Carnot [Review: T8 Worked example 1]
 %       8B   Power of a 4-stroke Otto engine, plus Carnot checks in kelvin and Celsius [Review: T8 Worked example 2]
-%       8C   Rankine cycle C plant (300 MW): cycle and plant efficiency, fuel and waste heat, heat rate, steam flow, Carnot [Review: T8 Now you try]
+%       8C   Rankine cycle C plant (300 MW): cycle and plant efficiency, fuel and waste heat, heat rate, steam flow, Carnot [Review: T8 Practice problem]
 %       8D   Rankine steam plant: cycle and plant efficiency, fuel heat, heat rate
 %       8E   Brayton (gas turbine) efficiency from the pressure ratio
 %   [T9 Single-line diagrams]
 %       9A   Draw the SLD of HW4 Q4a as data: buses, what sits on each, bus types, scheduled powers, Y-bus pattern [Review: T9 Worked example 1]
 %       9B   From the drawn branches to the Y-bus (HW4 Q4b system): exact long-line pi for each line [Review: T9 Worked example 2]
-%       9C   Read a four-bus system, then build its Y-bus (line charging and a capacitor bank) [Review: T9 Now you try]
+%       9C   Read a four-bus system, then build its Y-bus (line charging and a capacitor bank) [Review: T9 Practice problem]
 %       9D   Bus types, scheduled net power, power-flow solution (Gauss-Seidel by hand, Newton-Raphson check)
+%   [T9b Power flow]
+%       9E   Newton-Raphson power flow (HW4 Q4b): Jacobian entries, bus voltages, slack power, overall and branch efficiency [Review: T9 Worked example 3]
+%       9F   Economic dispatch of four plants with losses (HW4 Q5): lambda, plant powers, penalty factors, efficiency, cost [Review: T9 Worked example 4]
 %   [T10 Slot filling]
 %       10A  Winding layout for 24 slots, 4 poles, 3 phases, 2 layers: numbers, slot table, winding factors [Review: T10 Worked example 1]
-%       10B  48 slots, 4 poles, 3 phases, 2 layers: same method with new givens [Review: T10 Now you try]
+%       10B  48 slots, 4 poles, 3 phases, 2 layers: same method with new givens [Review: T10 Practice problem]
 %       10C  Winding factors: pitch factor kp, distribution factor kd, kw (fundamental)
 %       10D  Harmonic winding factors: which coil pitch suppresses the 5th harmonic
 %   [T11 Field superposition]
 %       11A  Air-gap MMF of a 2-phase machine (HW3 P4f): amplitude and peak position over time [Review: T11 Worked example 1]
 %       11B  Three phases add up to (3/2) Fm cos(wt - p theta/2): direct sum, peak travel, phase swap [Review: T11 Worked example 2]
-%       11C  A 6-pole, 50 Hz machine: Fm, 3-phase amplitude, speed, MMF at a point and instant, peak position [Review: T11 Now you try]
+%       11C  A 6-pole, 50 Hz machine: Fm, 3-phase amplitude, speed, MMF at a point and instant, peak position [Review: T11 Practice problem]
 %       11D  Direction of rotation: swap phases B and C, and a two-phase machine
 %   [T12 3-phase & phase-shifting transformers]
 %       12A  Delta-Y turns ratio and secondary line voltage phasor (HW2 P7) [Review: T12 Worked example 1]
 %       12B  Delta-Delta bank efficiency, then open-Delta (V-V), capacity and efficiency sweep (HW3 P1) [Review: T12 Worked example 2]
 %       12C  Matching two networks: phase shifter + Delta-Delta (45 deg), and zig-zag (30 deg) (HW3 P3) [Review: T12 Worked example 3]
-%       12D  Y-Delta bank efficiency: secondary voltage, winding current, output power, efficiency [Review: T12 Now you try 1]
-%       12E  Phase shifter or zig-zag for a 20 deg lag at 115 V [Review: T12 Now you try 2]
+%       12D  Y-Delta bank efficiency: secondary voltage, winding current, output power, efficiency [Review: T12 Practice problem 1]
+%       12E  Phase shifter or zig-zag for a 20 deg lag at 115 V [Review: T12 Practice problem 2]
 %   [T13 Magnetic circuits]
 %       13A  Non-contact charging port (HW2 P3): reluctances, open-circuit flux and current, loaded primary current [Review: T13 Worked example 1]
 %       13B  Perpendicular recording write head (HW2 P4): funnel reluctance and the write-current window [Review: T13 Worked example 2]
-%       13C  Gapped C-core: core and gap reluctance, flux, B, H, gap MMF share, inductance [Review: T13 Now you try 1]
-%       13D  Three-leg core with parallel paths: reluctances, centre flux, flux split, inductance [Review: T13 Now you try 2]
+%       13C  Gapped C-core: core and gap reluctance, flux, B, H, gap MMF share, inductance [Review: T13 Practice problem 1]
+%       13D  Three-leg core with parallel paths: reluctances, centre flux, flux split, inductance [Review: T13 Practice problem 2]
 %       13E  Inverse problem: current needed for a target flux density in the gap
 %
 % REVIEW PAGE MAP: every worked example / try-it on Final_Exam_Review.html and its example here
 %   T1   Worked example 1             -> 1A
 %   T1   Worked example 2             -> 1B
-%   T1   Now you try 1                -> 1C
-%   T1   Now you try 2                -> 1D
+%   T1   Practice problem 1           -> 1C
+%   T1   Practice problem 2           -> 1D
 %   T2   Worked example 2             -> 2A
-%   T2   Now you try 2                -> 2B
+%   T2   Practice problem 2           -> 2B
 %   T2   Worked example 1             -> 2E
-%   T2   Now you try 1                -> 2F
+%   T2   Practice problem 1           -> 2F
+%   T2   Worked example 3             -> 2I
 %   T3   Worked example 1             -> 3A
-%   T3   Now you try                  -> 3B
+%   T3   Practice problem             -> 3B
 %   T4   Worked example 1             -> 4A
 %   T4   Worked example 2             -> 4B
-%   T4   Now you try 1                -> 4C
-%   T4   Now you try 2                -> 4D
+%   T4   Practice problem 1           -> 4C
+%   T4   Practice problem 2           -> 4D
 %   T5   Worked example 1             -> 5A
 %   T5   Worked example 2             -> 5B
-%   T5   Now you try 1                -> 5C
-%   T5   Now you try 2                -> 5D
+%   T5   Practice problem 1           -> 5C
+%   T5   Practice problem 2           -> 5D
 %   T6   Worked example 1             -> 6A
 %   T6   Worked example 2             -> 6B
-%   T6   Now you try 1                -> 6C
-%   T6   Now you try 2                -> 6D
+%   T6   Practice problem 1           -> 6C
+%   T6   Practice problem 2           -> 6D
 %   T7   Worked example 1             -> 7A
 %   T7   Worked example 2             -> 7B
-%   T7   Now you try                  -> 7C
+%   T7   Practice problem             -> 7C
 %   T8   Worked example 1             -> 8A
 %   T8   Worked example 2             -> 8B
-%   T8   Now you try                  -> 8C
+%   T8   Practice problem             -> 8C
 %   T9   Worked example 1             -> 9A
 %   T9   Worked example 2             -> 9B
-%   T9   Now you try                  -> 9C
+%   T9   Practice problem             -> 9C
+%   T9   Worked example 3             -> 9E
+%   T9   Worked example 4             -> 9F
 %   T10  Worked example 1             -> 10A
-%   T10  Now you try                  -> 10B
+%   T10  Practice problem             -> 10B
 %   T11  Worked example 1             -> 11A
 %   T11  Worked example 2             -> 11B
-%   T11  Now you try                  -> 11C
+%   T11  Practice problem             -> 11C
 %   T12  Worked example 1             -> 12A
 %   T12  Worked example 2             -> 12B
 %   T12  Worked example 3             -> 12C
-%   T12  Now you try 1                -> 12D
-%   T12  Now you try 2                -> 12E
+%   T12  Practice problem 1           -> 12D
+%   T12  Practice problem 2           -> 12E
 %   T13  Worked example 1             -> 13A
 %   T13  Worked example 2             -> 13B
-%   T13  Now you try 1                -> 13C
-%   T13  Now you try 2                -> 13D
+%   T13  Practice problem 1           -> 13C
+%   T13  Practice problem 2           -> 13D
 
 %% ======================= QUICK REFERENCE =======================
 % Call syntax of every tool, grouped by topic. Copy a line and fill in your numbers.
@@ -558,7 +566,7 @@ fprintf('check max swing: %.4f | %.4f deg\n', max(deltaPost)*180/pi, sw.dpeak_de
 fprintf('check t_cr closed form: %.4f | %.4f ms\n', tcrClosed*1e3, r.tcr*1e3);
 fprintf('PowerTools t_cr (course form) = %.2f ms vs ode45 exact speed form = %.2f ms\n', r.tcr*1e3, tcrOde*1e3);
 
-%% [T1 Transient stability] 1C Equal-area with different numbers: delta0, delta_max, delta_c, delta_x, delta_y, delta_cr, t_cr, swing frequency [Review: T1 Now you try 1]
+%% [T1 Transient stability] 1C Equal-area with different numbers: delta0, delta_max, delta_c, delta_x, delta_y, delta_cr, t_cr, swing frequency [Review: T1 Practice problem 1]
 % Question: Pm = 1 pu, Pmax = 2.5 pu, H = 5 s, bolted fault cleared at 80 ms.
 clear;
 % Now-you-try 1: equal-area criterion, fault power = 0
@@ -600,7 +608,7 @@ fprintf('check delta_cr: %.4f | %.4f deg\n', dcr*180/pi, r.dcr_deg);
 fprintf('check t_cr: %.4f | %.4f ms\n', tcr*1e3, r.tcr*1e3);
 fprintf('check swing frequency: %.5f | %.5f Hz\n', fSwing, sc.fn);
 
-%% [T1 Transient stability] 1D Fault power NOT zero (r1, r2): delta0_post, delta_max, delta_cr, t_cr, delta_c and delta_x for tc [Review: T1 Now you try 2]
+%% [T1 Transient stability] 1D Fault power NOT zero (r1, r2): delta0_post, delta_max, delta_cr, t_cr, delta_c and delta_x for tc [Review: T1 Practice problem 2]
 % Question: Pmax = 2 pu before, r1*Pmax during the fault, r2*Pmax after; Pm = 1 pu, H = 5 s.
 % Find the critical clearing angle and time, then the angle at clearing and the max swing for tc = 150 ms.
 clear;
@@ -837,7 +845,7 @@ for k = 1:numel(pfList)
   fprintf('check Pmax %s: %.5f | %.5f MW\n', names{k}, PmaxK/1e6, nn.Pnose/1e6);
 end
 
-%% [T2a Steady-state stability] 2B Shunt compensation at the sending end of a 0.15-wavelength line: Zin, Xp, capacitor, currents [Review: T2 Now you try 2]
+%% [T2a Steady-state stability] 2B Shunt compensation at the sending end of a 0.15-wavelength line: Zin, Xp, capacitor, currents [Review: T2 Practice problem 2]
 % Question: lossless 0.15-wavelength line feeding 100 + j60 ohm; VS = 220 kV.
 clear;
 % Try 2: shunt compensation at the sending end of a lossless line
@@ -1016,7 +1024,7 @@ fprintf('check Pmax: %.4f | %.4f MW\n', PmaxB/1e6, q.P/1e6);
 fprintf('check |VS|: %.4f | %.4f kV\n', abs(VS)/1e3, abs(g.V1)/1e3);
 fprintf('check regulation: %.4f | %.4f %%\n', 100*reg, 100*g.reg);
 
-%% [T2b Voltage regulation] 2F Lossy 250 km line: Z0, A, B, IL, VS, delta, no-load voltage, regulation, power-limit estimate [Review: T2 Now you try 1]
+%% [T2b Voltage regulation] 2F Lossy 250 km line: Z0, A, B, IL, VS, delta, no-load voltage, regulation, power-limit estimate [Review: T2 Practice problem 1]
 % Question: R, L, C per metre, 250 km, VL = 132 kV held, 30 MW at 0.95 lag per phase.
 clear;
 % Try 1: lossy 250 km line, constant VL; find VS, delta, regulation
@@ -1131,6 +1139,62 @@ for k = 1:numel(pfList)
   fprintf('check regulation pf %.2f %s: %.4f | %.4f %%\n', pfList(k), typeList{k}, 100*reg, 100*g.reg);
 end
 
+%% [T2c Line parameters] 2I R, L, C, G per metre from conductor geometry (HW4 Q2): skin effect, stranding and twist, GMD and GMR [Review: T2 Worked example 3]
+% Question: 0 AWG copper; stranded and twisted version; transposed lines with D,D,2D and D,1.5D,2D
+% spacings; a line in deionized water. Find R (solid and stranded), L, C and G per metre.
+clear;
+% Line parameters from conductor geometry (HW4 Q2), per phase, per metre
+% ---- Givens ----
+f       = 60;                  % frequency [Hz]
+mu0     = 4*pi*1e-7;           % permeability of free space [H/m]
+rhoCu   = 1.77e-8;             % hard-drawn copper resistivity at 20 C [ohm m] (L8 sl.74)
+dSolid  = 8.2525e-3;           % 0 AWG solid wire diameter [m]
+dStrand = 1.6284e-3;           % strand diameter for part b [m]
+kTwist  = 8;                   % twists per metre for part b
+DL      = 0.5;                 % spacing D for the inductance line (D, D, 2D) [m]
+DC      = 0.3;                 % spacing D for the capacitance line (D, 1.5D, 2D) [m]
+epsW    = 711.8769e-12;        % permittivity of deionized water [F/m]
+sigW    = 5.5e-8;              % conductivity of deionized water [S/m]
+Cgiven  = 10e-12;              % capacitance given in part e [F/m]
+
+% ---- a) AC resistance of the solid wire (L8 sl.30, 32, 74) ----
+a     = dSolid/2;                              % wire radius [m]
+sigCu = 1/rhoCu;
+delta = 1/sqrt(pi*f*mu0*sigCu);                % skin depth [m]
+Rac   = @(x) mu0*f*(x - exp(-x).*sin(x))./((x + exp(-x).*cos(x) - 1).^2 + (x - exp(-x).*sin(x)).^2);
+Rsolid = Rac(a/delta);                         % [ohm/m]
+Rdc    = rhoCu/(pi*a^2);
+fprintf('a) skin depth = %.4f mm, R_ac = %.4e ohm/m (R_dc = %.4e), single-phase line = %.4e ohm/m\n', ...
+        delta*1e3, Rsolid, Rdc, 2*Rsolid);
+
+% ---- b) stranded and twisted, same copper area (L8 sl.39-40, 75) ----
+N       = round((dSolid/dStrand)^2);           % strands at equal metal area
+Rstrand = Rac(a/(delta*sqrt(N)));              % one strand of radius a/sqrt(N)
+helix   = sqrt((4*pi*kTwist*a/3)^2 + 1);       % twisted length / straight length
+Rcable  = Rstrand/N*helix;
+fprintf('b) N = %d strands, helix factor = %.6f, R = %.4e ohm/m\n', N, helix, Rcable);
+
+% ---- c) inductance of a transposed line (L8 sl.61-63) ----
+GMDL = (DL*DL*2*DL)^(1/3);
+rP   = a*exp(-1/4);                            % GMR of a solid round wire
+Lpm  = mu0/(2*pi)*log(GMDL/rP);
+fprintf('c) GMD = %.5f m, r'' = %.5f mm, L = %.4f uH/m\n', GMDL, rP*1e3, Lpm*1e6);
+
+% ---- d) capacitance in water (L8 sl.71) ----
+GMDC = (DC*1.5*DC*2*DC)^(1/3);
+Cpm  = 2*pi*epsW/log(GMDC/a);
+fprintf('d) GMD = %.5f m, C = %.2f pF/m\n', GMDC, Cpm*1e12);
+
+% ---- e) shunt conductance shares the capacitance geometry (L8 sl.72) ----
+Gpm = Cgiven*sigW/epsW;
+fprintf('e) G = %.4e S/m\n', Gpm);
+% ---- PowerTools check ----
+eps0 = 8.854187817e-12;                        % permittivity of free space [F/m]
+fprintf('check R solid: %.6e | %.6e ohm/m\n', Rsolid, rAcStrand(a, rhoCu, f, 1));
+fprintf('check R stranded+twisted: %.6e | %.6e ohm/m\n', Rcable, rAcStrand(a, rhoCu, f, N)/N*helix);
+fprintf('check L: %.6e | %.6e H/m\n', Lpm, lineL(gmd(DL, DL, 2*DL), gmrSolid(a)));
+fprintf('check C: %.6e | %.6e F/m\n', Cpm, lineC(gmd(DC, 1.5*DC, 2*DC), a, '3ph', epsW/eps0));
+
 %% [T3 2-port] 3A Two-branch network from generator to loads (HW4 Q3): component ABCD, branch Zin, bus voltages, powers, efficiency [Review: T3 Worked example 1]
 % Question: generator E behind Zg feeds bus 1; branch 1 = transformer + 100 km line + Z3, branch 2 =
 % 5 km line + Z5. Find every ABCD, the input impedances, bus voltages, load powers and efficiency.
@@ -1233,7 +1297,7 @@ fprintf('check |Zin1|: %.5f | %.5f ohm\n', abs(Zin1), abs(Zin1T));
 fprintf('check |Zload|: %.5f | %.5f ohm\n', abs(Zload), abs(par(Zin1T, zin(Mb2*abcdShunt(Z5), Inf))));
 fprintf('check |V3|: %.4f | %.4f V\n', abs(V3), abs(V3T));
 
-%% [T3 2-port] 3B Four-component cascade: transformer, line, series impedance, shunt load: A, C, det, Zin, V1, VL, efficiency [Review: T3 Now you try]
+%% [T3 2-port] 3B Four-component cascade: transformer, line, series impedance, shunt load: A, C, det, Zin, V1, VL, efficiency [Review: T3 Practice problem]
 % Question: Zg -> 1:20 transformer -> 40 km line -> series Z -> shunt load.
 clear;
 % Try: Zg -> 1:20 transformer -> 40 km line -> series Z -> shunt load
@@ -1415,7 +1479,7 @@ fprintf('check xq: %.5f | %.5f ohm\n', xq, xqT);
 fprintf('check delta_max: %.4f | %.4f deg\n', dmax*180/pi, sl.dmax_deg);
 fprintf('check Pmax 3-phase: %.4f | %.4f W\n', P3salient(dmax), sl.Pmax3);
 
-%% [T4 Synchronous generator] 4C Raising the field current at fixed power: I, Xs, E, delta, If, Q, then new delta and current [Review: T4 Now you try 1]
+%% [T4 Synchronous generator] 4C Raising the field current at fixed power: I, Xs, E, delta, If, Q, then new delta and current [Review: T4 Practice problem 1]
 % Question: 36 MW (3-phase) at 0.9 lag on an 8 kV phase bus; then If is raised 20 % at the same P.
 clear;
 % Try 1: grid-connected generator, 36 MW, pf 0.9 lagging
@@ -1466,7 +1530,7 @@ fprintf('check If: %.4f | %.4f A\n', If, s.If);
 fprintf('check new delta: %.4f | %.4f deg\n', d2*180/pi, d2T);
 fprintf('check new |I|: %.3f | %.3f A\n', abs(I2), abs(q.I));
 
-%% [T4 Synchronous generator] 4D Salient-pole stability limit: speed, xd, xq, r, delta_max, Pmax, round-rotor comparison, pull-out torque [Review: T4 Now you try 2]
+%% [T4 Synchronous generator] 4D Salient-pole stability limit: speed, xd, xq, r, delta_max, Pmax, round-rotor comparison, pull-out torque [Review: T4 Practice problem 2]
 % Question: 8-pole 50 Hz machine, LSu = 30 mH, slip test 7.5 A / 12 A, E0 = 1.4 V.
 clear;
 % Try 2: 8-pole salient-pole generator
@@ -1637,7 +1701,7 @@ fprintf('check DLG |If,c|: %.5f | %.5f A\n', abs(Idlg(3)), abs(rDLG.Iabc(3)));
 fprintf('check DLG ground current: %.5f | %.5f A\n', abs(3*I0), rDLG.If);
 fprintf('check 3-phase |If|: %.5f | %.5f A\n', abs(I3ph), r3.If);
 
-%% [T5 Fault analysis] 5C Double line-to-ground fault with a grounded load neutral: E'', Z+, Z0, I+, I-, I0, phase currents, voltages [Review: T5 Now you try 1]
+%% [T5 Fault analysis] 5C Double line-to-ground fault with a grounded load neutral: E'', Z+, Z0, I+, I-, I0, phase currents, voltages [Review: T5 Practice problem 1]
 % Question: generator 150 V (Xs = 8, X'' = 1.2, R = 0.5), line 5 ohm, Y load 15 ohm grounded
 % through ZN = 4 ohm; phases b and c fault to ground through Zf = 1 ohm.
 clear;
@@ -1689,7 +1753,7 @@ fprintf('check |I+|: %.5f | %.5f A\n', abs(I1), abs(r.I012(2)));
 fprintf('check |If,b|: %.5f | %.5f A\n', abs(If(2)), abs(r.Iabc(2)));
 fprintf('check |Vf,a|: %.5f | %.5f V\n', abs(Vf(1)), abs(r.Vabc(1)));
 
-%% [T5 Fault analysis] 5D Three-phase versus line-to-line, bolted and through Zf, and the sqrt(3)/2 ratio [Review: T5 Now you try 2]
+%% [T5 Fault analysis] 5D Three-phase versus line-to-line, bolted and through Zf, and the sqrt(3)/2 ratio [Review: T5 Practice problem 2]
 % Question: same 150 V network. Compare the three-phase and LL fault currents.
 clear;
 % Try 2: three-phase and line-to-line faults at the same bus
@@ -1856,7 +1920,7 @@ fprintf('check |V_O''|: %.5f | %.5f V\n', abs(x(4)), abs(xT(4)));
 fprintf('check |Zab|: %.5f | %.5f ohm\n', abs(Zab), abs(ZabT));
 fprintf('check |Zca|: %.5f | %.5f ohm\n', abs(Zca), abs(ZcaT));
 
-%% [T6 AC power & phasors] 6C Power factor correction (single phase): S1, Q1, Q2, Qc, capacitance, current before and after [Review: T6 Now you try 1]
+%% [T6 AC power & phasors] 6C Power factor correction (single phase): S1, Q1, Q2, Qc, capacitance, current before and after [Review: T6 Practice problem 1]
 % Question: 50 kW at 0.75 lag on 480 V, corrected to 0.95 lag with a parallel capacitor.
 clear;
 % Power factor correction with a parallel capacitor (single phase, RMS values)
@@ -1894,7 +1958,7 @@ fprintf('check Qc: %.4f | %.4f kvar\n', Qc/1e3, r.Qc/1e3);
 fprintf('check C: %.4f | %.4f uF\n', C*1e6, r.C*1e6);
 fprintf('check I after: %.4f | %.4f A\n', I2, r.Inew);
 
-%% [T6 AC power & phasors] 6D Unbalanced Y-Y, no neutral, two-wattmeter check (peak phasors) [Review: T6 Now you try 2]
+%% [T6 AC power & phasors] 6D Unbalanced Y-Y, no neutral, two-wattmeter check (peak phasors) [Review: T6 Practice problem 2]
 % Question: 170 V peak, line 1 + j1 ohm, loads 20 + j10, 15, 10 - j5 ohm. Find V_O', the currents,
 % the load power, the two wattmeter readings and the efficiency.
 clear;
@@ -2075,7 +2139,7 @@ P3T = abs(V3T)^2*real(1/Z3);
 fprintf('check |Zin1|: %.5f | %.5f ohm\n', abs(Zin1), abs(Zin1T));
 fprintf('check P3: %.4f | %.4f W\n', P3, P3T);
 
-%% [T7 Transmission efficiency] 7C Same power at two line voltages (138 kV vs 345 kV), loss ratio, power-factor correction [Review: T7 Now you try]
+%% [T7 Transmission efficiency] 7C Same power at two line voltages (138 kV vs 345 kV), loss ratio, power-factor correction [Review: T7 Practice problem]
 % Question: 100 MW at 0.9 pf over 12 ohm per phase.
 clear;
 % Three-phase transmission: same delivered power at two line voltages (RMS values)
@@ -2246,7 +2310,7 @@ fprintf('check Otto eta: %.6f | %.6f\n', eta, otto(r, gam));
 fprintf('check Carnot K: %.6f | %.6f\n', etaCarnotK, carnot(TH_K, TC_K));
 fprintf('check Carnot C: %.6f | %.6f\n', 1 - TC2/TH2, carnot(TH_C, TC_C, unitC));
 
-%% [T8 Thermodynamic efficiency] 8C Rankine cycle C plant (300 MW): cycle and plant efficiency, fuel and waste heat, heat rate, steam flow, Carnot [Review: T8 Now you try]
+%% [T8 Thermodynamic efficiency] 8C Rankine cycle C plant (300 MW): cycle and plant efficiency, fuel and waste heat, heat rate, steam flow, Carnot [Review: T8 Practice problem]
 % Question: 1000 psia cycle C, boiler 0.90, generator 0.98, 300 MW out.
 clear;
 % Steam plant with Rankine cycle C (1000 psia, 668.11 F saturated; L1 sl.28)
@@ -2429,7 +2493,7 @@ YT = ybus(brT, N);
 fprintf('check |Y22|: %.7f | %.7f S\n', abs(Y(2,2)), abs(YT(2,2)));
 fprintf('check |Y44|: %.7f | %.7f S\n', abs(Y(4,4)), abs(YT(4,4)));
 
-%% [T9 Single-line diagrams] 9C Read a four-bus system, then build its Y-bus (line charging and a capacitor bank) [Review: T9 Now you try]
+%% [T9 Single-line diagrams] 9C Read a four-bus system, then build its Y-bus (line charging and a capacitor bank) [Review: T9 Practice problem]
 % Question: four buses, four branches (one with charging) and a capacitor bank on bus 4.
 clear;
 % Y-bus of a 4-bus per-unit system from its branch list
@@ -2518,6 +2582,138 @@ fprintf('check |V3|: %.6f | %.6f pu\n', abs(V(3)), abs(pf.V(3)));
 fprintf('check angle V3: %.5f | %.5f deg\n', angle(V(3))*180/pi, angle(pf.V(3))*180/pi);
 fprintf('check slack P: %.6f | %.6f pu\n', real(Sslack), real(pf.S(1)));
 
+%% [T9b Power flow] 9E Newton-Raphson power flow (HW4 Q4b): Jacobian entries, bus voltages, slack power, overall and branch efficiency [Review: T9 Worked example 3]
+% Question: the HW4 Fig. 5 system with a 25 kV slack, an 800 kW + j50 kvar scheduled load on bus 3 and
+% Z4 = 800 + j400 ohm on bus 4. Solve the voltages, slack power and efficiencies (set V1 = 15e3 to compare).
+clear;
+% Newton-Raphson power flow of the HW4 Q4b system (Fig. 5), per phase
+% ---- Givens ----
+f      = 60;                    % frequency [Hz]
+R      = 0.3e-3;                % line resistance [ohm/m]
+L      = 1e-6;                  % line inductance [H/m]
+C      = 20e-12;                % line capacitance [F/m]
+G      = 0;                     % line conductance [S/m]
+from   = [1 2 2];               % branch list: from bus
+to     = [2 3 4];               % branch list: to bus
+len    = [100e3 50e3 10e3];     % branch lengths [m]
+Z4load = 800 + 400j;            % impedance load on bus 4 [ohm]
+S3load = 800e3 + 50e3j;         % scheduled load on bus 3 [W + j var]
+V1     = 25e3;                  % slack voltage, angle 0 [V rms per phase]
+tol    = 1e-6;                  % mismatch tolerance [W or var]
+N      = 4;                     % number of buses
+
+% ---- Y-bus with the exact long-line pi (L9 sl.32, L8 sl.10) ----
+w   = 2*pi*f;
+gam = sqrt((G + 1j*w*C)*(R + 1j*w*L));
+Z0  = sqrt((R + 1j*w*L)/(G + 1j*w*C));
+Y   = zeros(N, N);
+ysh = zeros(1, numel(from));                   % shunt admittance at each end of each line
+for m = 1:numel(from)
+  A   = cosh(gam*len(m));
+  B   = Z0*sinh(gam*len(m));
+  ysh(m) = (A - 1)/B;
+  y   = 1/B;
+  i = from(m);
+  k = to(m);
+  Y(i,i) = Y(i,i) + y + ysh(m);
+  Y(k,k) = Y(k,k) + y + ysh(m);
+  Y(i,k) = Y(i,k) - y;
+  Y(k,i) = Y(k,i) - y;
+end
+Y(4,4) = Y(4,4) + 1/Z4load;                    % impedance load is a shunt (L9 sl.43)
+
+% ---- Scheduled power: loads are negative (L9 sl.29-31) ----
+Ssch = [0; 0; -S3load; 0];                     % bus 4 load is already inside Y
+pq   = 2:N;                                    % unknown buses (all PQ here)
+n    = numel(pq);
+
+% ---- Newton-Raphson, x = [angles; magnitudes] of buses 2..4 (L9 sl.45-47) ----
+V = V1*ones(N, 1);                             % flat start
+for it = 1:20
+  S  = V.*conj(Y*V);                           % bus powers from the voltages (L9 sl.35)
+  dS = Ssch(pq) - S(pq);
+  dy = [real(dS); imag(dS)];                   % mismatch [P2 P3 P4 Q2 Q3 Q4]
+  Ibus = Y*V;
+  Vn   = V./abs(V);
+  dS_dth = 1j*diag(V)*conj(diag(Ibus) - Y*diag(V));               % dS/d(angle)
+  dS_dVm = diag(V)*conj(Y*diag(Vn)) + diag(conj(Ibus))*diag(Vn);  % dS/d|V|
+  J  = [real(dS_dth(pq,pq)) real(dS_dVm(pq,pq));                  % rows P2..P4, Q2..Q4
+        imag(dS_dth(pq,pq)) imag(dS_dVm(pq,pq))];                 % cols angle2..4, |V|2..4
+  fprintf('iteration %d: max mismatch = %.3g\n', it - 1, max(abs(dy)));
+  if max(abs(dy)) < tol, break; end
+  dx = J\dy;
+  th = angle(V(pq)) + dx(1:n);
+  Vm = abs(V(pq)) + dx(n+1:end);
+  V(pq) = Vm.*exp(1j*th);
+end
+for k = 1:N
+  fprintf('V%d = %.1f V at %.3f deg\n', k, abs(V(k)), angle(V(k))*180/pi);
+end
+fprintf('J(2,2) = dP3/dphi3 = %.4g W/rad,  J(4,5) = dQ2/d|V3| = %.4g var/V\n', J(2,2), J(4,5));
+
+% ---- Slack power and load power after convergence (L9 sl.44) ----
+S1  = V(1)*conj(Y(1,:)*V);
+SZ4 = abs(V(4))^2/conj(Z4load);
+fprintf('S1 = %.2f kW %+.2f kvar\n', real(S1)/1e3, imag(S1)/1e3);
+fprintf('S_Z4 = %.2f kW %+.2f kvar\n', real(SZ4)/1e3, imag(SZ4)/1e3);
+
+% ---- Efficiency: overall, then each branch out of bus 2 ----
+etaAll = (real(S3load) + real(SZ4))/real(S1);
+fprintf('overall efficiency = %.2f %%\n', etaAll*100);
+for m = 2:3
+  i = from(m);
+  k = to(m);
+  Isent  = (V(i) - V(k))*(-Y(i,k)) + ysh(m)*V(i);          % series + near-end shunt current
+  Psent  = real(V(i)*conj(Isent));
+  if k == 3
+    Precv = real(S3load);
+  else
+    Precv = real(SZ4);
+  end
+  fprintf('branch %d-%d: P sent = %.2f kW, P received = %.2f kW, efficiency = %.2f %%\n', i, k, Psent/1e3, Precv/1e3, 100*Precv/Psent);
+end
+% ---- PowerTools check ----
+pf = powerFlowNR(Y, [1 3 3 3], V1*ones(1, N), real(Ssch).', imag(Ssch).');
+fprintf('check |V3|: %.4f | %.4f V\n', abs(V(3)), abs(pf.V(3)));
+fprintf('check angle V3: %.5f | %.5f deg\n', angle(V(3))*180/pi, angle(pf.V(3))*180/pi);
+fprintf('check slack P: %.3f | %.3f kW\n', real(S1)/1e3, real(pf.S(1))/1e3);
+
+%% [T9b Power flow] 9F Economic dispatch of four plants with losses (HW4 Q5): lambda, plant powers, penalty factors, efficiency, cost [Review: T9 Worked example 4]
+% Question: linear fuel costs C_k = c_k P_k, losses sum(b_k P_k^2), 100 MW load. Find the economic
+% dispatch, its efficiency and cost, and compare with a given dispatch.
+clear;
+% Economic dispatch of four plants with losses (HW4 Q5), linear costs C_k = c_k P_k
+% ---- Givens ----
+c    = [0.25 0.10 0.30 0.50];          % fuel cost slopes [$/kWh]
+b    = [12 30 5 2]*1e-6;               % loss coefficients, Ploss = sum(b.*P.^2) [1/kW]
+PL   = 100e3;                          % load [kW]
+Pgiv = [18.83 10 25 65]*1e3;           % the dispatch given in part c [kW]
+
+% ---- Equal incremental cost with penalty factors (L9 sl.51-53) ----
+% c_k/(1 - 2 b_k P_k) = lambda  ->  P_k = (1 - c_k u)/(2 b_k), u = 1/lambda
+% balance sum(P_k - b_k P_k^2) = PL  ->  sum(1/(4b)) - u^2 sum(c.^2./(4b)) = PL
+u      = sqrt((sum(1./(4*b)) - PL)/sum(c.^2./(4*b)));
+lambda = 1/u;
+P      = (1 - c*u)./(2*b);
+Lpen   = 1./(1 - 2*b.*P);              % penalty factors
+Ploss  = sum(b.*P.^2);
+fprintf('lambda = %.5f $/kWh\n', lambda);
+for k = 1:numel(c)
+  fprintf('plant %d: P = %.1f kW, L = %.4f, c*L = %.5f\n', k, P(k), Lpen(k), c(k)*Lpen(k));
+end
+fprintf('generation = %.1f kW, loss = %.1f kW, efficiency = %.2f %%, cost = %.1f $/h\n', ...
+        sum(P), Ploss, 100*PL/sum(P), sum(c.*P));
+
+% ---- The given dispatch ----
+PlossG = sum(b.*Pgiv.^2);
+fprintf('given: loss = %.1f kW, delivered = %.1f kW, efficiency = %.2f %%, cost = %.1f $/h\n', ...
+        PlossG, sum(Pgiv) - PlossG, 100*(sum(Pgiv) - PlossG)/sum(Pgiv), sum(c.*Pgiv));
+fprintf('given effective costs c*L = %s\n', mat2str(c./(1 - 2*b.*Pgiv), 3));
+% ---- PowerTools check ----
+ed = econDispatch(PL, c, zeros(size(c)), b);
+fprintf('check lambda: %.6f | %.6f $/kWh\n', lambda, ed.lambda);
+fprintf('check P3: %.2f | %.2f kW\n', P(3), ed.P(3));
+
 %% [T10 Slot filling] 10A Winding layout for 24 slots, 4 poles, 3 phases, 2 layers: numbers, slot table, winding factors [Review: T10 Worked example 1]
 % Question: fill a 24-slot, 4-pole, 3-phase, 2-layer stator and find kp, kd, kw.
 clear;
@@ -2580,7 +2776,7 @@ fprintf('check coil pitch: %g | %g slots\n', cp, t.coilPitch);
 fprintf('check kp: %.6f | %.6f\n', kp, wf.kp);
 fprintf('check kd: %.6f | %.6f\n', kd, wf.kd);
 
-%% [T10 Slot filling] 10B 48 slots, 4 poles, 3 phases, 2 layers: same method with new givens [Review: T10 Now you try]
+%% [T10 Slot filling] 10B 48 slots, 4 poles, 3 phases, 2 layers: same method with new givens [Review: T10 Practice problem]
 % Question: repeat Worked example 1 for 48 slots: group size, coils per pole, pitches, phase
 % spacing, slot table and winding factors.
 clear;
@@ -2770,7 +2966,7 @@ fprintf('check 3-phase peak: %.4f | %.4f A-turns\n', Fpk, mm.Fpeak);
 fprintf('check peak position: %.3f | %.3f deg\n', th(i)*180/pi, mm.thetaPeak_deg);
 fprintf('check synchronous speed: %.3f | %.3f rpm\n', nsyn, nsT);
 
-%% [T11 Field superposition] 11C A 6-pole, 50 Hz machine: Fm, 3-phase amplitude, speed, MMF at a point and instant, peak position [Review: T11 Now you try]
+%% [T11 Field superposition] 11C A 6-pole, 50 Hz machine: Fm, 3-phase amplitude, speed, MMF at a point and instant, peak position [Review: T11 Practice problem]
 % Question: k = 0.92, N = 60, I0 = 20 A, 6 poles, 50 Hz; evaluate at 20 deg and 3 ms.
 clear;
 % 6-pole, 50 Hz machine: MMF amplitude, speed and the wave at one instant
@@ -2989,7 +3185,7 @@ fprintf('check shifter ratio: %.6f | %.6f\n', k, ps.k);
 fprintf('check beta: %.6f | %.6f\n', beta, zz.beta);
 fprintf('check zig-zag gain: %.6f | %.6f\n', gain, zz.ratio);
 
-%% [T12 3-phase & phase-shifting transformers] 12D Y-Delta bank efficiency: secondary voltage, winding current, output power, efficiency [Review: T12 Now you try 1]
+%% [T12 3-phase & phase-shifting transformers] 12D Y-Delta bank efficiency: secondary voltage, winding current, output power, efficiency [Review: T12 Practice problem 1]
 % Question: 4160 V Y primary, a = 10, Req = 3, Xeq = 8, Re = 20 kohm, Y load 0.4 + j0.2 ohm.
 clear;
 % Y-Delta bank feeding a balanced Y load: efficiency (practice problem)
@@ -3029,7 +3225,7 @@ fprintf('check VLL2: %.4f | %.4f V\n', VLL2, t3.VLL2);
 fprintf('check winding current: %.5f | %.5f A\n', I, abs(x.I2p));
 fprintf('check efficiency: %.6f | %.6f\n', eta, x.eta);
 
-%% [T12 3-phase & phase-shifting transformers] 12E Phase shifter or zig-zag for a 20 deg lag at 115 V [Review: T12 Now you try 2]
+%% [T12 3-phase & phase-shifting transformers] 12E Phase shifter or zig-zag for a 20 deg lag at 115 V [Review: T12 Practice problem 2]
 % Question: match 120 V to 115 V lagging 20 deg, both ways.
 clear;
 % Phase matching with new numbers: phase shifter + delta-delta, then zig-zag
@@ -3167,7 +3363,7 @@ mc = magCircuit(N, Imin, [Rcore Rfun Rgw Rgr]);
 fprintf('check gap reluctance: %.6e | %.6e A-t/Wb\n', Rgw, reluctance(g, Aw));
 fprintf('check flux at Imin: %.6e | %.6e Wb\n', phimin, mc.phi);
 
-%% [T13 Magnetic circuits] 13C Gapped C-core: core and gap reluctance, flux, B, H, gap MMF share, inductance [Review: T13 Now you try 1]
+%% [T13 Magnetic circuits] 13C Gapped C-core: core and gap reluctance, flux, B, H, gap MMF share, inductance [Review: T13 Practice problem 1]
 % Question: 200 turns, 2 A, mu_r = 4000, 30 cm core, 2 x 2 cm, 1 mm gap.
 clear;
 % Gapped C-core with one winding (practice problem)
@@ -3203,7 +3399,7 @@ fprintf('check flux: %.6e | %.6e Wb\n', phi, mc.phi);
 fprintf('check B: %.6f | %.6f T\n', B, mc.B(1));
 fprintf('check L: %.6f | %.6f H\n', L, mc.L);
 
-%% [T13 Magnetic circuits] 13D Three-leg core with parallel paths: reluctances, centre flux, flux split, inductance [Review: T13 Now you try 2]
+%% [T13 Magnetic circuits] 13D Three-leg core with parallel paths: reluctances, centre flux, flux split, inductance [Review: T13 Practice problem 2]
 % Question: winding on the centre leg; left leg solid, right leg with a 0.5 mm gap.
 clear;
 % Three-leg core: winding on the centre leg, two outer legs in parallel
